@@ -2678,16 +2678,8 @@
       "title": "Exhale",
       "artist": "Amelie Lens",
       "originalUrl": "https://music.youtube.com/search?q=Amelie%20Lens%20Exhale",
-      "source": "https://www.youtube.com/watch?v=EcyLmevUUXQ",
-      "evidence": "Lyase Recordings official label upload, 2016 debut EP",
-      "checked": "2026-11-28"
-    },
-    {
-      "title": "Deep End",
-      "artist": "John Summit",
-      "originalUrl": "https://music.youtube.com/search?q=John%20Summit%20Deep%20End",
-      "source": "https://www.youtube.com/watch?v=_3eJi3yPgY4",
-      "evidence": "Defected Records official video, 2020",
+      "source": "https://www.youtube.com/watch?v=iVzrW9SBGCM",
+      "evidence": "Official licensed audio provided by Republic of Music; Exhale (Original Mix), Lyase Recordings.",
       "checked": "2026-11-28"
     },
     {
@@ -5236,9 +5228,9 @@
       "title": "Minus",
       "artist": "Robert Hood",
       "bpm": 139,
-      "key": "G minor",
-      "source": "https://www.beatport.com/track/minus/3114788",
-      "note": "Tresor original mix, 5:22; same metadata on 2019 listing",
+      "key": null,
+      "source": "https://songbpm.com/@robert-hood/minus",
+      "note": "5:23 catalogue version; 139 BPM estimate; key estimates conflict (F minor vs G minor). Key withheld.",
       "checked": "2026-11-28",
       "method": "catalogue estimate"
     },
@@ -5246,9 +5238,9 @@
       "title": "Exhale",
       "artist": "Amelie Lens",
       "bpm": 130,
-      "key": "D major",
-      "source": "https://www.beatport.com/track/exhale/7586204",
-      "note": "Lyase Recordings original mix, 7:25",
+      "key": null,
+      "source": "https://tunebat.com/Info/Exhale-Original-Mix-Amelie-Lens/6hTLNU4r4viD6zdmqKd46a",
+      "note": "Original mix; 130 BPM catalogue estimate, other service reports 131 BPM and conflicting key; key withheld. https://songdata.io/track/0n88HmRZGQew4UN1QaVY3A/Exhale-Original-Mix-by-Amelie-Lens",
       "checked": "2026-11-28",
       "method": "catalogue estimate"
     },
@@ -5256,9 +5248,9 @@
       "title": "Energy Flash",
       "artist": "Joey Beltram",
       "bpm": 123,
-      "key": "A♭ major",
-      "source": "https://www.beatport.com/track/energy-flash/584794",
-      "note": "R&S original mix 5:50; 2023 remaster agrees",
+      "key": "B♭ major",
+      "source": "https://www.beatstats.com/track/energy-flash-original-mix/584794",
+      "note": "R&S original 5:53; BeatStats reports A# major / 6B, enharmonically B♭ major.",
       "checked": "2026-11-28",
       "method": "catalogue estimate"
     },
@@ -5267,8 +5259,8 @@
       "artist": "Jeff Mills",
       "bpm": 138,
       "key": "A minor",
-      "source": "https://www.beatport.com/track/the-bells/821823",
-      "note": "Purpose Maker original mix 4:52; Axis original listing agrees, not Festival Mix",
+      "source": "https://www.beatstats.com/track/the-bells/821823",
+      "note": "Purpose Maker original 4:52; BeatStats reports 138 BPM, A minor.",
       "checked": "2026-11-28",
       "method": "catalogue estimate"
     }
