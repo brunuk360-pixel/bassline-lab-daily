@@ -150,7 +150,8 @@ function mountDiscover(name,tabs){
   const cover=make("div","cover sl-chart-native-cover"),img=make("img");img.src=r.art;img.alt=r.title+" artwork";img.loading="lazy";img.decoding="async";
   img.addEventListener("error",()=>{img.remove();cover.classList.add("sl-chart-cover-unavailable");cover.setAttribute("aria-label","Artwork unavailable")},{once:true});cover.append(img);
   const copy=make("div","tracktitle");copy.append(make("strong",null,r.title),make("small",null,r.artist));window.SUBLEVELMetrics?.append(copy,r.title,r.artist);
-  const play=button("▶",()=>window.SUBLEVELPlayer?.play(r,records),"play sl-discover-play");play.setAttribute("aria-label","Play "+r.title+" here");
+  const playable=window.SUBLEVELPlayer?.available(r);
+  const play=button("▶",()=>window.SUBLEVELPlayer?.play(r,records),"play sl-discover-play");if(playable)play.dataset.slNativePlay="true";play.setAttribute("aria-label",(playable?"Play ":"Find playback for ")+r.title+(playable?" here":""));
   const queue=button("+",()=>{window.SUBLEVELPlayer?.addNext(r);queue.textContent="✓"},"iconbtn");queue.setAttribute("aria-label","Queue "+r.title);
   const detail=make("div","sl-discover-detail");detail.hidden=true;
   const expand=button("⌄",()=>{detail.hidden=!detail.hidden;expand.setAttribute("aria-expanded",String(!detail.hidden));expand.textContent=detail.hidden?"⌄":"⌃"},"iconbtn expandarrow");expand.setAttribute("aria-expanded","false");expand.setAttribute("aria-label","Details for "+r.title);
