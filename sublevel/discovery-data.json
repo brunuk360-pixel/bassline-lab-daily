@@ -8524,7 +8524,7 @@
       "originalUrl": "https://music.youtube.com/search?q=Bonobo%20Kiara"
     }
   ],
-  "nativeLookupCursor": 252,
+  "nativeLookupCursor": 270,
   "reviewedNativeApple": [
     {
       "title": "Tarantula",
@@ -9497,6 +9497,13 @@
       "artist": "The Cure",
       "originalUrl": "https://music.youtube.com/search?q=The%20Cure%20Just%20Like%20Heaven",
       "source": "https://music.apple.com/gb/album/just-like-heaven/1452806210?i=1452806384",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Live Forever",
+      "artist": "Oasis",
+      "originalUrl": "https://music.youtube.com/search?q=Oasis%20Live%20Forever",
+      "source": "https://music.apple.com/gb/album/live-forever/1517506402?i=1517506707",
       "checked": "2026-11-28"
     }
   ],
@@ -10573,6 +10580,86 @@
       "genre": "R&B",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d0/94/0f/d0940f87-3c4e-4e47-7ca8-86272fc93aab/dj.egyjyybr.jpg/400x400bb.jpg",
       "artSource": "https://music.apple.com/gb/album/no-scrubs/298575243?i=298575248&uo=4"
+    },
+    "https://music.youtube.com/search?q=Pink%20Floyd%20Wish%20You%20Were%20Here": {
+      "title": "Wish You Were Here",
+      "artist": "Pink Floyd",
+      "originalUrl": "https://music.youtube.com/search?q=Pink%20Floyd%20Wish%20You%20Were%20Here",
+      "source": "https://music.apple.com/gb/album/wish-you-were-here/1065973975?i=1065973980",
+      "checked": "2026-11-28",
+      "genre": "Rock",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/aa/e0/ab/aae0ab6a-d906-a189-81bf-70b56aa43f7a/886445635843.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/wish-you-were-here/1065973975?i=1065973980&uo=4"
+    },
+    "https://music.youtube.com/search?q=Fleetwood%20Mac%20The%20Chain": {
+      "title": "The Chain",
+      "artist": "Fleetwood Mac",
+      "originalUrl": "https://music.youtube.com/search?q=Fleetwood%20Mac%20The%20Chain",
+      "source": "https://music.apple.com/gb/album/the-chain/594061854?i=594061861",
+      "checked": "2026-11-28",
+      "genre": "Rock",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4d/13/ba/4d13bac3-d3d5-7581-2c74-034219eadf2b/081227970949.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/the-chain/594061854?i=594061861&uo=4"
+    },
+    "https://music.youtube.com/search?q=The%20Rolling%20Stones%20Gimme%20Shelter": {
+      "title": "Gimme Shelter",
+      "artist": "The Rolling Stones",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Rolling%20Stones%20Gimme%20Shelter",
+      "source": "https://music.apple.com/gb/album/gimme-shelter/1440764786?i=1440765880",
+      "checked": "2026-11-28",
+      "genre": "Rock",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/29/b7/81/29b781e5-3773-c87e-c6a8-82581e53d270/13ABKIM00053.rgb.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/gimme-shelter/1440764786?i=1440765880&uo=4"
+    },
+    "https://music.youtube.com/search?q=Jimi%20Hendrix%20All%20Along%20the%20Watchtower": {
+      "title": "All Along the Watchtower",
+      "artist": "Jimi Hendrix",
+      "originalUrl": "https://music.youtube.com/search?q=Jimi%20Hendrix%20All%20Along%20the%20Watchtower",
+      "source": "https://music.apple.com/gb/album/all-along-the-watchtower/344803075?i=344803162",
+      "checked": "2026-11-28",
+      "genre": "Rock",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/04/85/97/0485973d-6920-b651-f20d-5393755a6665/mzi.uexbwasy.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/all-along-the-watchtower/344803075?i=344803162&uo=4"
+    },
+    "https://music.youtube.com/search?q=AC%2FDC%20Back%20in%20Black": {
+      "title": "Back in Black",
+      "artist": "AC/DC",
+      "originalUrl": "https://music.youtube.com/search?q=AC%2FDC%20Back%20in%20Black",
+      "source": "https://music.apple.com/gb/album/back-in-black/574050396?i=574050602",
+      "checked": "2026-11-28",
+      "genre": "Rock",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1e/14/58/1e145814-281a-58e0-3ab1-145f5d1af421/886443673441.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/back-in-black/574050396?i=574050602&uo=4"
+    },
+    "https://music.youtube.com/search?q=Dire%20Straits%20Sultans%20of%20Swing": {
+      "title": "Sultans of Swing",
+      "artist": "Dire Straits",
+      "originalUrl": "https://music.youtube.com/search?q=Dire%20Straits%20Sultans%20of%20Swing",
+      "source": "https://music.apple.com/gb/album/sultans-of-swing/1440801714?i=1440801919",
+      "checked": "2026-11-28",
+      "genre": "Rock",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/67/6d/fb/676dfbc7-b763-582b-f60b-dab170b3c75e/06UMGIM60282.rgb.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/sultans-of-swing/1440801714?i=1440801919&uo=4"
+    },
+    "https://music.youtube.com/search?q=The%20Who%20Baba%20O'Riley": {
+      "title": "Baba O'Riley",
+      "artist": "The Who",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Who%20Baba%20O'Riley",
+      "source": "https://music.apple.com/gb/album/baba-oriley/1440815866?i=1440815872",
+      "checked": "2026-11-28",
+      "genre": "Rock",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4e/d5/19/4ed519ca-3f8b-65ee-eb21-89d5c6a0b44e/00602547140265.rgb.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/baba-oriley/1440815866?i=1440815872&uo=4"
+    },
+    "https://music.youtube.com/search?q=David%20Bowie%20Heroes": {
+      "title": "Heroes",
+      "artist": "David Bowie",
+      "originalUrl": "https://music.youtube.com/search?q=David%20Bowie%20Heroes",
+      "source": "https://music.apple.com/gb/album/heroes/929304258?i=929304293",
+      "checked": "2026-11-28",
+      "genre": "Rock",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/be/a8/4a/bea84ac2-6f3c-c99e-e849-cdcbe7f857ea/horns-soundtrack_2400.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/heroes/929304258?i=929304293&uo=4"
     }
   }
 }
