@@ -115,6 +115,12 @@ def resolve_embeds(data):
             verified=apple_identity(source,kind)
             if verified and ident==verified["id"] and row[0] not in entries:
                 entries[row[0]]=verified
+        elif provider=="bandcamp" and kind=="track" and row[0] not in entries:
+            page=urlsplit(source)
+            if (source==row[6] and page.scheme=="https" and not page.query and not page.fragment
+                and re.fullmatch(r"[a-z0-9-]+\.bandcamp\.com",page.netloc)
+                and re.fullmatch(r"/track/[\w.-]+/?",page.path) and re.fullmatch(r"[1-9][0-9]{0,11}",ident)):
+                entries[row[0]]={"provider":provider,"kind":kind,"id":ident,"source":source}
         elif provider=="youtube" and re.fullmatch(r"[A-Za-z0-9_-]{11}",ident) and source=="https://www.youtube.com/watch?v="+ident:
             entries[row[0]]={"provider":provider,"id":ident,"source":source}
     # Exact artist/title matches made in the current build can supply a

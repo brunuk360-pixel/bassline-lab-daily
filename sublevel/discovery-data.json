@@ -3324,6 +3324,106 @@
       "source": "https://music.apple.com/gb/album/angel/724466069?i=724466660",
       "checked": "2026-11-28",
       "evidence": "https://music.apple.com/gb/album/angel/724466069?i=724466660&uo=4"
+    },
+    "discover-bandcamp-2156884812": {
+      "title": "Pushing",
+      "artist": "Mark Patrick",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "2156884812",
+      "source": "https://markpatrick1.bandcamp.com/track/pushing",
+      "checked": "2026-11-28",
+      "evidence": "https://markpatrick1.bandcamp.com/track/pushing"
+    },
+    "discover-bandcamp-279554231": {
+      "title": "Cold Transmission",
+      "artist": "Kercha",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "279554231",
+      "source": "https://kercha.bandcamp.com/track/cold-transmission",
+      "checked": "2026-11-28",
+      "evidence": "https://kercha.bandcamp.com/track/cold-transmission"
+    },
+    "discover-bandcamp-3037543892": {
+      "title": "The Forgotten",
+      "artist": "JAMiAM",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "3037543892",
+      "source": "https://jamiam.bandcamp.com/track/the-forgotten",
+      "checked": "2026-11-28",
+      "evidence": "https://jamiam.bandcamp.com/track/the-forgotten"
+    },
+    "discover-bandcamp-666584526": {
+      "title": "Dubstep Proper w Flava D & Riko Dan",
+      "artist": "Hamdi",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "666584526",
+      "source": "https://hamdimusic.bandcamp.com/track/dubstep-proper-w-flava-d-riko-dan",
+      "checked": "2026-11-28",
+      "evidence": "https://hamdimusic.bandcamp.com/track/dubstep-proper-w-flava-d-riko-dan"
+    },
+    "discover-bandcamp-4193734749": {
+      "title": "II VII V DUB",
+      "artist": "DEHUSSLAR MUSIC",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "4193734749",
+      "source": "https://dehusslarmusic.bandcamp.com/track/ii-vii-v-dub",
+      "checked": "2026-11-28",
+      "evidence": "https://dehusslarmusic.bandcamp.com/track/ii-vii-v-dub"
+    },
+    "discover-bandcamp-1669816603": {
+      "title": "uprooted.",
+      "artist": "YATES!",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "1669816603",
+      "source": "https://yatesatl.bandcamp.com/track/uprooted",
+      "checked": "2026-11-28",
+      "evidence": "https://yatesatl.bandcamp.com/track/uprooted"
+    },
+    "discover-bandcamp-4104377250": {
+      "title": "Wasted",
+      "artist": "Tim Angrave , Mozez",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "4104377250",
+      "source": "https://numenrecords.bandcamp.com/track/wasted",
+      "checked": "2026-11-28",
+      "evidence": "https://numenrecords.bandcamp.com/track/wasted"
+    },
+    "discover-bandcamp-375125529": {
+      "title": "Thaw",
+      "artist": "Shifting Path",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "375125529",
+      "source": "https://shiftingpath.bandcamp.com/track/thaw",
+      "checked": "2026-11-28",
+      "evidence": "https://shiftingpath.bandcamp.com/track/thaw"
+    },
+    "discover-bandcamp-2758565053": {
+      "title": "Refuge",
+      "artist": "San-Zo",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "2758565053",
+      "source": "https://san-zo.bandcamp.com/track/refuge",
+      "checked": "2026-11-28",
+      "evidence": "https://san-zo.bandcamp.com/track/refuge"
+    },
+    "discover-bandcamp-1751138324": {
+      "title": "Free From Desire",
+      "artist": "x26",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "1751138324",
+      "source": "https://x26studio.bandcamp.com/track/free-from-desire",
+      "checked": "2026-11-28",
+      "evidence": "https://x26studio.bandcamp.com/track/free-from-desire"
     }
   },
   "reviewedArtwork": {
