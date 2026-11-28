@@ -395,9 +395,25 @@ def enrich_native_apple(data,limit=18):
     candidates=[r for r in rows if r["originalUrl"] not in existing and r["originalUrl"] not in video]
     cursor=data.get("nativeLookupCursor",0)
     if not isinstance(cursor,int) or cursor<0:cursor=0
-    if candidates:
-        start=cursor%len(candidates)
-        jobs=(candidates[start:]+candidates[:start])[:limit]
+    # Reserve part of the existing request budget for exact cover research in
+    # rooms awaiting a dated edition. Video-backed rows still need cover art.
+    priority=data.get("discoverCoverPriority",[])
+    if not isinstance(priority,list):priority=[]
+    reviewed=data.get("discoverNativeCovers",{})
+    if not isinstance(reviewed,dict):reviewed={}
+    def has_cover(row):
+        old=reviewed.get(row["originalUrl"],{})
+        return (old.get("title"),old.get("artist"))==(row["title"],row["artist"]) and trusted_cover_url(old.get("art","")) and bool(apple_identity(old.get("source",""),"track"))
+    cover_jobs=[r for genre in priority for r in rows if r["genre"]==genre and not has_cover(r)]
+    cover_limit=min(8,max(0,limit//2),len(cover_jobs))
+    # Rotate unresolved candidates to avoid repeatedly retrying the same misses.
+    start_cover=cursor%len(cover_jobs) if cover_jobs else 0
+    selected=(cover_jobs[start_cover:]+cover_jobs[:start_cover])[:cover_limit]
+    selected_urls={r["originalUrl"] for r in selected}
+    candidates=[r for r in candidates if r["originalUrl"] not in selected_urls]
+    if candidates or selected:
+        start=cursor%len(candidates) if candidates else 0
+        jobs=selected+(candidates[start:]+candidates[:start])[:max(0,limit-len(selected))]
         for offset in range(0,len(jobs),3):
             batch=jobs[offset:offset+3]
             specs=[(r["artist"],r["title"],"song") for r in batch]
@@ -406,6 +422,10 @@ def enrich_native_apple(data,limit=18):
                     verified=apple_identity(source,"track") if source else None
                     if not verified:continue
                     item={"title":row["title"],"artist":row["artist"],"originalUrl":row["originalUrl"],"source":verified["source"],"checked":date.today().isoformat()}
+                    if row["originalUrl"] in selected_urls and art and trusted_cover_url(art):
+                        cover={**item,"genre":row["genre"],"art":art,"artSource":source}
+                        print("SUBLEVEL_DISCOVER_COVER "+json.dumps(cover,ensure_ascii=True,separators=(",",":")),flush=True)
+                    if row["originalUrl"] in existing:continue
                     existing[row["originalUrl"]]=item
                     print("SUBLEVEL_NATIVE_APPLE "+json.dumps(item,ensure_ascii=True,separators=(",",":")),flush=True)
             if offset+3<len(jobs):time.sleep(3.1)
