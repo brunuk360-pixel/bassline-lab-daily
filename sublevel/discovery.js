@@ -89,7 +89,7 @@ function wishAlert(){
  // Browser history is shared by discovery rooms and the native page shell.
  // No URL changes, no browser traps; the first entry remains the normal exit.
  const historyKey="sublevelNavigationV1",historySession=Date.now().toString(36)+Math.random().toString(36).slice(2);
- let restoringHistory=false,closingHistory=false,nativePending=false;
+ let restoringHistory=false,closingHistory=false,nativePending=null;
  const navNorm=s=>(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
  const readNative=()=>{
   const nav=document.querySelector(".bottom button.active")?.dataset.navLabel||"Today";
@@ -111,6 +111,7 @@ function wishAlert(){
  };
  const updateBeforeRoom=()=>{
   if(restoringHistory)return;
+  finishNative();
   if(dialog?.open&&current&&stateEntry()?.depth)saveRoom(true);
   else saveEntry(nativeEntry(),true)
  };
@@ -140,7 +141,7 @@ function wishAlert(){
   if(depth){closingHistory=true;history.go(-depth)}else dialog.close()
  }
  window.addEventListener("popstate",async()=>{
-  const entry=stateEntry();restoringHistory=true;
+  const entry=stateEntry();nativePending=null;restoringHistory=true;
   try{
    if(entry?.depth&&entry.room){
     if(!dialog?.open){open(entry.room.mode);if(!dialog?.open)return}
@@ -154,11 +155,24 @@ function wishAlert(){
    }
   }finally{restoringHistory=false}
  });
- // Capture only known native navigation controls, not playback, saves or form actions.
+ // Complete the preceding navigation before a rapid second tap can overwrite it.
+ function finishNative(){
+  const pending=nativePending;if(!pending)return;
+  nativePending=null;
+  if(restoringHistory||dialog?.open)return;
+  const after=readNative();
+  if(!sameNative(pending.before,after))saveEntry({native:after,depth:0});
+ }
  document.addEventListener("click",e=>{
-  if(restoringHistory||dialog?.open||nativePending||!e.target.closest?.(".bottom button[data-nav-label],#app .genre,#app .roomhead button,#app .tabs button"))return;
-  const before=readNative();saveEntry({native:before,depth:0},true);nativePending=true;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{nativePending=false;if(restoringHistory||dialog?.open)return;const after=readNative();if(!sameNative(before,after))saveEntry({native:after,depth:0})}))
+  if(restoringHistory||dialog?.open||!e.target.closest?.(".bottom button[data-nav-label],#app .genre,#app .roomhead button,#app .tabs button"))return;
+  finishNative();
+  const before=readNative(),recorded=stateEntry();
+  // A native transition may have occurred through a legacy control.
+  // Record it separately rather than overwriting the previous page.
+  if(recorded&&!recorded.depth&&!sameNative(recorded.native,before))saveEntry({native:before,depth:0});
+  else saveEntry({native:before,depth:0},true);
+  const pending={before};nativePending=pending;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(nativePending===pending)finishNative()}))
  },true);
  saveEntry(nativeEntry(),true);
 
