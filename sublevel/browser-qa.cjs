@@ -33,6 +33,18 @@ const server=http.createServer((req,res)=>{
  const nav=async name=>{await clickStable('.bottom button[data-nav-label="'+name+'"]');await settle();await page.waitForFunction(name=>document.querySelector(".bottom button.active")?.dataset.navLabel===name,{},name)};
  const overflow=()=>page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
  await check("390px homepage layout",async()=>{await page.waitForSelector(".sl-home-index");assert.equal(await overflow(),false)});
+ await check("True black site canvas across native and discovery views",async()=>{
+  const inspect=selectors=>page.evaluate(selectors=>selectors.map(selector=>{const node=document.querySelector(selector);if(!node)return {selector,missing:true};const css=getComputedStyle(node);return {selector,color:css.backgroundColor,image:css.backgroundImage}}),selectors);
+  const black=async selectors=>{const result=await inspect(selectors);console.log("SUBLEVEL_BLACK_CANVAS "+JSON.stringify(result));for(const item of result){assert.equal(item.color,"rgb(0, 0, 0)",item.selector+" true black");assert.equal(item.image,"none",item.selector+" no tinted page gradient")}};
+  for(const width of [390,1280]){
+   await page.setViewport({width,height:844,isMobile:width<800,hasTouch:width<800,deviceScaleFactor:1});
+   await nav("Today");await black(["html","body",".shell","#app",".night-home",".bottom"]);
+   await nav("Genres");await page.waitForSelector("#app .genre");await black(["#app",".shell"]);
+  }
+  await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true,deviceScaleFactor:1});
+  await nav("Today");await clickStable(".sl-d-entry");await page.waitForSelector(".sl-discovery-dialog[open]");await black([".sl-discovery-dialog",".sl-d-bar"]);await clickStable(".sl-d-close");await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open);await nav("Today");
+ });
+
  await check("Record of the Day random chart hits and original restore",async()=>{
  await nav("Today");await page.waitForSelector(".sl-rod-shuffle",{visible:true});
  const selector=".sl-rod-feature>button.ed-record";
