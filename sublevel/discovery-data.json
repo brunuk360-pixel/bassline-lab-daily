@@ -2393,6 +2393,30 @@
       "source": "https://www.youtube.com/watch?v=pJWUz8W2cuo",
       "evidence": "London Records official audio featuring Duane Harden",
       "checked": "2026-11-28"
+    },
+    {
+      "title": "The Groovy Cat",
+      "artist": "PAWSA",
+      "originalUrl": "https://music.youtube.com/search?q=PAWSA%20The%20Groovy%20Cat",
+      "source": "https://www.youtube.com/watch?v=vj_TYIjCMzw",
+      "evidence": "PAWSA official artist channel; corroborated by https://pawsa.bandcamp.com/album/the-groovy-cat",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Energy Flash",
+      "artist": "Joey Beltram",
+      "originalUrl": "https://music.youtube.com/search?q=Joey%20Beltram%20Energy%20Flash",
+      "source": "https://www.youtube.com/watch?v=BDj73pGQ6pE",
+      "evidence": "Provided to YouTube by R&S Records; corroborated by https://joeybeltram-rs.bandcamp.com/track/energy-flash",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "The Bells",
+      "artist": "Jeff Mills",
+      "originalUrl": "https://music.youtube.com/search?q=Jeff%20Mills%20The%20Bells",
+      "source": "https://www.youtube.com/watch?v=vuhV22cHXGE",
+      "evidence": "Jeff Mills Topic; provided by Metrophon Music Spain S.L.",
+      "checked": "2026-11-28"
     }
   ],
   "dailyEditorial": {
