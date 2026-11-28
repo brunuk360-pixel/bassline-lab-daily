@@ -5222,7 +5222,7 @@
       "originalUrl": "https://music.youtube.com/search?q=Bonobo%20Kiara"
     }
   ],
-  "nativeLookupCursor": 180,
+  "nativeLookupCursor": 198,
   "reviewedNativeApple": [
     {
       "title": "Tarantula",
@@ -6084,6 +6084,62 @@
       "originalUrl": "https://music.youtube.com/search?q=The%20Smiths%20There%20Is%20a%20Light%20That%20Never%20Goes%20Out",
       "source": "https://music.apple.com/gb/album/there-is-a-light-that-never-goes-out/1257810218?i=1257810949",
       "checked": "2026-11-28"
+    },
+    {
+      "title": "The Bells",
+      "artist": "Jeff Mills",
+      "originalUrl": "https://music.youtube.com/search?q=Jeff%20Mills%20The%20Bells",
+      "source": "https://music.apple.com/gb/album/the-bells/598481473?i=598481975",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Energy Flash",
+      "artist": "Joey Beltram",
+      "originalUrl": "https://music.youtube.com/search?q=Joey%20Beltram%20Energy%20Flash",
+      "source": "https://music.apple.com/gb/album/energy-flash/1105040878?i=1105041157",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Strings of Life",
+      "artist": "Derrick May",
+      "originalUrl": "https://music.youtube.com/search?q=Derrick%20May%20Strings%20of%20Life",
+      "source": "https://music.apple.com/gb/album/strings-of-life/1804523507?i=1804523655",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Minus",
+      "artist": "Robert Hood",
+      "originalUrl": "https://music.youtube.com/search?q=Robert%20Hood%20Minus",
+      "source": "https://music.apple.com/gb/album/minus/1621738221?i=1621738415",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "The Man with the Red Face",
+      "artist": "Laurent Garnier",
+      "originalUrl": "https://music.youtube.com/search?q=Laurent%20Garnier%20The%20Man%20with%20the%20Red%20Face",
+      "source": "https://music.apple.com/gb/album/the-man-with-the-red-face/160629362?i=160629414",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Subzero",
+      "artist": "Ben Klock",
+      "originalUrl": "https://music.youtube.com/search?q=Ben%20Klock%20Subzero",
+      "source": "https://music.apple.com/gb/album/subzero/303856240?i=303856244",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Doppler",
+      "artist": "Charlotte de Witte",
+      "originalUrl": "https://music.youtube.com/search?q=Charlotte%20de%20Witte%20Doppler",
+      "source": "https://music.apple.com/gb/album/doppler/1593475431?i=1593475438",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Love on Top",
+      "artist": "Beyoncé",
+      "originalUrl": "https://music.youtube.com/search?q=Beyonc%C3%A9%20Love%20on%20Top",
+      "source": "https://music.apple.com/gb/album/love-on-top/626204707?i=626205216",
+      "checked": "2026-11-28"
     }
   ],
   "trackMetrics": [
@@ -6571,6 +6627,96 @@
       "checked": "2026-11-28",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/7b/83/a8/mzi.cvyaniaf.jpg/400x400bb.jpg",
       "artSource": "https://music.apple.com/gb/album/1998/324144627?i=324144639&uo=4"
+    },
+    "https://music.youtube.com/search?q=Jeff%20Mills%20The%20Bells": {
+      "title": "The Bells",
+      "artist": "Jeff Mills",
+      "originalUrl": "https://music.youtube.com/search?q=Jeff%20Mills%20The%20Bells",
+      "source": "https://music.apple.com/gb/album/the-bells/598481473?i=598481975",
+      "checked": "2026-11-28",
+      "genre": "Techno",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f6/07/d8/f607d8bc-b90a-9af2-8fac-b2c801caf8c7/Sequence_JK_RGB.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/the-bells/598481473?i=598481975&uo=4"
+    },
+    "https://music.youtube.com/search?q=Joey%20Beltram%20Energy%20Flash": {
+      "title": "Energy Flash",
+      "artist": "Joey Beltram",
+      "originalUrl": "https://music.youtube.com/search?q=Joey%20Beltram%20Energy%20Flash",
+      "source": "https://music.apple.com/gb/album/energy-flash/1105040878?i=1105041157",
+      "checked": "2026-11-28",
+      "genre": "Techno",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/75/37/95/7537959b-5188-f8e2-aaf1-463b19f17dca/cover.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/energy-flash/1105040878?i=1105041157&uo=4"
+    },
+    "https://music.youtube.com/search?q=Derrick%20May%20Strings%20of%20Life": {
+      "title": "Strings of Life",
+      "artist": "Derrick May",
+      "originalUrl": "https://music.youtube.com/search?q=Derrick%20May%20Strings%20of%20Life",
+      "source": "https://music.apple.com/gb/album/strings-of-life/1804523507?i=1804523655",
+      "checked": "2026-11-28",
+      "genre": "Techno",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/ea/87/b5ea8774-d37a-042e-c2eb-244e78ff583b/TRMNSMT01.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/strings-of-life/1804523507?i=1804523655&uo=4"
+    },
+    "https://music.youtube.com/search?q=Robert%20Hood%20Minus": {
+      "title": "Minus",
+      "artist": "Robert Hood",
+      "originalUrl": "https://music.youtube.com/search?q=Robert%20Hood%20Minus",
+      "source": "https://music.apple.com/gb/album/minus/1621738221?i=1621738415",
+      "checked": "2026-11-28",
+      "genre": "Techno",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/32/fe/ad/32feadaa-3dc8-c625-9d60-2c75bf2b7f61/0666017330129_3000.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/minus/1621738221?i=1621738415&uo=4"
+    },
+    "https://music.youtube.com/search?q=Laurent%20Garnier%20The%20Man%20with%20the%20Red%20Face": {
+      "title": "The Man with the Red Face",
+      "artist": "Laurent Garnier",
+      "originalUrl": "https://music.youtube.com/search?q=Laurent%20Garnier%20The%20Man%20with%20the%20Red%20Face",
+      "source": "https://music.apple.com/gb/album/the-man-with-the-red-face/160629362?i=160629414",
+      "checked": "2026-11-28",
+      "genre": "Techno",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Features/43/fd/0e/dj.ttelesxv.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/the-man-with-the-red-face/160629362?i=160629414&uo=4"
+    },
+    "https://music.youtube.com/search?q=Ben%20Klock%20Subzero": {
+      "title": "Subzero",
+      "artist": "Ben Klock",
+      "originalUrl": "https://music.youtube.com/search?q=Ben%20Klock%20Subzero",
+      "source": "https://music.apple.com/gb/album/subzero/303856240?i=303856244",
+      "checked": "2026-11-28",
+      "genre": "Techno",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/55/fc/e6/mzi.jvfeveyv.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/subzero/303856240?i=303856244&uo=4"
+    },
+    "https://music.youtube.com/search?q=Charlotte%20de%20Witte%20Doppler": {
+      "title": "Doppler",
+      "artist": "Charlotte de Witte",
+      "originalUrl": "https://music.youtube.com/search?q=Charlotte%20de%20Witte%20Doppler",
+      "source": "https://music.apple.com/gb/album/doppler/1593475431?i=1593475438",
+      "checked": "2026-11-28",
+      "genre": "Techno",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/0b/bf/15/0bbf15cd-7cb7-3ffd-a196-223ba54c9897/8718522359989.png/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/doppler/1593475431?i=1593475438&uo=4"
+    },
+    "https://music.youtube.com/search?q=Amelie%20Lens%20Exhale": {
+      "genre": "Techno",
+      "title": "Exhale",
+      "artist": "Amelie Lens",
+      "originalUrl": "https://music.youtube.com/search?q=Amelie%20Lens%20Exhale",
+      "source": "https://music.apple.com/gb/album/exhale/1078801897?i=1078802111",
+      "checked": "2026-11-28",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/59/73/f0/5973f011-fca5-f966-ab55-e80697d05e07/dj.hojxchpa.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/exhale/1078801897?i=1078802111&uo=4"
+    },
+    "https://music.youtube.com/search?q=Adam%20Beyer%20%26%20Bart%20Skils%20Your%20Mind": {
+      "genre": "Techno",
+      "title": "Your Mind",
+      "artist": "Adam Beyer & Bart Skils",
+      "originalUrl": "https://music.youtube.com/search?q=Adam%20Beyer%20%26%20Bart%20Skils%20Your%20Mind",
+      "source": "https://music.apple.com/gb/album/your-mind/1699222388?i=1699223195",
+      "checked": "2026-11-28",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/cd/db/ac/cddbac70-8dd5-d3e6-b7df-0c8d4a49c6f5/3596974455399_cover.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/your-mind/1699222388?i=1699223195&uo=4"
     }
   }
 }
