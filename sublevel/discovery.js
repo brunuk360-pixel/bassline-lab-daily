@@ -89,7 +89,7 @@ function wishAlert(){
  // Browser history is shared by discovery rooms and the native page shell.
  // No URL changes, no browser traps; the first entry remains the normal exit.
  const historyKey="sublevelNavigationV1",historySession=Date.now().toString(36)+Math.random().toString(36).slice(2);
- let restoringHistory=false,closingHistory=false,nativePending=null;
+ let restoringHistory=false,closingHistory=false;
  const navNorm=s=>(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
  const readNative=()=>{
   const nav=document.querySelector(".bottom button.active")?.dataset.navLabel||"Today";
@@ -111,7 +111,6 @@ function wishAlert(){
  };
  const updateBeforeRoom=()=>{
   if(restoringHistory)return;
-  finishNative();
   if(dialog?.open&&current&&stateEntry()?.depth)saveRoom(true);
   else saveEntry(nativeEntry(),true)
  };
@@ -141,7 +140,11 @@ function wishAlert(){
   if(depth){closingHistory=true;history.go(-depth)}else dialog.close()
  }
  window.addEventListener("popstate",async()=>{
-  const entry=stateEntry();nativePending=null;restoringHistory=true;
+  const entry=stateEntry(),wasOpen=!!dialog?.open;
+  // Native genre navigation owns its history. Never redirect an unowned event,
+  // or replay a native route when no discovery screen is involved.
+  if(!entry?.depth&&!wasOpen&&!closingHistory)return;
+  restoringHistory=true;
   try{
    if(entry?.depth&&entry.room){
     if(!dialog?.open){open(entry.room.mode);if(!dialog?.open)return}
@@ -150,33 +153,15 @@ function wishAlert(){
    }else{
     const dest=closingHistory?pendingNav:null;closingHistory=false;pendingNav=null;
     if(dialog?.open){dialog.close();await new Promise(resolve=>setTimeout(resolve,0))}
-    // A same-document popstate without our route is the original/legacy shell entry.
-    // Restore Home without pushing a new history entry; leaving the site remains normal.
-    await restoreNative(entry?.native||{nav:"Today",room:"",tab:"",scroll:0});
-    if(dest){const b=[...document.querySelectorAll(".bottom button")].find(n=>n.dataset.navLabel===dest);b?.click();await frame();await frame();saveEntry(nativeEntry());window.scrollTo(0,0)}
+    // Only restore the origin of a discovery screen we actually opened.
+    // The underlying shell handles its own unowned Back/Forward entries.
+    if(entry?.native)await restoreNative(entry.native);
+    if(dest){const b=[...document.querySelectorAll(".bottom button")].find(n=>n.dataset.navLabel===dest);b?.click();await frame();await frame();window.scrollTo(0,0)}
    }
   }finally{restoringHistory=false}
  });
- // Complete the preceding navigation before a rapid second tap can overwrite it.
- function finishNative(){
-  const pending=nativePending;if(!pending)return;
-  nativePending=null;
-  if(restoringHistory||dialog?.open)return;
-  const after=readNative();
-  if(!sameNative(pending.before,after))saveEntry({native:after,depth:0});
- }
- document.addEventListener("click",e=>{
-  if(restoringHistory||dialog?.open||!e.target.closest?.(".bottom button[data-nav-label],#app .genre,#app .roomhead button,#app .tabs button"))return;
-  finishNative();
-  const before=readNative(),recorded=stateEntry();
-  // A native transition may have occurred through a legacy control.
-  // Record it separately rather than overwriting the previous page.
-  if(recorded&&!recorded.depth&&!sameNative(recorded.native,before))saveEntry({native:before,depth:0});
-  else saveEntry({native:before,depth:0},true);
-  const pending={before};nativePending=pending;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(nativePending===pending)finishNative()}))
- },true);
- saveEntry(nativeEntry(),true);
+ // Native navigation remains under the original site router. Discovery history
+ // entries are created only when opening or navigating a discovery screen.
 
 
 const L=window.SUBLEVELListening,validIDs=new Set(records.map(r=>r.id)),listenKey="sublevel.listening.v1";
