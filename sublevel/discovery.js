@@ -352,6 +352,13 @@ function releaseWeeks(list,renderRow,upcoming=false,includeOlder=false){
  return wrap
 }
 window.SUBLEVELReleaseWeeks=releaseWeeks;
+ // Stable catalogue IDs let rotating genre editions use the same library,
+ // details and queue as the rest of SUBLEVEL without copying saved state.
+ window.SUBLEVELDiscover10=Object.freeze({
+  record:id=>byId(id),
+  save:id=>byId(id)?saveButton(id):null,
+  details:(id,ids)=>{if(!byId(id))return;open("hub");startListening(id,ids.map(byId).filter(Boolean))}
+ });
 function recentReleases(){
  const today=editionDate(),cutoff=new Date(Date.parse(today+"T00:00:00Z")-7*86400000).toISOString().slice(0,10);
  return records.filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&r.date>=cutoff&&r.date<=today&&["New release","Reissue","Remix","Remix album"].includes(r.tag)).sort((a,b)=>b.date.localeCompare(a.date));
