@@ -2633,6 +2633,22 @@
       "source": "https://www.youtube.com/watch?v=ljz9XYbXsUs",
       "evidence": "Original 2000 single music video featuring Nicky Prince and MC Rumpus, indexed video https://www.youtube.com/watch?v=ljz9XYbXsUs; corroborated by https://www.clipland.com/Summary/700001136/",
       "checked": "2026-11-28"
+    },
+    {
+      "title": "Buggin'",
+      "artist": "Hot Since 82",
+      "originalUrl": "https://music.youtube.com/search?q=Hot%20Since%2082%20Buggin'",
+      "source": "https://www.youtube.com/watch?v=eOlLPCVTLfE",
+      "evidence": "Official artist channel, Buggin' feat. Jem Cooke; https://djmag.com/content/hot-82-announces-new-album-drops-first-track-%E2%80%98buggin%E2%80%99-listen",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Doppler",
+      "artist": "Charlotte de Witte",
+      "originalUrl": "https://music.youtube.com/search?q=Charlotte%20de%20Witte%20Doppler",
+      "source": "https://www.youtube.com/watch?v=AS8Q_5knkrg",
+      "evidence": "Official artist channel, Doppler Original Mix KNTXT010; https://www.beatport.com/track/doppler/15171114",
+      "checked": "2026-11-28"
     }
   ],
   "dailyEditorial": {
@@ -4969,6 +4985,76 @@
       "key": "F major",
       "source": "https://songbpm.com/@pawsa/the-groovy-cat",
       "note": "4:32 catalogue recording; extended mix separate",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Buggin'",
+      "artist": "Hot Since 82",
+      "bpm": 124,
+      "key": "A major",
+      "source": "https://diggerdigger.com/track/hot-since-82-buggin-feat-jem-cooke/",
+      "note": "2018 vocal version feat. Jem Cooke; ReccoBeats estimate",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Subzero",
+      "artist": "Ben Klock",
+      "bpm": 125,
+      "key": "F♯ minor",
+      "source": "https://diggerdigger.com/track/ben-klock-subzero/",
+      "note": "2009 Ostgut Ton original, not later remix",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Forget",
+      "artist": "Patrick Topping",
+      "bpm": 123,
+      "key": null,
+      "source": "https://www.beatstats.com/track/forget-original-mix/5279087",
+      "note": "6:06 original; retailer chart metadata and catalogue key estimates conflict, key withheld",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Deceiver",
+      "artist": "Chris Lake & Green Velvet",
+      "bpm": 124,
+      "key": null,
+      "source": "https://www.beatstats.com/track/deceiver-extended-mix/11002229",
+      "note": "Extended 6:27 and catalogue versions agree on tempo, key reports differ",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Doppler",
+      "artist": "Charlotte de Witte",
+      "bpm": 135,
+      "key": null,
+      "source": "https://set79.com/track/Doppler%20-%20Charlotte%20de%20Witte",
+      "note": "KNTXT original; key reports conflict",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Deep End",
+      "artist": "John Summit",
+      "bpm": 126,
+      "key": "C♯ minor",
+      "source": "https://diggerdigger.com/track/john-summit-deep-end/",
+      "note": "2020 original catalogue identity; extended version may differ",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Battle",
+      "artist": "Wookie",
+      "bpm": 130,
+      "key": null,
+      "source": "https://www.beatstats.com/track/battle-feat-lain/4862139?genre=12",
+      "note": "3:04 retailer recording; other versions differ, key withheld",
       "checked": "2026-11-28",
       "method": "catalogue estimate"
     }
