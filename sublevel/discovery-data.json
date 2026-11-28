@@ -6161,5 +6161,11 @@
         "kind": "track"
       }
     }
-  }
+  },
+  "discoverCoverPriority": [
+    "Techno",
+    "Trance",
+    "Reggae & Dub"
+  ],
+  "discoverNativeCovers": {}
 }
