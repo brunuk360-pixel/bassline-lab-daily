@@ -321,7 +321,7 @@ const server=http.createServer((req,res)=>{
  await nav("Today");await page.waitForSelector(".sl-d-entry");
  await clickStable(".sl-d-entry");await page.waitForSelector(".sl-discovery-dialog[open]");
  const started=await page.evaluate(()=>{const r=window.__slDiscovery.items.find(x=>x[0]==="allnight");if(!r)return false;const items=window.__slDiscovery.items.filter(x=>["allnight","baddadan"].includes(x[0])).map(([id,title,artist,date,genre,tag,url])=>({id,title,artist,url}));window.SUBLEVELPlayer.play(items.find(x=>x.id==="allnight"),items);return true});assert.ok(started);
- await page.waitForSelector(".sl-player iframe");const src=await page.$eval(".sl-player iframe",f=>f.src);assert.match(src,/^https:\/\/open\.spotify\.com\/embed\/track\//);
+ await page.waitForSelector(".sl-player iframe");const src=await page.$eval(".sl-player iframe",f=>f.src);assert.match(src,/^https:\/\/www\.youtube-nocookie\.com\/embed\/iQfwIhnEe8s\?/,"Exact reviewed YouTube recording preferred to Spotify");
  await page.evaluate(()=>{window.__qaPlayerFrame=document.querySelector(".sl-player iframe")});
  await page.click(".sl-d-close");await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open);
  await nav("Genres");assert.equal(await page.evaluate(()=>window.__qaPlayerFrame===document.querySelector(".sl-player iframe")),true,"same iframe survives navigation");
@@ -345,7 +345,8 @@ const server=http.createServer((req,res)=>{
  await page.click('.sl-player button[aria-label="Stop and close player"]');
  });
  await check("Listen here catalogue and real play button",async()=>{
- await nav("Today");await page.waitForSelector(".sl-d-playable-entry");await page.click(".sl-d-playable-entry");await page.waitForSelector('.sl-discovery-dialog[data-room="playable"][open]');
+ if(await page.$(".sl-discovery-dialog[open]")){await clickStable(".sl-d-close");await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open&&!document.querySelector("#app").inert);await settle()}
+ await nav("Today");await page.waitForSelector(".sl-d-playable-entry");await clickStable(".sl-d-playable-entry");await page.waitForSelector('.sl-discovery-dialog[data-room="playable"][open]');
  const count=await page.$$eval(".sl-d-results .sl-p-launch",x=>x.length);assert.ok(count>=17,"expected expanded playable catalogue");
  assert.equal(await page.$$eval(".sl-d-results .sl-p-source",x=>x.length),0,"only confirmed embed sources");
  assert.equal(await page.$(".sl-player iframe"),null,"no provider before choosing track");
