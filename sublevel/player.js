@@ -45,7 +45,9 @@ function editQueue(list,currentIndex,target,operation){
 function playerChoices(r,reviewed){
  const choices=[reviewed,fromURL(r?.embedUrl),fromURL(r?.alternateEmbedUrl),r?.embedSpec?.provider==="bandcamp"&&/^https:\/\/[a-z0-9-]+\.bandcamp\.com\/track\/[\w.-]+\/?$/.test(r.embedSpec.source)&&r.embedSpec.kind==="track"?r.embedSpec:null,fromURL(r?.url)].filter(e=>e&&frame(e));
  const used=new Set();
- return choices.filter(e=>{const k=frame(e).src;if(used.has(k))return false;used.add(k);return true});
+ // Stable partition: YouTube first regardless of which source field supplied it.
+ const unique=choices.filter(e=>{const k=frame(e).src;if(used.has(k))return false;used.add(k);return true});
+ return [...unique.filter(e=>e.provider==="youtube"),...unique.filter(e=>e.provider!=="youtube")];
 }
 const api={fromURL,frame,clean,editQueue,playerChoices};
 if(typeof module==="object"&&module.exports){module.exports=api;return}
@@ -59,8 +61,14 @@ function choices(r){
  const direct=fromURL(r.url),v=data?.reviewedVideos?.[r.id];
  const video=v?.title===r.title&&v.artist===r.artist?fromURL(v.source):null;
  const entries=playerChoices({...r,url:direct?.kind==="album"||direct?.kind==="playlist"?"":r.url},embeds[r.id]);
- if(video?.provider!=="youtube"||!frame(video))return entries;
- return [video,...entries.filter(e=>frame(e).src!==frame(video).src)]
+ if(video?.provider==="youtube"&&frame(video))return [video,...entries.filter(e=>frame(e).src!==frame(video).src)];
+ if(entries.some(e=>e.provider==="youtube"))return entries;
+ // Reuse only unambiguous, exact title/artist video identities from the reviewed
+ // native and chart catalogues. Never promote a search URL or another mix.
+ const exact=m=>m.title===r.title&&m.artist===r.artist;
+ const candidates=[...(data?.reviewedNativeEmbeds||[]).filter(exact).map(m=>fromURL(m.source)),...(root.__slCharts?.charts||[]).flatMap(c=>c.rows.filter(exact).flatMap(m=>[fromURL(m.embedUrl),fromURL(m.alternateEmbedUrl),fromURL(m.url)]))].filter(e=>e?.provider==="youtube"&&frame(e));
+ const unique=new Map(candidates.map(e=>[e.id,e]));
+ return unique.size===1?[...unique.values(),...entries]:entries
 }
 function source(r){return choices(r)[0]||null}
 function available(r){return !!frame(source(r))}
