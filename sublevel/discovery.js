@@ -139,11 +139,34 @@ function wishAlert(){
   pendingNav=dest;const depth=stateEntry()?.depth||0;
   if(depth){closingHistory=true;history.go(-depth)}else dialog.close()
  }
- window.addEventListener("popstate",async()=>{
+ // Track only explicit native route controls, not arbitrary DOM mutations or
+ // player actions. If the original router already pushed an entry, annotate
+ // that entry instead of pushing a duplicate.
+ let nativeTicket=0;
+ function trackNativeClick(event){
+  if(restoringHistory||closingHistory||dialog?.open||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const target=event.target instanceof Element?event.target:null;
+  if(!target||target.closest("a, .sl-player, .sl-metrics"))return;
+  const control=target.closest(".bottom button, #app .genre, #app .tabs button");
+  if(!control)return;
+  const before=readNative(),ticket=++nativeTicket;
+  if(!stateEntry()?.depth)saveEntry({native:before,depth:0},true);
+  const length=history.length,href=location.href,initial=history.state;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(ticket!==nativeTicket||restoringHistory||closingHistory||dialog?.open)return;
+   const after=readNative();if(sameNative(before,after))return;
+   const changed=history.length!==length||location.href!==href||JSON.stringify(history.state)!==JSON.stringify(initial);
+   saveEntry({native:after,depth:0},changed);
+  }));
+ }
+ document.addEventListener("click",trackNativeClick,true);
+ window.addEventListener("popstate",async(event)=>{
   const entry=stateEntry(),wasOpen=!!dialog?.open;
-  // Native genre navigation owns its history. Never redirect an unowned event,
-  // or replay a native route when no discovery screen is involved.
-  if(!entry?.depth&&!wasOpen&&!closingHistory)return;
+  // Leave unrelated browser history untouched. Only replay SUBLEVEL-owned
+  // native/discovery states, before the legacy shell can force its own route.
+  if(!entry&&!wasOpen&&!closingHistory)return;
+  if(entry)event.stopImmediatePropagation();
+  ++nativeTicket;
   restoringHistory=true;
   try{
    if(entry?.depth&&entry.room){
@@ -156,12 +179,12 @@ function wishAlert(){
     // Only restore the origin of a discovery screen we actually opened.
     // The underlying shell handles its own unowned Back/Forward entries.
     if(entry?.native)await restoreNative(entry.native);
-    if(dest){const b=[...document.querySelectorAll(".bottom button")].find(n=>n.dataset.navLabel===dest);b?.click();await frame();await frame();window.scrollTo(0,0)}
+    if(dest){const b=[...document.querySelectorAll(".bottom button")].find(n=>n.dataset.navLabel===dest);const before=readNative();b?.click();await frame();await frame();window.scrollTo(0,0);const after=readNative();if(!sameNative(before,after))saveEntry({native:after,depth:0})}
    }
   }finally{restoringHistory=false}
- });
- // Native navigation remains under the original site router. Discovery history
- // entries are created only when opening or navigating a discovery screen.
+ },true);
+ // Initialise the current page without adding a browser history entry.
+ requestAnimationFrame(()=>{if(!stateEntry()&&!dialog?.open)saveEntry(nativeEntry(),true)});
 
 
 const L=window.SUBLEVELListening,validIDs=new Set(records.map(r=>r.id)),listenKey="sublevel.listening.v1";
