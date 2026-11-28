@@ -28,7 +28,7 @@ const server=http.createServer((req,res)=>{
    await page.waitForSelector(selector,{visible:true});
    try{await page.click(selector)}catch(e){if(!/Node is detached from document/.test(String(e.message)))throw e;await settle();await page.waitForSelector(selector,{visible:true});await page.click(selector)}
  };
- const nav=async name=>{await clickStable('.bottom button[data-nav-label="'+name+'"]');await settle()};
+ const nav=async name=>{await clickStable('.bottom button[data-nav-label="'+name+'"]');await settle();await page.waitForFunction(name=>document.querySelector(".bottom button.active")?.dataset.navLabel===name,{},name)};
  const overflow=()=>page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
  await check("390px homepage layout",async()=>{await page.waitForSelector(".sl-home-index");assert.equal(await overflow(),false)});
  await check("Record of the Day random chart hits and original restore",async()=>{
@@ -383,7 +383,7 @@ const server=http.createServer((req,res)=>{
  await check("Apple Music official preview and catalogue availability filter",async()=>{
  await nav("Today");await page.waitForSelector(".sl-d-entry");await clickStable(".sl-d-entry");await page.waitForSelector(".sl-discovery-dialog[open]");
  await page.evaluate(()=>[...document.querySelectorAll(".sl-d-daily-link")].find(b=>b.textContent.includes("Browse new release archive")).click());await page.waitForSelector('.sl-discovery-dialog[data-room="dailyarchive"]');
- const weeks=await page.$eval(".sl-d-results .sl-release-week[data-from]",nodes=>nodes.map(n=>({from:n.dataset.from,through:n.dataset.through,open:n.open})));assert.equal(weeks.length,4);assert.deepEqual(weeks.map(x=>x.open),[true,false,false,false]);for(let i=0;i<4;i++){assert.equal(Date.parse(weeks[i].through)-Date.parse(weeks[i].from),6*86400000);if(i)assert.equal(Date.parse(weeks[i-1].from)-Date.parse(weeks[i].through),86400000)}
+ const weeks=await page.evaluate(()=>Array.from(document.querySelectorAll(".sl-d-results .sl-release-week[data-from]"),n=>({from:n.dataset.from,through:n.dataset.through,open:n.open})));assert.equal(weeks.length,4);assert.deepEqual(weeks.map(x=>x.open),[true,false,false,false]);for(let i=0;i<4;i++){assert.equal(Date.parse(weeks[i].through)-Date.parse(weeks[i].from),6*86400000);if(i)assert.equal(Date.parse(weeks[i-1].from)-Date.parse(weeks[i].through),86400000)}
  await clickStable(".sl-d-results .sl-release-week:nth-child(2) summary");assert.equal(await page.$eval(".sl-d-results .sl-release-week:nth-child(2)",n=>n.open),true);
  const select='select[aria-label="Filter by availability"]';await page.waitForSelector(select);await page.select(select,"covered");await settle();
  const count=await page.evaluate(()=>{const r=document.querySelector(".sl-d-results");return {all:r.querySelectorAll(".sl-d-record").length,empty:r.querySelectorAll(".sl-d-record.sl-d-no-art").length}});assert.ok(count.all>0);
@@ -421,7 +421,7 @@ const server=http.createServer((req,res)=>{
  await page.evaluate(()=>[...document.querySelectorAll(".sl-wishlist-item button")].find(b=>b.textContent==="Remove").click());assert.equal(await page.$(".sl-wishlist-item"),null);
  await clickStable(".sl-d-close");await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open);await settle();
  });
- await check("Saved library tabs",async()=>{await nav("Saved");await page.waitForSelector(".sl-library-entry");await page.click(".sl-library-entry button");await page.waitForSelector(".sl-library-tabs");assert.equal(await page.$eval(".sl-library-tab",x=>x.length),7);await page.evaluate(()=>[...document.querySelectorAll(".sl-library-tab")].find(b=>b.textContent==="Profile & data").click());assert.ok(await page.$(".sl-library-account"));await page.click(".sl-d-close");await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open&&!document.querySelector("#app").inert);await settle()});
+ await check("Saved library tabs",async()=>{await nav("Saved");await page.waitForSelector(".sl-library-entry");await page.click(".sl-library-entry button");await page.waitForSelector(".sl-library-tabs");assert.equal(await page.evaluate(()=>document.querySelectorAll(".sl-library-tab").length),7);await page.evaluate(()=>[...document.querySelectorAll(".sl-library-tab")].find(b=>b.textContent==="Profile & data").click());assert.ok(await page.$(".sl-library-account"));await page.click(".sl-d-close");await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open&&!document.querySelector("#app").inert);await settle()});
  await check("Unsigned link",async()=>{await nav("Today");await page.waitForSelector(".sl-u-entry");assert.equal(await page.$eval(".sl-u-primary",a=>a.href),"https://sublevel-unsigned-xvpf.onrender.com/")});
  for(const width of [320,360,430,1280])await check(width+"px homepage layout",async()=>{await page.setViewport({width,height:844,isMobile:width<700,hasTouch:width<700,deviceScaleFactor:1});await page.reload({waitUntil:"domcontentloaded"});await page.waitForSelector(".sl-home-index");assert.equal(await overflow(),false)});
  console.log("SUBLEVEL browser QA: "+JSON.stringify(checks)+"; uncaught page errors="+runtimeErrors+"; failures="+failures);
