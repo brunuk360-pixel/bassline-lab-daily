@@ -2689,6 +2689,38 @@
       "source": "https://www.youtube.com/watch?v=3Q9rewnLFYw",
       "evidence": "Verified UKF Dubstep promotional upload with Circus Records release information",
       "checked": "2026-11-28"
+    },
+    {
+      "title": "Deep End",
+      "artist": "John Summit",
+      "originalUrl": "https://music.youtube.com/search?q=John%20Summit%20Deep%20End",
+      "source": "https://www.youtube.com/watch?v=_3eJi3yPgY4",
+      "evidence": "Defected official music video; release https://defected.com/music/releases/John-summit-deep-end/",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Night",
+      "artist": "Benga & Coki",
+      "originalUrl": "https://music.youtube.com/search?q=Benga%20%26%20Coki%20Night",
+      "source": "https://www.youtube.com/watch?v=rNStVlJWy88",
+      "evidence": "TempaOfficial official video, 28 January 2008; label release https://tempa.bandcamp.com/track/night",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Archangel",
+      "artist": "Burial",
+      "originalUrl": "https://music.youtube.com/search?q=Burial%20Archangel",
+      "source": "https://www.youtube.com/watch?v=PzYrr7K1dvU",
+      "evidence": "Provided to YouTube by Hyperdub; Untrue, 2007; https://burial.bandcamp.com/track/archangel",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Midnight Request Line",
+      "artist": "Skream",
+      "originalUrl": "https://music.youtube.com/search?q=Skream%20Midnight%20Request%20Line",
+      "source": "https://www.youtube.com/watch?v=kaILQDcJZAo",
+      "evidence": "Licensed audio provided by The Orchard Enterprises; Tempa release identity https://www.beatport.com/track/midnight-request-line/823394",
+      "checked": "2026-11-28"
     }
   ],
   "dailyEditorial": {
@@ -5261,6 +5293,36 @@
       "key": "A minor",
       "source": "https://www.beatstats.com/track/the-bells/821823",
       "note": "Purpose Maker original 4:52; BeatStats reports 138 BPM, A minor.",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Midnight Request Line",
+      "artist": "Skream",
+      "bpm": 140,
+      "key": null,
+      "source": "https://tunebat.com/Info/Midnight-Request-Line-Skream/75zs01TZIdJsYKZnHmUj6B",
+      "note": "Catalogue tempo agrees with SongBPM; key conflicts with Hooktheory analysis, withheld.",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Night",
+      "artist": "Benga & Coki",
+      "bpm": 140,
+      "key": null,
+      "source": "https://diggerdigger.com/track/benga-and-coki-night/",
+      "note": "140 BPM catalogue estimate also reported for radio edit; different version estimates conflict; key withheld.",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Archangel",
+      "artist": "Burial",
+      "bpm": 135,
+      "key": null,
+      "source": "https://tunebat.com/Info/Archangel-Burial/2agb1CPPGWXqXnrKn6cx7u",
+      "note": "Untrue 3:58 recording; tempo agrees across sources; C# major vs F minor estimates conflict, key withheld.",
       "checked": "2026-11-28",
       "method": "catalogue estimate"
     }
