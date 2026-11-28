@@ -6642,7 +6642,7 @@
       "originalUrl": "https://music.youtube.com/search?q=Bonobo%20Kiara"
     }
   ],
-  "nativeLookupCursor": 216,
+  "nativeLookupCursor": 234,
   "reviewedNativeApple": [
     {
       "title": "Tarantula",
@@ -7588,6 +7588,34 @@
       "originalUrl": "https://music.youtube.com/search?q=Gregory%20Isaacs%20Night%20Nurse",
       "source": "https://music.apple.com/gb/album/night-nurse/1469576104?i=1469576120",
       "checked": "2026-11-28"
+    },
+    {
+      "title": "Thinkin Bout You",
+      "artist": "Frank Ocean",
+      "originalUrl": "https://music.youtube.com/search?q=Frank%20Ocean%20Thinkin%20Bout%20You",
+      "source": "https://music.apple.com/gb/album/thinkin-bout-you/1440765580?i=1440766128",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Good Days",
+      "artist": "SZA",
+      "originalUrl": "https://music.youtube.com/search?q=SZA%20Good%20Days",
+      "source": "https://music.apple.com/gb/album/good-days/1796270264?i=1796270685",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Weird Fishes/Arpeggi",
+      "artist": "Radiohead",
+      "originalUrl": "https://music.youtube.com/search?q=Radiohead%20Weird%20Fishes%2FArpeggi",
+      "source": "https://music.apple.com/gb/album/weird-fishes-arpeggi/1109714933?i=1109715168",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Just Like Heaven",
+      "artist": "The Cure",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Cure%20Just%20Like%20Heaven",
+      "source": "https://music.apple.com/gb/album/just-like-heaven/1452806210?i=1452806384",
+      "checked": "2026-11-28"
     }
   ],
   "trackMetrics": [
@@ -8421,6 +8449,76 @@
       "genre": "Trip-Hop & Downtempo",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Features114/v4/ed/cf/a2/edcfa2bc-4a9a-75f6-80b5-6576d826742c/dj.romspvqk.jpg/400x400bb.jpg",
       "artSource": "https://music.apple.com/gb/album/la-femme-dargent/697240234?i=697240265&uo=4"
+    },
+    "https://music.youtube.com/search?q=Plump%20DJs%20Scram": {
+      "title": "Scram",
+      "artist": "Plump DJs",
+      "originalUrl": "https://music.youtube.com/search?q=Plump%20DJs%20Scram",
+      "source": "https://music.apple.com/gb/album/scram/452474228?i=452474230",
+      "checked": "2026-11-28",
+      "genre": "Breakbeat / Big Beat",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/2a/fb/29/mzi.nawnkupc.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/scram/452474228?i=452474230&uo=4"
+    },
+    "https://music.youtube.com/search?q=Hybrid%20Finished%20Symphony": {
+      "title": "Finished Symphony",
+      "artist": "Hybrid",
+      "originalUrl": "https://music.youtube.com/search?q=Hybrid%20Finished%20Symphony",
+      "source": "https://music.apple.com/gb/album/finished-symphony/304600551?i=304600554",
+      "checked": "2026-11-28",
+      "genre": "Breakbeat / Big Beat",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/ab/bf/da/abbfda88-f4fa-618d-7efc-40f89ef7f11f/mzi.wsjvpadl.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/finished-symphony/304600551?i=304600554&uo=4"
+    },
+    "https://music.youtube.com/search?q=Leftfield%20Phat%20Planet": {
+      "title": "Phat Planet",
+      "artist": "Leftfield",
+      "originalUrl": "https://music.youtube.com/search?q=Leftfield%20Phat%20Planet",
+      "source": "https://music.apple.com/gb/album/phat-planet/206898205?i=206898533",
+      "checked": "2026-11-28",
+      "genre": "Breakbeat / Big Beat",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/8f/33/b0/8f33b0a0-2bf4-27ba-78a2-82c485b88bbe/mzi.fzkljlmr.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/phat-planet/206898205?i=206898533&uo=4"
+    },
+    "https://music.youtube.com/search?q=The%20Wiseguys%20Ooh%20La%20La": {
+      "title": "Ooh La La",
+      "artist": "The Wiseguys",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Wiseguys%20Ooh%20La%20La",
+      "source": "https://music.apple.com/gb/album/ooh-la-la/260027275?i=260027594",
+      "checked": "2026-11-28",
+      "genre": "Breakbeat / Big Beat",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/86/26/a6/8626a6da-2442-7734-4c41-6b268363765a/mzi.yslwhqih.tif/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/ooh-la-la/260027275?i=260027594&uo=4"
+    },
+    "https://music.youtube.com/search?q=Nas%20N.Y.%20State%20of%20Mind": {
+      "title": "N.Y. State of Mind",
+      "artist": "Nas",
+      "originalUrl": "https://music.youtube.com/search?q=Nas%20N.Y.%20State%20of%20Mind",
+      "source": "https://music.apple.com/gb/album/n-y-state-of-mind/1223059940?i=1223060392",
+      "checked": "2026-11-28",
+      "genre": "Hip-Hop",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/ae/68/a7/ae68a7c5-8490-b9b4-fb6a-ed9216eedab2/886445395167.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/n-y-state-of-mind/1223059940?i=1223060392&uo=4"
+    },
+    "https://music.youtube.com/search?q=A%20Tribe%20Called%20Quest%20Electric%20Relaxation": {
+      "title": "Electric Relaxation",
+      "artist": "A Tribe Called Quest",
+      "originalUrl": "https://music.youtube.com/search?q=A%20Tribe%20Called%20Quest%20Electric%20Relaxation",
+      "source": "https://music.apple.com/gb/album/electric-relaxation/266768420?i=266768672",
+      "checked": "2026-11-28",
+      "genre": "Hip-Hop",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/f8/28/e9/f828e985-7724-112e-1658-80f9dea61952/dj.zpkqadnl.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/electric-relaxation/266768420?i=266768672&uo=4"
+    },
+    "https://music.youtube.com/search?q=The%20Notorious%20B.I.G.%20Juicy": {
+      "title": "Juicy",
+      "artist": "The Notorious B.I.G.",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Notorious%20B.I.G.%20Juicy",
+      "source": "https://music.apple.com/gb/album/juicy/204669415?i=204669680",
+      "checked": "2026-11-28",
+      "genre": "Hip-Hop",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f8/6a/3d/f86a3db0-d518-cd49-c0c9-25e767ae0a6d/075679456861.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/juicy/204669415?i=204669680&uo=4"
     }
   }
 }
