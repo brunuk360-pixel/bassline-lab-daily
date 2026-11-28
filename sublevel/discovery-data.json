@@ -4932,7 +4932,7 @@
       "originalUrl": "https://music.youtube.com/search?q=Bonobo%20Kiara"
     }
   ],
-  "nativeLookupCursor": 162,
+  "nativeLookupCursor": 180,
   "reviewedNativeApple": [
     {
       "title": "Tarantula",
@@ -6167,5 +6167,86 @@
     "Trance",
     "Reggae & Dub"
   ],
-  "discoverNativeCovers": {}
+  "discoverNativeCovers": {
+    "https://music.youtube.com/search?q=Gouryella%20Gouryella": {
+      "title": "Gouryella",
+      "artist": "Gouryella",
+      "originalUrl": "https://music.youtube.com/search?q=Gouryella%20Gouryella",
+      "source": "https://music.apple.com/gb/album/gouryella/1511473429?i=1511473430",
+      "checked": "2026-11-28",
+      "genre": "Trance",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/40/c6/71/40c67148-04d0-5557-5fed-0c5555bce8fb/8718522300509.png/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/gouryella/1511473429?i=1511473430&uo=4"
+    },
+    "https://music.youtube.com/search?q=System%20F%20Out%20of%20the%20Blue": {
+      "title": "Out of the Blue",
+      "artist": "System F",
+      "originalUrl": "https://music.youtube.com/search?q=System%20F%20Out%20of%20the%20Blue",
+      "source": "https://music.apple.com/gb/album/out-of-the-blue/1565941211?i=1565941214",
+      "checked": "2026-11-28",
+      "genre": "Trance",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d1/f2/6f/d1f26f20-1cb7-8690-9ddf-a9142d59e9d4/8718522341588.png/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/out-of-the-blue/1565941211?i=1565941214&uo=4"
+    },
+    "https://music.youtube.com/search?q=Chicane%20Saltwater": {
+      "title": "Saltwater",
+      "artist": "Chicane",
+      "originalUrl": "https://music.youtube.com/search?q=Chicane%20Saltwater",
+      "source": "https://music.apple.com/gb/album/saltwater/216996071?i=216996696",
+      "checked": "2026-11-28",
+      "genre": "Trance",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/e4/ad/09/mzi.czwvhzsu.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/saltwater/216996071?i=216996696&uo=4"
+    },
+    "https://music.youtube.com/search?q=ATB%209%20PM%20(Till%20I%20Come)": {
+      "title": "9 PM (Till I Come)",
+      "artist": "ATB",
+      "originalUrl": "https://music.youtube.com/search?q=ATB%209%20PM%20(Till%20I%20Come)",
+      "source": "https://music.apple.com/gb/album/9-pm-till-i-come/67702633?i=67702581",
+      "checked": "2026-11-28",
+      "genre": "Trance",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7d/7e/23/7d7e23dc-1c95-35b9-45b5-d4217f32d0e4/cover.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/9-pm-till-i-come/67702633?i=67702581&uo=4"
+    },
+    "https://music.youtube.com/search?q=Paul%20van%20Dyk%20For%20an%20Angel": {
+      "title": "For an Angel",
+      "artist": "Paul van Dyk",
+      "originalUrl": "https://music.youtube.com/search?q=Paul%20van%20Dyk%20For%20an%20Angel",
+      "source": "https://music.apple.com/gb/album/for-an-angel/1463197954?i=1463197973",
+      "checked": "2026-11-28",
+      "genre": "Trance",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/c3/b1/74/c3b1749a-7fd1-5c7a-d806-b83bdcd26b9c/cover.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/for-an-angel/1463197954?i=1463197973&uo=4"
+    },
+    "https://music.youtube.com/search?q=Rank%201%20Airwave": {
+      "title": "Airwave",
+      "artist": "Rank 1",
+      "originalUrl": "https://music.youtube.com/search?q=Rank%201%20Airwave",
+      "source": "https://music.apple.com/gb/album/airwave/1453181255?i=1453181499",
+      "checked": "2026-11-28",
+      "genre": "Trance",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d0/b3/a7/d0b3a75a-551c-5250-f842-5caafc115dcf/8715576184536_cover.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/airwave/1453181255?i=1453181499&uo=4"
+    },
+    "https://music.youtube.com/search?q=Veracocha%20Carte%20Blanche": {
+      "title": "Carte Blanche",
+      "artist": "Veracocha",
+      "originalUrl": "https://music.youtube.com/search?q=Veracocha%20Carte%20Blanche",
+      "source": "https://music.apple.com/gb/album/carte-blanche/1794127623?i=1794127624",
+      "checked": "2026-11-28",
+      "genre": "Trance",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/28/b5/90/28b59065-cb75-a72b-41dc-01392228eacd/8718522535390.png/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/carte-blanche/1794127623?i=1794127624&uo=4"
+    },
+    "https://music.youtube.com/search?q=OceanLab%20Satellite": {
+      "title": "Satellite",
+      "artist": "OceanLab",
+      "originalUrl": "https://music.youtube.com/search?q=OceanLab%20Satellite",
+      "source": "https://music.apple.com/gb/album/satellite/1297629818?i=1297631568",
+      "checked": "2026-11-28",
+      "genre": "Trance",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/37/69/c9/3769c9ca-4014-7eed-b82f-6d0d209ace3e/8718522176647.png/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/satellite/1297629818?i=1297631568&uo=4"
+    }
+  }
 }

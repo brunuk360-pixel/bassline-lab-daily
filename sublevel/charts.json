@@ -351,7 +351,10 @@
         {
           "rank": 8,
           "title": "Movements",
-          "artist": "Joe Milli"
+          "artist": "Joe Milli",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/01/b5/42/01b542b3-da14-45bf-10d9-a958f657a59d/885288858105.jpg/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/movements/6823296162?i=6823296594&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/movements/6823296162?i=6823296594"
         },
         {
           "rank": 9,
@@ -1367,7 +1370,10 @@
         {
           "rank": 5,
           "title": "Murder She Wrote",
-          "artist": "Chaka Demus & Pliers"
+          "artist": "Chaka Demus & Pliers",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/11/b8/da/11b8dad0-d6f4-0daf-0bdb-a8bc9a07ce11/06UMGIM64118.rgb.jpg/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/murder-she-wrote/1440921266?i=1440921938&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/murder-she-wrote/1440921266?i=1440921938"
         },
         {
           "rank": 6,
@@ -2182,7 +2188,7 @@
       "Broader DJ-play category, not trip-hop-only; sample: 85 DJs and 77 sets."
     ]
   ],
-  "lookupCursor": 324,
+  "lookupCursor": 336,
   "lookupPriority": [
     "techno",
     "dj-trance",

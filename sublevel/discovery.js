@@ -87,7 +87,7 @@ function wishAlert(){
 }
 
  // Browser history is shared by discovery rooms and the native page shell.
- // No URL changes, no browser traps; the first entry remains the normal exit.
+ // Keep the legacy hash routes and the first entry as the normal exit.
  const historyKey="sublevelNavigationV1",historySession=Date.now().toString(36)+Math.random().toString(36).slice(2);
  let restoringHistory=false,closingHistory=false;
  // Count actual pushes rather than history.length: pushing after Back may
@@ -126,7 +126,10 @@ function wishAlert(){
  async function restoreNative(route){
   if(!route||sameNative(readNative(),route)){if(route)window.scrollTo(0,route.scroll||0);return}
   const navButton=()=>[...document.querySelectorAll(".bottom button")].find(b=>b.dataset.navLabel===route.nav);
-  navButton()?.click();await frame();await frame();
+  const currentRoute=readNative();
+  if(currentRoute.nav!==route.nav||currentRoute.room!==route.room){
+   navButton()?.click();await frame();await frame()
+  }
   if(route.room){
    let title=()=>app.querySelector(".roomhead .roomcopy h1,.roomhead h1")?.textContent.trim();
    if(navNorm(title())!==navNorm(route.room)){
@@ -148,7 +151,8 @@ function wishAlert(){
  }
  // Track only explicit native route controls, not arbitrary DOM mutations or
  // player actions. If the original router already pushed an entry, annotate
- // that entry instead of pushing a duplicate.
+ // that entry instead of pushing a duplicate. Hash assignments also push
+ // entries, bypassing the History API wrappers above.
  let nativeTicket=0;
  function trackNativeClick(event){
   if(restoringHistory||closingHistory||dialog?.open||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
@@ -158,11 +162,11 @@ function wishAlert(){
   if(!control)return;
   const before=readNative(),ticket=++nativeTicket;
   if(!stateEntry()?.depth)saveEntry({native:before,depth:0},true);
-  const pushes=nativePushCount;
+  const pushes=nativePushCount,hash=location.hash;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(ticket!==nativeTicket||restoringHistory||closingHistory||dialog?.open)return;
    const after=readNative();if(sameNative(before,after))return;
-   const changed=nativePushCount!==pushes;
+   const changed=nativePushCount!==pushes||location.hash!==hash;
    saveEntry({native:after,depth:0},changed);
   }));
  }
@@ -183,9 +187,13 @@ function wishAlert(){
    }else{
     const dest=closingHistory?pendingNav:null;closingHistory=false;pendingNav=null;
     if(dialog?.open){dialog.close();await new Promise(resolve=>setTimeout(resolve,0))}
-    // Only restore the origin of a discovery screen we actually opened.
-    // The underlying shell handles its own unowned Back/Forward entries.
-    if(entry?.native)await restoreNative(entry.native);
+    if(entry?.native){
+     // On Back/Forward, popstate can run before the legacy hashchange
+     // handler. Apply the destination hash before replaying native tabs.
+     window.fromHash?.();
+     await frame();
+     await restoreNative(entry.native)
+    }
     if(dest){const b=[...document.querySelectorAll(".bottom button")].find(n=>n.dataset.navLabel===dest);const before=readNative();b?.click();await frame();await frame();window.scrollTo(0,0);const after=readNative();if(!sameNative(before,after))saveEntry({native:after,depth:0})}
    }
   }finally{restoringHistory=false}

@@ -484,17 +484,23 @@ const server=http.createServer((req,res)=>{
  await page.evaluate(()=>history.back());await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open);await settle();
  // Also isolate native route history from the preceding overlay scenario, retaining all assertions.
  await page.close();page=await makePage();await page.goto(origin+"/",{waitUntil:"domcontentloaded",timeout:15000});await page.waitForSelector("#app .night-home");await settle();
- const historyTrace=async label=>{await settle();console.log("SUBLEVEL_HISTORY_STEP "+JSON.stringify(await page.evaluate(label=>({label,length:history.length,state:history.state,nav:document.querySelector(".bottom button.active")?.dataset.navLabel,room:document.querySelector(".roomhead h1")?.textContent,chart:!!document.querySelector(".sl-chart-inline")}),label)))};
- await nav("Today");await historyTrace("home before native navigation");await nav("Genres");await page.waitForSelector("#app .genre");await historyTrace("genre directory");
+ const historyTrace=async label=>{await settle();console.log("SUBLEVEL_HISTORY_STEP "+JSON.stringify(await page.evaluate(label=>({label,hash:location.hash,length:history.length,state:history.state,nav:document.querySelector(".bottom button.active")?.dataset.navLabel,room:document.querySelector(".roomhead h1")?.textContent,chart:!!document.querySelector(".sl-chart-inline")}),label)))};
+ const homeHash=await page.evaluate(()=>location.hash);
+ await historyTrace("home before native navigation");await nav("Genres");await page.waitForSelector("#app .genre");await historyTrace("genre directory");
  await page.evaluate(()=>{const norm=s=>(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");const card=[...document.querySelectorAll("#app .genre")].find(n=>norm(n.querySelector(".genre-name")?.textContent)==="drumbass");if(!card)throw Error("D&B card missing");card.setAttribute("data-qa-history-target","true")});await clickStable('[data-qa-history-target="true"]');await page.evaluate(()=>document.querySelectorAll('[data-qa-history-target]').forEach(n=>n.removeAttribute("data-qa-history-target")));
  await page.waitForSelector("#app .roomhead");await historyTrace("D&B Discover");
  await tapNamed("#app .tabs button","Top 10");
  await page.waitForSelector(".sl-chart-inline");await historyTrace("D&B Top 10");
+ const nativeHistoryLength=await page.evaluate(()=>history.length);
  await page.evaluate(()=>history.back());await historyTrace("first Back");await page.waitForFunction(()=>!!document.querySelector("#app .roomhead")&&!document.querySelector(".sl-chart-inline"));
  await page.evaluate(()=>history.back());await historyTrace("second Back");await page.waitForFunction(()=>!!document.querySelector("#app .genre")&&!document.querySelector("#app .roomhead"));
  await page.evaluate(()=>history.back());await historyTrace("third Back");await page.waitForSelector("#app .night-home");await settle();
  assert.equal(await page.evaluate(()=>document.querySelector(".bottom button.active")?.dataset.navLabel),"Today","Back restores the actual home tab");
- // Unowned history is now handled by the original site router, not a forced Home fallback.
+ assert.equal(await page.evaluate(()=>location.hash),homeHash,"Back preserves the original home URL");
+ await page.evaluate(()=>history.forward());await historyTrace("first Forward");await page.waitForFunction(()=>!!document.querySelector("#app .genre")&&!document.querySelector("#app .roomhead"));
+ await page.evaluate(()=>history.forward());await historyTrace("second Forward");await page.waitForFunction(()=>!!document.querySelector("#app .roomhead")&&!document.querySelector(".sl-chart-inline"));
+ await page.evaluate(()=>history.forward());await historyTrace("third Forward");await page.waitForSelector(".sl-chart-inline");
+ assert.equal(await page.evaluate(()=>history.length),nativeHistoryLength,"Replay leaves the history length unchanged");
  assert.equal(await overflow(),false);
  });
  console.log("SUBLEVEL browser QA: "+JSON.stringify(checks)+"; uncaught page errors="+runtimeErrors+"; failures="+failures);
