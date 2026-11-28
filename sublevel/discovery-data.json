@@ -7633,7 +7633,7 @@
       "originalUrl": "https://music.youtube.com/search?q=Bonobo%20Kiara"
     }
   ],
-  "nativeLookupCursor": 234,
+  "nativeLookupCursor": 252,
   "reviewedNativeApple": [
     {
       "title": "Tarantula",
@@ -9555,6 +9555,86 @@
       "genre": "Hip-Hop",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f8/6a/3d/f86a3db0-d518-cd49-c0c9-25e767ae0a6d/075679456861.jpg/400x400bb.jpg",
       "artSource": "https://music.apple.com/gb/album/juicy/204669415?i=204669680&uo=4"
+    },
+    "https://music.youtube.com/search?q=James%20Brown%20Get%20Up%20(I%20Feel%20Like%20Being%20a)%20Sex%20Machine": {
+      "title": "Get Up (I Feel Like Being a) Sex Machine",
+      "artist": "James Brown",
+      "originalUrl": "https://music.youtube.com/search?q=James%20Brown%20Get%20Up%20(I%20Feel%20Like%20Being%20a)%20Sex%20Machine",
+      "source": "https://music.apple.com/gb/album/get-up-i-feel-like-being-a-sex-machine/1888436613?i=1888437214",
+      "checked": "2026-11-28",
+      "genre": "Funk & Disco",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9e/b0/1b/9eb01b5d-7a4a-d31b-aa2f-54b1daaacbb0/196873808833.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/get-up-i-feel-like-being-a-sex-machine/1888436613?i=1888437214&uo=4"
+    },
+    "https://music.youtube.com/search?q=Kool%20%26%20The%20Gang%20Get%20Down%20On%20It": {
+      "title": "Get Down On It",
+      "artist": "Kool & The Gang",
+      "originalUrl": "https://music.youtube.com/search?q=Kool%20%26%20The%20Gang%20Get%20Down%20On%20It",
+      "source": "https://music.apple.com/gb/album/get-down-on-it/1444080670?i=1444081381",
+      "checked": "2026-11-28",
+      "genre": "Funk & Disco",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/16/d1/9d/16d19d4c-fcb5-b67b-7a43-21ba432d9614/00602547217189.rgb.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/get-down-on-it/1444080670?i=1444081381&uo=4"
+    },
+    "https://music.youtube.com/search?q=Donna%20Summer%20I%20Feel%20Love": {
+      "title": "I Feel Love",
+      "artist": "Donna Summer",
+      "originalUrl": "https://music.youtube.com/search?q=Donna%20Summer%20I%20Feel%20Love",
+      "source": "https://music.apple.com/gb/album/i-feel-love/1442959303?i=1442959426",
+      "checked": "2026-11-28",
+      "genre": "Funk & Disco",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/82/13/19/8213190b-60a9-95cd-9cc0-0948e08a085a/06UMGIM05259.rgb.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/i-feel-love/1442959303?i=1442959426&uo=4"
+    },
+    "https://music.youtube.com/search?q=KC%20and%20the%20Sunshine%20Band%20Get%20Down%20Tonight": {
+      "title": "Get Down Tonight",
+      "artist": "KC and the Sunshine Band",
+      "originalUrl": "https://music.youtube.com/search?q=KC%20and%20the%20Sunshine%20Band%20Get%20Down%20Tonight",
+      "source": "https://music.apple.com/gb/album/get-down-tonight/111173162?i=111172566",
+      "checked": "2026-11-28",
+      "genre": "Funk & Disco",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/81/41/7e/81417e6f-36ec-0007-bb78-d414ba9eb7ab/mzi.rcgdqmny.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/get-down-tonight/111173162?i=111172566&uo=4"
+    },
+    "https://music.youtube.com/search?q=Patrice%20Rushen%20Forget%20Me%20Nots": {
+      "title": "Forget Me Nots",
+      "artist": "Patrice Rushen",
+      "originalUrl": "https://music.youtube.com/search?q=Patrice%20Rushen%20Forget%20Me%20Nots",
+      "source": "https://music.apple.com/gb/album/forget-me-nots/1319492818?i=1319492819",
+      "checked": "2026-11-28",
+      "genre": "Funk & Disco",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/7b/e2/62/7be26233-2c8d-2be2-5063-c05d4e699af8/0730003316951_1448.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/forget-me-nots/1319492818?i=1319492819&uo=4"
+    },
+    "https://music.youtube.com/search?q=The%20Gap%20Band%20Outstanding": {
+      "title": "Outstanding",
+      "artist": "The Gap Band",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Gap%20Band%20Outstanding",
+      "source": "https://music.apple.com/gb/album/outstanding/1424520684?i=1424520692",
+      "checked": "2026-11-28",
+      "genre": "Funk & Disco",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/fa/ea/dd/faeadd17-1a37-54a0-caff-5a7e2c71c789/06UMGIM06524.rgb.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/outstanding/1424520684?i=1424520692&uo=4"
+    },
+    "https://music.youtube.com/search?q=Aaliyah%20Try%20Again": {
+      "title": "Try Again",
+      "artist": "Aaliyah",
+      "originalUrl": "https://music.youtube.com/search?q=Aaliyah%20Try%20Again",
+      "source": "https://music.apple.com/gb/album/try-again/1816084271?i=1816084755",
+      "checked": "2026-11-28",
+      "genre": "R&B",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/22/5c/5c/225c5cd1-4ab7-edd2-1490-b44afa1416cf/5034644712819.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/try-again/1816084271?i=1816084755&uo=4"
+    },
+    "https://music.youtube.com/search?q=TLC%20No%20Scrubs": {
+      "title": "No Scrubs",
+      "artist": "TLC",
+      "originalUrl": "https://music.youtube.com/search?q=TLC%20No%20Scrubs",
+      "source": "https://music.apple.com/gb/album/no-scrubs/298575243?i=298575248",
+      "checked": "2026-11-28",
+      "genre": "R&B",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d0/94/0f/d0940f87-3c4e-4e47-7ca8-86272fc93aab/dj.egyjyybr.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/no-scrubs/298575243?i=298575248&uo=4"
     }
   }
 }
