@@ -4119,7 +4119,7 @@
       "originalUrl": "https://music.youtube.com/search?q=Bonobo%20Kiara"
     }
   ],
-  "nativeLookupCursor": 144,
+  "nativeLookupCursor": 162,
   "reviewedNativeApple": [
     {
       "title": "Tarantula",
@@ -4854,6 +4854,132 @@
       "artist": "Jimmy Cliff",
       "originalUrl": "https://music.youtube.com/search?q=Jimmy%20Cliff%20Many%20Rivers%20to%20Cross",
       "source": "https://music.apple.com/gb/album/many-rivers-to-cross/1443847616?i=1443847620",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Wicked Games",
+      "artist": "The Weeknd",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Weeknd%20Wicked%20Games",
+      "source": "https://music.apple.com/gb/album/wicked-games/1550877895?i=1550878110",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Family Affair",
+      "artist": "Mary J. Blige",
+      "originalUrl": "https://music.youtube.com/search?q=Mary%20J.%20Blige%20Family%20Affair",
+      "source": "https://music.apple.com/gb/album/family-affair/1442964062?i=1442964068",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Ex-Factor",
+      "artist": "Lauryn Hill",
+      "originalUrl": "https://music.youtube.com/search?q=Lauryn%20Hill%20Ex-Factor",
+      "source": "https://music.apple.com/gb/album/ex-factor/1276760743?i=1276760746",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "What's Going On",
+      "artist": "Marvin Gaye",
+      "originalUrl": "https://music.youtube.com/search?q=Marvin%20Gaye%20What's%20Going%20On",
+      "source": "https://music.apple.com/gb/album/whats-going-on/1538081586?i=1538081594",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Respect",
+      "artist": "Aretha Franklin",
+      "originalUrl": "https://music.youtube.com/search?q=Aretha%20Franklin%20Respect",
+      "source": "https://music.apple.com/gb/album/respect/266602438?i=266602664",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "(Sittin' On) The Dock of the Bay",
+      "artist": "Otis Redding",
+      "originalUrl": "https://music.youtube.com/search?q=Otis%20Redding%20(Sittin'%20On)%20The%20Dock%20of%20the%20Bay",
+      "source": "https://music.apple.com/gb/album/sittin-on-the-dock-of-the-bay/995809797?i=995809798",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Bohemian Rhapsody",
+      "artist": "Queen",
+      "originalUrl": "https://music.youtube.com/search?q=Queen%20Bohemian%20Rhapsody",
+      "source": "https://music.apple.com/gb/album/bohemian-rhapsody/6781027361?i=6781027645",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Wish You Were Here",
+      "artist": "Pink Floyd",
+      "originalUrl": "https://music.youtube.com/search?q=Pink%20Floyd%20Wish%20You%20Were%20Here",
+      "source": "https://music.apple.com/gb/album/wish-you-were-here/1065973975?i=1065973980",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "The Chain",
+      "artist": "Fleetwood Mac",
+      "originalUrl": "https://music.youtube.com/search?q=Fleetwood%20Mac%20The%20Chain",
+      "source": "https://music.apple.com/gb/album/the-chain/594061854?i=594061861",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Gimme Shelter",
+      "artist": "The Rolling Stones",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Rolling%20Stones%20Gimme%20Shelter",
+      "source": "https://music.apple.com/gb/album/gimme-shelter/1440764786?i=1440765880",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "All Along the Watchtower",
+      "artist": "Jimi Hendrix",
+      "originalUrl": "https://music.youtube.com/search?q=Jimi%20Hendrix%20All%20Along%20the%20Watchtower",
+      "source": "https://music.apple.com/gb/album/all-along-the-watchtower/344803075?i=344803162",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Back in Black",
+      "artist": "AC/DC",
+      "originalUrl": "https://music.youtube.com/search?q=AC%2FDC%20Back%20in%20Black",
+      "source": "https://music.apple.com/gb/album/back-in-black/574050396?i=574050602",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Sultans of Swing",
+      "artist": "Dire Straits",
+      "originalUrl": "https://music.youtube.com/search?q=Dire%20Straits%20Sultans%20of%20Swing",
+      "source": "https://music.apple.com/gb/album/sultans-of-swing/1440801714?i=1440801919",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Baba O'Riley",
+      "artist": "The Who",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Who%20Baba%20O'Riley",
+      "source": "https://music.apple.com/gb/album/baba-oriley/1440815866?i=1440815872",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Heroes",
+      "artist": "David Bowie",
+      "originalUrl": "https://music.youtube.com/search?q=David%20Bowie%20Heroes",
+      "source": "https://music.apple.com/gb/album/heroes/929304258?i=929304293",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "505",
+      "artist": "Arctic Monkeys",
+      "originalUrl": "https://music.youtube.com/search?q=Arctic%20Monkeys%20505",
+      "source": "https://music.apple.com/gb/album/505/251126923?i=251127052",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Last Nite",
+      "artist": "The Strokes",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Strokes%20Last%20Nite",
+      "source": "https://music.apple.com/gb/album/last-nite/269080434?i=269080590",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "There Is a Light That Never Goes Out",
+      "artist": "The Smiths",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Smiths%20There%20Is%20a%20Light%20That%20Never%20Goes%20Out",
+      "source": "https://music.apple.com/gb/album/there-is-a-light-that-never-goes-out/1257810218?i=1257810949",
       "checked": "2026-11-28"
     }
   ],
