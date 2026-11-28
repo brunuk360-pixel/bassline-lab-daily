@@ -28,8 +28,11 @@ def validate_discover10(data):
         for id in ids:
             assert id in rows, "Missing permanent recording"
             row = rows[id]
-            assert row[4] == genre, "Discover 10 recording must use the exact room genre"
-            assert row[5] == "Discovery track", "Only reviewed individual recordings in rotating rooms"
+            # Reuse established track IDs instead of duplicating historical saves.
+            # Older catalogue tags/subgenres need an explicit exact recording review.
+            review = feed.get("recordings", {}).get(id, {})
+            if row[4] != genre or row[5] != "Discovery track":
+                assert (review.get("title"), review.get("artist"), review.get("url"), review.get("genre"), review.get("kind")) == (row[1], row[2], row[6], genre, "track"), "Existing record requires exact reviewed room membership"
             identity = (row[1].strip().casefold(), row[2].strip().casefold())
             assert all(identity) and identity not in identities, "Duplicate recording"
             identities.add(identity)
