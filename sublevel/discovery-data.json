@@ -3767,7 +3767,7 @@
       "originalUrl": "https://music.youtube.com/search?q=Bonobo%20Kiara"
     }
   ],
-  "nativeLookupCursor": 54,
+  "nativeLookupCursor": 72,
   "reviewedNativeApple": [
     {
       "title": "Tarantula",
@@ -3991,6 +3991,132 @@
       "artist": "D'Angelo",
       "originalUrl": "https://music.youtube.com/search?q=D'Angelo%20Brown%20Sugar",
       "source": "https://music.apple.com/gb/album/brown-sugar/1444063061?i=1444063071",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Ain't No Sunshine",
+      "artist": "Bill Withers",
+      "originalUrl": "https://music.youtube.com/search?q=Bill%20Withers%20Ain't%20No%20Sunshine",
+      "source": "https://music.apple.com/gb/album/aint-no-sunshine/293521570?i=293521573",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Let's Stay Together",
+      "artist": "Al Green",
+      "originalUrl": "https://music.youtube.com/search?q=Al%20Green%20Let's%20Stay%20Together",
+      "source": "https://music.apple.com/gb/album/lets-stay-together/976362815?i=976362823",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "A Change Is Gonna Come",
+      "artist": "Sam Cooke",
+      "originalUrl": "https://music.youtube.com/search?q=Sam%20Cooke%20A%20Change%20Is%20Gonna%20Come",
+      "source": "https://music.apple.com/gb/album/a-change-is-gonna-come/1440495264?i=1440495265",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Feeling Good",
+      "artist": "Nina Simone",
+      "originalUrl": "https://music.youtube.com/search?q=Nina%20Simone%20Feeling%20Good",
+      "source": "https://music.apple.com/gb/album/feeling-good/1445667726?i=1445668114",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Move On Up",
+      "artist": "Curtis Mayfield",
+      "originalUrl": "https://music.youtube.com/search?q=Curtis%20Mayfield%20Move%20On%20Up",
+      "source": "https://music.apple.com/gb/album/move-on-up/1858868586?i=1858868822",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "As",
+      "artist": "Stevie Wonder",
+      "originalUrl": "https://music.youtube.com/search?q=Stevie%20Wonder%20As",
+      "source": "https://music.apple.com/gb/album/as/1745597958?i=1745599707",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "At Last",
+      "artist": "Etta James",
+      "originalUrl": "https://music.youtube.com/search?q=Etta%20James%20At%20Last",
+      "source": "https://music.apple.com/gb/album/at-last/1440838775?i=1440839443",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Good Times",
+      "artist": "Chic",
+      "originalUrl": "https://music.youtube.com/search?q=Chic%20Good%20Times",
+      "source": "https://music.apple.com/gb/album/good-times/300994537?i=300994538",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "He's the Greatest Dancer",
+      "artist": "Sister Sledge",
+      "originalUrl": "https://music.youtube.com/search?q=Sister%20Sledge%20He's%20the%20Greatest%20Dancer",
+      "source": "https://music.apple.com/gb/album/hes-the-greatest-dancer/281713717?i=281713751",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "September",
+      "artist": "Earth, Wind & Fire",
+      "originalUrl": "https://music.youtube.com/search?q=Earth%2C%20Wind%20%26%20Fire%20September",
+      "source": "https://music.apple.com/gb/album/september/1456623332?i=1456623340",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Flash Light",
+      "artist": "Parliament",
+      "originalUrl": "https://music.youtube.com/search?q=Parliament%20Flash%20Light",
+      "source": "https://music.apple.com/gb/album/flash-light/1434913911?i=1434914315",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Get Up (I Feel Like Being a) Sex Machine",
+      "artist": "James Brown",
+      "originalUrl": "https://music.youtube.com/search?q=James%20Brown%20Get%20Up%20(I%20Feel%20Like%20Being%20a)%20Sex%20Machine",
+      "source": "https://music.apple.com/gb/album/get-up-i-feel-like-being-a-sex-machine/1888436613?i=1888437214",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Get Down On It",
+      "artist": "Kool & The Gang",
+      "originalUrl": "https://music.youtube.com/search?q=Kool%20%26%20The%20Gang%20Get%20Down%20On%20It",
+      "source": "https://music.apple.com/gb/album/get-down-on-it/1444080670?i=1444081381",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "I Feel Love",
+      "artist": "Donna Summer",
+      "originalUrl": "https://music.youtube.com/search?q=Donna%20Summer%20I%20Feel%20Love",
+      "source": "https://music.apple.com/gb/album/i-feel-love/1442959303?i=1442959426",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Get Down Tonight",
+      "artist": "KC and the Sunshine Band",
+      "originalUrl": "https://music.youtube.com/search?q=KC%20and%20the%20Sunshine%20Band%20Get%20Down%20Tonight",
+      "source": "https://music.apple.com/gb/album/get-down-tonight/111173162?i=111172566",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Forget Me Nots",
+      "artist": "Patrice Rushen",
+      "originalUrl": "https://music.youtube.com/search?q=Patrice%20Rushen%20Forget%20Me%20Nots",
+      "source": "https://music.apple.com/gb/album/forget-me-nots/1319492818?i=1319492819",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Outstanding",
+      "artist": "The Gap Band",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Gap%20Band%20Outstanding",
+      "source": "https://music.apple.com/gb/album/outstanding/1424520684?i=1424520692",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Kashmir",
+      "artist": "Led Zeppelin",
+      "originalUrl": "https://music.youtube.com/search?q=Led%20Zeppelin%20Kashmir",
+      "source": "https://music.apple.com/gb/album/kashmir/580707980?i=580708059",
       "checked": "2026-11-28"
     }
   ],
