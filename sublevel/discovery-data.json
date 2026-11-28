@@ -2377,6 +2377,22 @@
       "source": "https://www.youtube.com/watch?v=JjNcukPxxds",
       "evidence": "Laurent Garnier official artist channel — exact title and artist; indexed official audio. Direct audio and embedding availability not tested.",
       "checked": "2026-11-28"
+    },
+    {
+      "title": "Red Alert",
+      "artist": "Basement Jaxx",
+      "originalUrl": "https://music.youtube.com/search?q=Basement%20Jaxx%20Red%20Alert",
+      "source": "https://www.youtube.com/watch?v=SJyhZ-3Z8A8",
+      "evidence": "Official music video indexed on YouTube, corroborated by Ticketmaster artist feature https://discover.ticketmaster.co.uk/music/the-best-basement-jaxx-tracks-ranked-65974/",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "You Don't Know Me",
+      "artist": "Armand Van Helden",
+      "originalUrl": "https://music.youtube.com/search?q=Armand%20Van%20Helden%20You%20Don't%20Know%20Me",
+      "source": "https://www.youtube.com/watch?v=pJWUz8W2cuo",
+      "evidence": "London Records official audio featuring Duane Harden",
+      "checked": "2026-11-28"
     }
   ],
   "dailyEditorial": {
@@ -4416,6 +4432,36 @@
       "key": "C major",
       "source": "https://songbpm.com/@dj-fresh/golddust---original-mix",
       "note": "2010 original 3:12 mix",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Losing It",
+      "artist": "FISHER",
+      "bpm": 125,
+      "key": "D major",
+      "source": "https://songbpm.com/%40fisher/losing-it-4BBqi2Vtmo",
+      "note": "4:10 catalogue recording",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Cola",
+      "artist": "CamelPhat & Elderbrook",
+      "bpm": 122,
+      "key": null,
+      "source": "https://songbpm.com/%40camelphat/cola-k85v3",
+      "note": "3:44 version; key pending mix-specific corroboration",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Red Alert",
+      "artist": "Basement Jaxx",
+      "bpm": 127,
+      "key": null,
+      "source": "https://songbpm.com/%40basement-jaxx/red-alert",
+      "note": "Catalogue tempo; key pending verification",
       "checked": "2026-11-28",
       "method": "catalogue estimate"
     }
