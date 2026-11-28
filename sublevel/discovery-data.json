@@ -3775,7 +3775,7 @@
       "originalUrl": "https://music.youtube.com/search?q=Bonobo%20Kiara"
     }
   ],
-  "nativeLookupCursor": 72,
+  "nativeLookupCursor": 90,
   "reviewedNativeApple": [
     {
       "title": "Tarantula",
@@ -4125,6 +4125,132 @@
       "artist": "Led Zeppelin",
       "originalUrl": "https://music.youtube.com/search?q=Led%20Zeppelin%20Kashmir",
       "source": "https://music.apple.com/gb/album/kashmir/580707980?i=580708059",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "War Pigs",
+      "artist": "Black Sabbath",
+      "originalUrl": "https://music.youtube.com/search?q=Black%20Sabbath%20War%20Pigs",
+      "source": "https://music.apple.com/gb/album/war-pigs/1451206490?i=1451206495",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Master of Puppets",
+      "artist": "Metallica",
+      "originalUrl": "https://music.youtube.com/search?q=Metallica%20Master%20of%20Puppets",
+      "source": "https://music.apple.com/gb/album/master-of-puppets/1440901428?i=1440901431",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Hallowed Be Thy Name",
+      "artist": "Iron Maiden",
+      "originalUrl": "https://music.youtube.com/search?q=Iron%20Maiden%20Hallowed%20Be%20Thy%20Name",
+      "source": "https://music.apple.com/gb/album/hallowed-be-thy-name/979953728?i=979954064",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Holy Wars... The Punishment Due",
+      "artist": "Megadeth",
+      "originalUrl": "https://music.youtube.com/search?q=Megadeth%20Holy%20Wars...%20The%20Punishment%20Due",
+      "source": "https://music.apple.com/gb/album/holy-wars-the-punishment-due/724648893?i=724649275",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Raining Blood",
+      "artist": "Slayer",
+      "originalUrl": "https://music.youtube.com/search?q=Slayer%20Raining%20Blood",
+      "source": "https://music.apple.com/gb/album/raining-blood/1733768895?i=1733769810",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Walk",
+      "artist": "Pantera",
+      "originalUrl": "https://music.youtube.com/search?q=Pantera%20Walk",
+      "source": "https://music.apple.com/gb/album/walk/262515094?i=262515254",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Chop Suey!",
+      "artist": "System of a Down",
+      "originalUrl": "https://music.youtube.com/search?q=System%20of%20a%20Down%20Chop%20Suey!",
+      "source": "https://music.apple.com/gb/album/chop-suey/298167813?i=298167819",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Duality",
+      "artist": "Slipknot",
+      "originalUrl": "https://music.youtube.com/search?q=Slipknot%20Duality",
+      "source": "https://music.apple.com/gb/album/duality/926182864?i=926187884",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Schism",
+      "artist": "Tool",
+      "originalUrl": "https://music.youtube.com/search?q=Tool%20Schism",
+      "source": "https://music.apple.com/gb/album/schism/1474185412?i=1474185654",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Flying Whales",
+      "artist": "Gojira",
+      "originalUrl": "https://music.youtube.com/search?q=Gojira%20Flying%20Whales",
+      "source": "https://music.apple.com/gb/album/flying-whales/213374112?i=213374170",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Like a Prayer",
+      "artist": "Madonna",
+      "originalUrl": "https://music.youtube.com/search?q=Madonna%20Like%20a%20Prayer",
+      "source": "https://music.apple.com/gb/album/like-a-prayer/1874757108?i=1874757282",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Can't Get You Out of My Head",
+      "artist": "Kylie Minogue",
+      "originalUrl": "https://music.youtube.com/search?q=Kylie%20Minogue%20Can't%20Get%20You%20Out%20of%20My%20Head",
+      "source": "https://music.apple.com/gb/album/cant-get-you-out-of-my-head/726320287?i=726320692",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Toxic",
+      "artist": "Britney Spears",
+      "originalUrl": "https://music.youtube.com/search?q=Britney%20Spears%20Toxic",
+      "source": "https://music.apple.com/gb/album/toxic/251947909?i=251948354",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Bad Romance",
+      "artist": "Lady Gaga",
+      "originalUrl": "https://music.youtube.com/search?q=Lady%20Gaga%20Bad%20Romance",
+      "source": "https://music.apple.com/gb/album/bad-romance/1476095083?i=1476095084",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Don't Start Now",
+      "artist": "Dua Lipa",
+      "originalUrl": "https://music.youtube.com/search?q=Dua%20Lipa%20Don't%20Start%20Now",
+      "source": "https://music.apple.com/gb/album/dont-start-now/1484636581?i=1484636829",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Dancing on My Own",
+      "artist": "Robyn",
+      "originalUrl": "https://music.youtube.com/search?q=Robyn%20Dancing%20on%20My%20Own",
+      "source": "https://music.apple.com/gb/album/dancing-on-my-own/1444873630?i=1444873822",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Style",
+      "artist": "Taylor Swift",
+      "originalUrl": "https://music.youtube.com/search?q=Taylor%20Swift%20Style",
+      "source": "https://music.apple.com/gb/album/style/1445888258?i=1445888386",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "bad guy",
+      "artist": "Billie Eilish",
+      "originalUrl": "https://music.youtube.com/search?q=Billie%20Eilish%20bad%20guy",
+      "source": "https://music.apple.com/gb/album/bad-guy/1450695723?i=1450695739",
       "checked": "2026-11-28"
     }
   ],
