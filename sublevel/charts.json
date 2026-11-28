@@ -262,7 +262,10 @@
         {
           "rank": 6,
           "title": "Deja Vu (N.W.N. Remix)",
-          "artist": "Stogov"
+          "artist": "Stogov",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/00/ec/f7/00ecf7a2-bddd-0d96-41a8-13255b6828ff/cover.jpg/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/deja-vu-n-w-n-remix/6826288719?i=6826288721&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/deja-vu-n-w-n-remix/6826288719?i=6826288721"
         },
         {
           "rank": 7,
@@ -340,7 +343,10 @@
         {
           "rank": 7,
           "title": "Wisdom To The Wise (Joris Voorn Remix)",
-          "artist": "Dave Clarke, Joris Voorn"
+          "artist": "Dave Clarke, Joris Voorn",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/78/96/3d/78963dfa-7fde-13a2-c8cc-875f0fbf2d91/cover.jpg/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/wisdom-to-the-wise-joris-voorn-remix/6812430248?i=6812430249&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/wisdom-to-the-wise-joris-voorn-remix/6812430248?i=6812430249"
         },
         {
           "rank": 8,
@@ -480,7 +486,10 @@
         {
           "rank": 7,
           "title": "Unye Unye",
-          "artist": "Zapapaya, Captain Planet, Son Palenque"
+          "artist": "Zapapaya, Captain Planet, Son Palenque",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d7/f5/80/d7f580c5-d871-a27c-863e-b0b8d29a61b4/4251353222670.png/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/unye-unye/6825853822?i=6825853823&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/unye-unye/6825853822?i=6825853823"
         },
         {
           "rank": 8,
@@ -1132,7 +1141,10 @@
         {
           "rank": 6,
           "title": "PURPLE RAIN",
-          "artist": "PRINCE & THE REVOLUTION"
+          "artist": "PRINCE & THE REVOLUTION",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/00/17/f2/0017f24f-e580-b77a-71a8-1bc7b75881bf/603497822065.jpg/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/purple-rain/1746833068?i=1746833484&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/purple-rain/1746833068?i=1746833484"
         },
         {
           "rank": 7,
@@ -2152,5 +2164,5 @@
       "Broader DJ-play category, not trip-hop-only; sample: 85 DJs and 77 sets."
     ]
   ],
-  "lookupCursor": 288
+  "lookupCursor": 300
 }
