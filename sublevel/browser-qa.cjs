@@ -398,6 +398,27 @@ const server=http.createServer((req,res)=>{
  await check("Saved library tabs",async()=>{await nav("Saved");await page.waitForSelector(".sl-library-entry");await page.click(".sl-library-entry button");await page.waitForSelector(".sl-library-tabs");assert.equal(await page.evaluate(()=>document.querySelectorAll(".sl-library-tab").length),7);await page.evaluate(()=>[...document.querySelectorAll(".sl-library-tab")].find(b=>b.textContent==="Profile & data").click());assert.ok(await page.$(".sl-library-account"));await page.click(".sl-d-close");await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open&&!document.querySelector("#app").inert);await settle()});
  await check("Unsigned link",async()=>{await nav("Today");await page.waitForSelector(".sl-u-entry");assert.equal(await page.$eval(".sl-u-primary",a=>a.href),"https://sublevel-unsigned-xvpf.onrender.com/")});
  for(const width of [320,360,430,1280])await check(width+"px homepage layout",async()=>{await page.setViewport({width,height:844,isMobile:width<700,hasTouch:width<700,deviceScaleFactor:1});await page.reload({waitUntil:"domcontentloaded"});await page.waitForSelector(".sl-home-index");assert.equal(await overflow(),false)});
+ await check("All main navigation and discovery shortcuts open directly without Back",async()=>{
+ await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true,deviceScaleFactor:1});
+ await page.goto(origin+"/",{waitUntil:"domcontentloaded"});await page.waitForSelector("#app .night-home");await settle();
+ const tabs=await page.evaluate(()=>[...document.querySelectorAll(".bottom button[data-nav-label]")].map(n=>n.dataset.navLabel));
+ assert.ok(tabs.includes("Today")&&tabs.includes("Genres")&&tabs.includes("Explore")&&tabs.includes("Saved"));
+ for(const name of tabs){
+  await nav(name);await new Promise(r=>setTimeout(r,500));
+  const active=await page.evaluate(()=>({nav:document.querySelector(".bottom button.active")?.dataset.navLabel,home:!!document.querySelector("#app .night-home")}));
+  assert.equal(active.nav,name,name+" remains selected without Back");assert.equal(active.home,name==="Today",name+" must not display the wrong page");
+ }
+ const rooms=["daily","artists","samples","history","early","gems","journey","playable"];
+ for(let i=0;i<rooms.length;i++){
+  await nav("Explore");await page.waitForFunction(()=>document.querySelectorAll(".sl-d-shortcut").length===8);
+  const selector=".sl-d-shortcut:nth-child("+(i+1)+")";await clickStable(selector);
+  await page.waitForSelector('.sl-discovery-dialog[open][data-room="'+rooms[i]+'"]');await new Promise(r=>setTimeout(r,500));
+  assert.equal(await page.$eval(".sl-discovery-dialog[open]",n=>n.dataset.room),rooms[i],"Explore shortcut remains on selected room");
+  await clickStable(".sl-d-close");await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open&&!document.querySelector("#app").inert);await settle();
+  assert.equal(await page.evaluate(()=>document.querySelector(".bottom button.active")?.dataset.navLabel),"Explore","Close restores Explore");
+ }
+ await nav("Today");
+ });
  await check("Mobile browser Back and Forward across discovery and native navigation",async()=>{
  await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true,deviceScaleFactor:1});await page.goto(origin+"/",{waitUntil:"domcontentloaded"});await page.waitForSelector("#app .night-home");await settle();
  const tapNamed=async(selector,fragment)=>{const found=await page.evaluate((selector,fragment)=>{const node=[...document.querySelectorAll(selector)].find(n=>n.textContent.trim().toLowerCase().includes(fragment.toLowerCase())&&n.getClientRects().length);if(!node)return false;node.setAttribute("data-qa-history-target","true");return true},selector,fragment);assert.ok(found,"Visible navigation control: "+fragment);await clickStable('[data-qa-history-target="true"]');await page.evaluate(()=>document.querySelectorAll('[data-qa-history-target]').forEach(n=>n.removeAttribute("data-qa-history-target")))};
