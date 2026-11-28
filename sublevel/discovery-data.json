@@ -3767,7 +3767,7 @@
       "originalUrl": "https://music.youtube.com/search?q=Bonobo%20Kiara"
     }
   ],
-  "nativeLookupCursor": 36,
+  "nativeLookupCursor": 54,
   "reviewedNativeApple": [
     {
       "title": "Tarantula",
@@ -3928,6 +3928,69 @@
       "artist": "Flux Pavilion",
       "originalUrl": "https://music.youtube.com/search?q=Flux%20Pavilion%20I%20Can't%20Stop",
       "source": "https://music.apple.com/gb/album/i-cant-stop/1769016649?i=1769016658",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Mass Appeal",
+      "artist": "Gang Starr",
+      "originalUrl": "https://music.youtube.com/search?q=Gang%20Starr%20Mass%20Appeal",
+      "source": "https://music.apple.com/gb/album/mass-appeal/720099358?i=720099920",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Wot Do U Call It?",
+      "artist": "Wiley",
+      "originalUrl": "https://music.youtube.com/search?q=Wiley%20Wot%20Do%20U%20Call%20It%3F",
+      "source": "https://music.apple.com/gb/album/wot-do-u-call-it/1136792572?i=1136793490",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "I Luv U",
+      "artist": "Dizzee Rascal",
+      "originalUrl": "https://music.youtube.com/search?q=Dizzee%20Rascal%20I%20Luv%20U",
+      "source": "https://music.apple.com/gb/album/i-luv-u/256707485?i=256707543",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Shutdown",
+      "artist": "Skepta",
+      "originalUrl": "https://music.youtube.com/search?q=Skepta%20Shutdown",
+      "source": "https://music.apple.com/gb/album/shutdown/1168849247?i=1168849332",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "96 F**kries",
+      "artist": "JME",
+      "originalUrl": "https://music.youtube.com/search?q=JME%2096%20F**kries",
+      "source": "https://music.apple.com/gb/album/96-f-kries/1168969548?i=1168969693",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Try Again",
+      "artist": "Aaliyah",
+      "originalUrl": "https://music.youtube.com/search?q=Aaliyah%20Try%20Again",
+      "source": "https://music.apple.com/gb/album/try-again/1816084271?i=1816084755",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "No Scrubs",
+      "artist": "TLC",
+      "originalUrl": "https://music.youtube.com/search?q=TLC%20No%20Scrubs",
+      "source": "https://music.apple.com/gb/album/no-scrubs/298575243?i=298575248",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "U Remind Me",
+      "artist": "Usher",
+      "originalUrl": "https://music.youtube.com/search?q=Usher%20U%20Remind%20Me",
+      "source": "https://music.apple.com/gb/album/u-remind-me/268532446?i=268532453",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Brown Sugar",
+      "artist": "D'Angelo",
+      "originalUrl": "https://music.youtube.com/search?q=D'Angelo%20Brown%20Sugar",
+      "source": "https://music.apple.com/gb/album/brown-sugar/1444063061?i=1444063071",
       "checked": "2026-11-28"
     }
   ],
