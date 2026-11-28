@@ -7,6 +7,12 @@ The GitHub copy is authoritative; downloaded copies may become stale. If GitHub 
 
 ## Latest resume point — 28 November 2026, UK time
 
+### Discover 10 and chart separation verified at 21:54 UK
+
+- The current Discover lists overlapped published chart entries in 24 slots: four Drum & Bass, ten House and ten UK Garage. Replaced only those slots in the 28 November edition, using eleven verified November releases and thirteen external catalogue discoveries. This is a same-date editorial correction. All previous stable recording IDs, saved references, track facts and chart rankings were preserved. The replacements have matched sources, covers and verified track details.
+- Release `2fffc42058eb4f14fc2e4858f3f8d5c0245daab9` went live as Render deployment `dep-dc5kp1s9v7es73av39o0` at 21:54:28 UK. Verified the live manifest contains 200 distinct current recording IDs across 20 rooms and zero matches against published chart snapshots. All 33 Render browser checks passed. Sampled the replacement player and dossier on all three affected genre pages at 390px and 1280px. Audio playback itself was outside the check.
+- The build now checks current editions against every chart snapshot in the directory and rejects overlaps by normalized recording and known exact provider IDs. It checks with the proposed chart feed before and after catalogue enrichment. Distinct named remixes are retained as separate recordings; historic Discover archives remain untouched. The scheduled task uses the same preflight with `python sublevel/discover10.py PREVIOUS_DISCOVERY_JSON CANDIDATE_DISCOVERY_JSON --charts CANDIDATE_CHARTS_JSON`. It is still enabled for 29 November at 08:00 UK. The next step remains verification of the unattended rollover and its archives.
+
 ### Track information and edition preservation verified at 21:45 UK
 
 - SUBLEVEL remains a music-discovery publication with a permanent recording catalogue, source-backed dossiers, editorial genre rooms and archives, genuine artwork, and an official in-site player. Discover 10 rotates the room's dated list of recording IDs. The original room track list, magazine, rankings and research remain available. The track arrow opens a dossier in place and the Listening Room continues to provide playback, queue, catalogue and related-record navigation.
