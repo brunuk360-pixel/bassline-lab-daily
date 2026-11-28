@@ -3775,7 +3775,7 @@
       "originalUrl": "https://music.youtube.com/search?q=Bonobo%20Kiara"
     }
   ],
-  "nativeLookupCursor": 90,
+  "nativeLookupCursor": 108,
   "reviewedNativeApple": [
     {
       "title": "Tarantula",
@@ -4251,6 +4251,90 @@
       "artist": "Billie Eilish",
       "originalUrl": "https://music.youtube.com/search?q=Billie%20Eilish%20bad%20guy",
       "source": "https://music.apple.com/gb/album/bad-guy/1450695723?i=1450695739",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Guess Who's Coming to Dinner",
+      "artist": "Black Uhuru",
+      "originalUrl": "https://music.youtube.com/search?q=Black%20Uhuru%20Guess%20Who's%20Coming%20to%20Dinner",
+      "source": "https://music.apple.com/gb/album/guess-whos-coming-to-dinner/540226987?i=540227105",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Bam Bam",
+      "artist": "Sister Nancy",
+      "originalUrl": "https://music.youtube.com/search?q=Sister%20Nancy%20Bam%20Bam",
+      "source": "https://music.apple.com/gb/album/bam-bam/309416842?i=309416854",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Unfinished Sympathy",
+      "artist": "Massive Attack",
+      "originalUrl": "https://music.youtube.com/search?q=Massive%20Attack%20Unfinished%20Sympathy",
+      "source": "https://music.apple.com/gb/album/unfinished-sympathy/724338637?i=724339232",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Glory Box",
+      "artist": "Portishead",
+      "originalUrl": "https://music.youtube.com/search?q=Portishead%20Glory%20Box",
+      "source": "https://music.apple.com/gb/album/glory-box/1440653096?i=1440653206",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Hell Is Round the Corner",
+      "artist": "Tricky",
+      "originalUrl": "https://music.youtube.com/search?q=Tricky%20Hell%20Is%20Round%20the%20Corner",
+      "source": "https://music.apple.com/gb/album/hell-is-round-the-corner/1444028647?i=1444028933",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Teardrop",
+      "artist": "Massive Attack",
+      "originalUrl": "https://music.youtube.com/search?q=Massive%20Attack%20Teardrop",
+      "source": "https://music.apple.com/gb/album/teardrop/724466069?i=724466700",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Midnight in a Perfect World",
+      "artist": "DJ Shadow",
+      "originalUrl": "https://music.youtube.com/search?q=DJ%20Shadow%20Midnight%20in%20a%20Perfect%20World",
+      "source": "https://music.apple.com/gb/album/midnight-in-a-perfect-world/1443112602?i=1443113893",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "La Femme d'Argent",
+      "artist": "Air",
+      "originalUrl": "https://music.youtube.com/search?q=Air%20La%20Femme%20d'Argent",
+      "source": "https://music.apple.com/gb/album/la-femme-dargent/697240234?i=697240265",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Destiny",
+      "artist": "Zero 7",
+      "originalUrl": "https://music.youtube.com/search?q=Zero%207%20Destiny",
+      "source": "https://music.apple.com/gb/album/destiny/712439140?i=712439367",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "The Sea",
+      "artist": "Morcheeba",
+      "originalUrl": "https://music.youtube.com/search?q=Morcheeba%20The%20Sea",
+      "source": "https://music.apple.com/gb/album/the-sea/39280545?i=39280557",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Rabbit in Your Headlights",
+      "artist": "UNKLE",
+      "originalUrl": "https://music.youtube.com/search?q=UNKLE%20Rabbit%20in%20Your%20Headlights",
+      "source": "https://music.apple.com/gb/album/rabbit-in-your-headlights/1372071375?i=1372071990",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Kiara",
+      "artist": "Bonobo",
+      "originalUrl": "https://music.youtube.com/search?q=Bonobo%20Kiara",
+      "source": "https://music.apple.com/gb/album/kiara/416292276?i=416292278",
       "checked": "2026-11-28"
     }
   ],
