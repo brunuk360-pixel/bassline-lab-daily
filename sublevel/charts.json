@@ -961,7 +961,10 @@
         {
           "rank": 5,
           "title": "HOUSEWIFE",
-          "artist": "TATE MCRAE"
+          "artist": "TATE MCRAE",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/69/64/e4/6964e483-c02c-e389-14f4-c426e8c65f2c/196874840146.jpg/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/housewife/6822497770?i=6822497774&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/housewife/6822497770?i=6822497774"
         },
         {
           "rank": 6,
@@ -1043,7 +1046,10 @@
         {
           "rank": 5,
           "title": "MERRY XMAS EVERYBODY",
-          "artist": "SLADE"
+          "artist": "SLADE",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b3/26/98/b3269802-3519-91f8-02db-b27f48c626df/12UMGIM58175.rgb.jpg/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/merry-xmas-everybody/1452758018?i=1452758019&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/merry-xmas-everybody/1452758018?i=1452758019"
         },
         {
           "rank": 6,
@@ -1118,7 +1124,10 @@
         {
           "rank": 5,
           "title": "MATERIAL LOVER",
-          "artist": "SIENNA SPIRO"
+          "artist": "SIENNA SPIRO",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a6/74/14/a674143b-9f3c-a148-b29b-b55457849ad1/26UMGIM46877.rgb.jpg/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/material-lover/1895776688?i=6764429256&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/material-lover/1895776688?i=6764429256"
         },
         {
           "rank": 6,
@@ -2143,5 +2152,5 @@
       "Broader DJ-play category, not trip-hop-only; sample: 85 DJs and 77 sets."
     ]
   ],
-  "lookupCursor": 276
+  "lookupCursor": 288
 }
