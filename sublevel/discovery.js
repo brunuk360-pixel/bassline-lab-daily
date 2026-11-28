@@ -150,7 +150,9 @@ function wishAlert(){
    }else{
     const dest=closingHistory?pendingNav:null;closingHistory=false;pendingNav=null;
     if(dialog?.open){dialog.close();await new Promise(resolve=>setTimeout(resolve,0))}
-    await restoreNative(entry?.native);
+    // A same-document popstate without our route is the original/legacy shell entry.
+    // Restore Home without pushing a new history entry; leaving the site remains normal.
+    await restoreNative(entry?.native||{nav:"Today",room:"",tab:"",scroll:0});
     if(dest){const b=[...document.querySelectorAll(".bottom button")].find(n=>n.dataset.navLabel===dest);b?.click();await frame();await frame();saveEntry(nativeEntry());window.scrollTo(0,0)}
    }
   }finally{restoringHistory=false}
