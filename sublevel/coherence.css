@@ -1,8 +1,8 @@
 
 /* SUBLEVEL / unified editorial system. Keep existing controls, content and routes. */
 :root{
- --sl-ink:#f3f5ef;--sl-muted:#b5c5c0;--sl-teal:#79c9b7;--sl-rule:#b5cbc32a;--sl-bg:#080e10;
- --base:#080e10!important;--surface:#101a1b!important;--raised:#182526!important;
+ --sl-ink:#f3f5ef;--sl-muted:#b5c5c0;--sl-teal:#79c9b7;--sl-rule:#b5cbc32a;--sl-bg:#000000;
+ --base:#000000!important;--surface:#111111!important;--raised:#202020!important;
  --text:#f3f5ef!important;--sub:#b5c5c0!important;--rule:#b5cbc32a!important;
  --design-accent:#79c9b7!important;--ed-accent:#79c9b7!important;--weekly-accent:#79c9b7!important;
  --crate-heading:"Space Grotesk",Arial,sans-serif;--crate-reading:"Space Grotesk","DM Sans",Arial,sans-serif;
@@ -103,3 +103,12 @@ html body .shell header.top .night-wordmark{filter:drop-shadow(0 1px 3px #000)!i
 html body :is(.shell,.sl-discovery-dialog,.sl-player) :is(a,button,input,select,textarea):focus-visible{
  outline:2px solid var(--sl-teal);outline-offset:3px
 }
+
+/* User-selected true black canvas. Preserve photographic banners, artwork,
+   genre-specific panels, accent colours and all layout/animation rules. */
+html,html body,html body .shell,html body #app,html body #app .night-home,
+html body .bottom{background:#000!important}
+html body dialog.sl-discovery-dialog,html body dialog.sl-discovery-dialog::backdrop{background:#000!important}
+html body .sl-discovery-dialog .sl-d-bar{background:#000!important}
+html body #app .night-home .sl-home-index{background:#111!important}
+html body .sl-player{background:#111!important}
