@@ -7,6 +7,11 @@ The GitHub copy is authoritative; downloaded copies may become stale. If GitHub 
 
 ## Latest resume point — 28 November 2026, UK time
 
+### Playback preference updated at 18:06 UK
+
+- Default in-site player order is now exact YouTube recording, then Spotify, then Apple Music. Other verified providers remain available, and listeners can switch manually among matched sources. A search URL does not count as a YouTube recording.
+- Commit `277734cf770e2c44f32491920c3583bb8c8c2de7` went live on Render as `dep-dc5he5mc6qcc7393aoj0` at 18:06:34 UK. All 33 isolated Render browser checks passed with zero page errors. Unit tests and an isolated smoke test of the public HTML verified the three provider choices. Actual provider audio was outside this check.
+
 - GitHub main matched the supplied handover at `8e4bc5f3212884f5c139594d35446059fdc4b62d` when this pass started. Its Render build `dep-dc5h0vijnfac73d693ag` went live at 17:38:17. Render reported 32/33 browser checks, zero uncaught page errors and the known history failure.
 - Navigation and chart retention commit `7fe93821f0363e39a9944e91beab907268916212` fixes the legacy hash router's duplicate entries and the extra route writes during tab replay. The regression starts on a fresh, unmodified Today URL, verifies three Back and three Forward steps, and checks that replay preserves both the original Today URL and the history length. The same test covers nested discovery and library views.
 - Trance commit `d8d10d832eb8634b1737d26064a2755e37c7c212` adds ten distinct permanent recording IDs, ten cover URLs and ten exact Apple Music track identities. This is the fourth dated Discover 10 room. Techno and Reggae & Dub remain in the cover research queue. The two retained chart records are “Movements” by Joe Milli and “Murder She Wrote” by Chaka Demus & Pliers.
