@@ -69,3 +69,13 @@ html body #app:has(.sl-genre-angled) .sl-genre-editorial h2{color:#f3f5ef!import
 html body #app:has(.sl-genre-angled) .sl-genre-editorial .sl-genre-kicker{color:var(--sl-genre-accent,#79c9b7)}
 @media(max-width:360px){html body #app .roomhead.sl-genre-angled{padding:12px 10px!important;min-height:144px!important}html body #app .roomhead.sl-genre-angled .roomcopy{width:66%!important;max-width:66%!important}}
 @media(min-width:700px){html body #app .roomhead.sl-genre-angled{padding:20px 24px!important}}
+
+/* Dated Discover 10: keep the native template in the DOM for chart rendering,
+   but hide its content while a reviewed daily edition is selected. */
+html body #app[data-sl-discover-daily] .sl-unified-genre-tabs ~ :not(.sl-discover-daily){display:none!important}
+.sl-discover-date{color:#b5c5c0;font-size:12px;margin:10px 0}
+.sl-discover-detail{padding:10px 8px 12px;color:#c5d3ce;font-size:13px}
+.sl-discover-detail[hidden]{display:none!important}
+.sl-discover-detail .sl-genre-source,.sl-discover-detail button{margin-right:10px}
+.sl-discover-list .cover img{width:100%;height:100%;object-fit:cover}
+.sl-discover-list .tracktitle{min-width:0;overflow-wrap:anywhere}
