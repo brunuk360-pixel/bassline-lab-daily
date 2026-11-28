@@ -141,6 +141,7 @@ function weeklyDirectory(){
  const section=make("section","sl-weekly-genres");
  section.append(make("span","sl-genre-kicker","SUBLEVEL / WEEKLY DISCOVERY"),make("h2",null,"Guest genres"));
  const latest=weeks[0],active=latest?feed.weeks[latest]:[];
+ if(latest)section.append(make("p","sl-discover-date","Week commencing "+latest));
  const shelf=make("div","sl-weekly-shelf"),results=make("div","sl-weekly-results");
  function showGenre(name,date){
   const edition=editionChoices(name).find(e=>e.date===date);
@@ -164,7 +165,7 @@ function weeklyDirectory(){
  const refresh=()=>{date.replaceChildren();for(const e of editionChoices(genre.value)){const opt=make("option",null,e.date);opt.value=e.date;date.append(opt)}};
  genre.addEventListener("change",refresh);refresh();label.append(genre);dateLabel.append(date);
  const view=button("View edition",()=>showGenre(genre.value,date.value),"sl-genre-back");view.disabled=!genres.length;
- history.append(label,dateLabel,view);section.append(shelf,history,results);host.append(section)
+ history.append(label,dateLabel,view);section.append(shelf,history,results);const credit=make("a","sl-genre-source","Scene photography credits ↗");credit.href="photo-credits.html";credit.target="_blank";credit.rel="noopener noreferrer";section.append(credit);host.append(section)
 }
 function mountDiscover(name,tabs){
  const edition=chooseEdition(name),api=window.SUBLEVELDiscover10;
