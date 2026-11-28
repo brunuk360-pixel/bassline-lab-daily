@@ -134,8 +134,12 @@ const editionChoices=name=>[D.discover10?.rooms?.[name],...(D.discover10?.archiv
 const archiveSelection=new Map();
 function chooseEdition(name){const choices=editionChoices(name);return choices.find(e=>e.date===archiveSelection.get(name))||choices[0]}
 function weeklyDirectory(){
- const feed=D.discover10,api=window.SUBLEVELDiscover10,host=app.querySelector(".signature-genres");
- if(!feed||!api||!host||app.querySelector(".roomhead"))return;
+ const feed=D.discover10,api=window.SUBLEVELDiscover10;
+ // The native directory can use different wrappers across legacy layouts.
+ // Mount as a full-width sibling after its cards, not inside a guessed wrapper.
+ const onDirectory=document.querySelector(".bottom button.active")?.dataset.navLabel==="Genres"&&!app.querySelector(".roomhead")&&!!app.querySelector(".genre");
+ if(!feed||!api||!onDirectory){app.querySelector(".sl-weekly-genres")?.remove();return}
+ const host=app;
  if(host.querySelector(".sl-weekly-genres"))return;
  const weeks=Object.keys(feed.weeks||{}).sort().reverse();
  const section=make("section","sl-weekly-genres");
