@@ -206,8 +206,25 @@ function mountDiscover(name,tabs){
  label.append(select);history.append(label,make("p","sl-discover-date",dates.length===1?"Earlier dates will appear here after the next successful daily refresh.":"Browse previously published selections; artwork and saved tracks remain linked to the original recordings."));
  panel.append(history);tabs.after(panel);app.dataset.slDiscoverDaily="true";
 }
+function styleGenreCards(){
+ for(const card of app.querySelectorAll(".genre.genre-sleeve")){
+  const name=card.querySelector(".genre-name")?.textContent.trim(),k=norm(name),palette=genrePalettes[k];
+  if(!palette)continue;
+  if(card.dataset.slSleeveTheme===k)continue;
+  card.dataset.slSleeveTheme=k;card.style.setProperty("--sl-sleeve-ink",palette[0]);card.style.setProperty("--sl-sleeve-accent",palette[1]);
+  const dedicated=dedicatedScenes[k],photo=card.querySelector(".scene-photo");
+  // Replace the three verified scene-specific photographs. The remaining
+  // original unique images receive the same restrained editorial crop.
+  if(dedicated&&photo){
+   const src="section-art/"+dedicated[0]+".jpg";
+   if(photo.tagName==="IMG"){const original=photo.getAttribute("src");photo.addEventListener("error",()=>{if(original)photo.src=original},{once:true});photo.src=src}
+   else photo.style.setProperty("background-image",'url("'+src+'")',"important");
+   card.dataset.slSleeveCredit=dedicated[1]
+  }
+ }
+}
 function mount(){
- weeklyDirectory();
+ styleGenreCards();weeklyDirectory();
  const name=title(),tabs=app.querySelector(".roomhead")&&app.querySelector(".tabs");
  if(name&&tabs)decorateGenre(name);else{app.style.removeProperty("--sl-genre-accent");app.style.removeProperty("--sl-genre-panel")}
  if(!name||!tabs){clear();delete app.dataset.slDiscoverDaily;app.querySelector(".sl-discover-daily")?.remove();room="";tabBar=null;return}
