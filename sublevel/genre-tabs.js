@@ -118,10 +118,44 @@ function decorateGenre(name){
  if(dedicated){photo.dataset.sceneOrigin="dedicated";credit.href=dedicated[2];credit.textContent="Banner photo: "+dedicated[1]+" ↗";credit.hidden=false;photo.src="section-art/"+dedicated[0]+".jpg"}
  else if(original){photo.dataset.sceneOrigin="original";photo.src=original}else useFallback();
 }
+// The daily feed references permanent catalogue records. Build fresh nodes;
+// never reuse the previous slot's cover, link, details or event handlers.
+function mountDiscover(name,tabs){
+ const edition=D.discover10?.rooms?.[name],api=window.SUBLEVELDiscover10;
+ const discover=[...tabs.querySelectorAll("button")].find(b=>key(b)==="discover10");
+ const active=discover?.matches(".active,.on,.selected,.current,[aria-selected=true],[aria-pressed=true]")&&!app.dataset.slGenreExtra&&app.dataset.slChartMode!=="top";
+ const old=app.querySelector(".sl-discover-daily");
+ if(!active||!edition||!api){old?.remove();delete app.dataset.slDiscoverDaily;return}
+ const records=edition.ids.map(api.record);
+ if(records.length!==10||records.some(r=>!r?.art)){old?.remove();delete app.dataset.slDiscoverDaily;return}
+ const signature=name+"|"+edition.date+"|"+edition.ids.join("|");
+ if(old?.dataset.signature===signature&&old.previousElementSibling===tabs)return;
+ old?.remove();
+ const panel=make("section","sl-discover-daily");panel.dataset.signature=signature;panel.setAttribute("aria-label",name+" Discover 10");
+ panel.append(make("p","sl-discover-date","Editorial discovery · Updated "+edition.date+" · 10 tracks"));
+ const list=make("div","tracks sl-discover-list");
+ for(const [i,r] of records.entries()){
+  const row=make("article","track sl-discover-row");row.dataset.recordId=r.id;
+  const line=make("div","trackline"),rank=make("span","sl-chart-native-rank",String(i+1).padStart(2,"0"));
+  const cover=make("div","cover sl-chart-native-cover"),img=make("img");img.src=r.art;img.alt=r.title+" artwork";img.loading="lazy";img.decoding="async";
+  img.addEventListener("error",()=>{img.remove();cover.classList.add("sl-chart-cover-unavailable");cover.setAttribute("aria-label","Artwork unavailable")},{once:true});cover.append(img);
+  const copy=make("div","tracktitle");copy.append(make("strong",null,r.title),make("small",null,r.artist));window.SUBLEVELMetrics?.append(copy,r.title,r.artist);
+  const play=button("▶",()=>window.SUBLEVELPlayer?.play(r,records),"play sl-discover-play");play.setAttribute("aria-label","Play "+r.title+" here");
+  const queue=button("+",()=>{window.SUBLEVELPlayer?.addNext(r);queue.textContent="✓"},"iconbtn");queue.setAttribute("aria-label","Queue "+r.title);
+  const detail=make("div","sl-discover-detail");detail.hidden=true;
+  const expand=button("⌄",()=>{detail.hidden=!detail.hidden;expand.setAttribute("aria-expanded",String(!detail.hidden));expand.textContent=detail.hidden?"⌄":"⌃"},"iconbtn expandarrow");expand.setAttribute("aria-expanded","false");expand.setAttribute("aria-label","Details for "+r.title);
+  const original=make("a","sl-genre-source","Release source ↗");original.href=r.url;original.target="_blank";original.rel="noopener noreferrer";
+  const art=make("a","sl-genre-source","Artwork source ↗");art.href=r.artSource;art.target="_blank";art.rel="noopener noreferrer";
+  const save=api.save(r.id);
+  detail.append(make("p",null,r.note),button("Listening room",()=>api.details(r.id,edition.ids),"sl-d-button"),original,art);if(save)detail.append(save);
+  line.append(rank,cover,copy,play,queue,expand);row.append(line,detail);list.append(row)
+ }
+ panel.append(list);tabs.after(panel);app.dataset.slDiscoverDaily="true";
+}
 function mount(){
  const name=title(),tabs=app.querySelector(".roomhead")&&app.querySelector(".tabs");
  if(name&&tabs)decorateGenre(name);else{app.style.removeProperty("--sl-genre-accent");app.style.removeProperty("--sl-genre-panel")}
- if(!name||!tabs){clear();room="";tabBar=null;return}
+ if(!name||!tabs){clear();delete app.dataset.slDiscoverDaily;app.querySelector(".sl-discover-daily")?.remove();room="";tabBar=null;return}
  if(name!==room||tabs!==tabBar){clear();room=name;tabBar=tabs}
  const all=[...tabs.querySelectorAll("button")];
  for(const [id,label] of standard){
@@ -133,7 +167,7 @@ function mount(){
  // Same five core tab order, without deleting extra native sections.
  let previous=null;
  for(const [id] of standard){const b=all.find(n=>key(n)===id);if(!b)continue;if(previous&&previous.nextElementSibling!==b)previous.after(b);previous=b}
- tabs.classList.add("sl-unified-genre-tabs")
+ tabs.classList.add("sl-unified-genre-tabs");mountDiscover(name,tabs)
 }
 let pending=false;const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;mount()})}};
 new MutationObserver(schedule).observe(app,{childList:true,subtree:true});schedule();
