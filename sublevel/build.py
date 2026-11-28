@@ -214,6 +214,9 @@ import sys
 subprocess.run([sys.executable,str(root/"artwork-test.py")],check=True)
 subprocess.run([sys.executable,str(root/"unsigned"/"test_backup_operator.py")],check=True)
 discovery=load_discovery(root)
+from discover10 import validate_discover10
+subprocess.run([sys.executable,str(root/"discover10-test.py")],check=True)
+validate_discover10(discovery)
 assert len(discovery["items"])>=10
 ids=[row[0] for row in discovery["items"]]
 assert len(ids)==len(set(ids)), "Duplicate discovery IDs"
