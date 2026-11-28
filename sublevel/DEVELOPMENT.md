@@ -2,6 +2,7 @@
 Last verified: 28 November 2026, UK time. This file is the project handover, not a claim that all listed features are complete.
 
 ## Start a new chat here
+Read [AGENTS.md](AGENTS.md) for the standing product and preservation checks.
 Ask ChatGPT: "Resume SUBLEVEL development. Read sublevel/DEVELOPMENT.md in brunuk360-pixel/bassline-lab-daily on GitHub main. Verify the current live deployment, review the next unfinished task, and continue the agreed roadmap. Update the handover after each development pass."
 The GitHub copy is authoritative; downloaded copies may become stale. If GitHub is not connected in a new chat, connect it and Render before changing the project. Do not rebuild from scratch.
 
