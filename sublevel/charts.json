@@ -22,7 +22,10 @@
         {
           "rank": 2,
           "title": "NOT OVER YET",
-          "artist": "GRACE"
+          "artist": "GRACE",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/35/03/32/350332dd-0ca9-ad8a-a739-68b49c5d5a92/190295657826.jpg/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/not-over-yet/1356570228?i=1356570238&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/not-over-yet/1356570228?i=1356570238"
         },
         {
           "rank": 3,
@@ -2137,5 +2140,5 @@
       "Broader DJ-play category, not trip-hop-only; sample: 85 DJs and 77 sets."
     ]
   ],
-  "lookupCursor": 252
+  "lookupCursor": 264
 }
