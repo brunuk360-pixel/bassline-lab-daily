@@ -31,3 +31,17 @@ console.log("Official provider choices preserve order and remove duplicate playe
 
 for(const url of ["https://www.youtube.com/watch?v=z95GDkzjezY&v=ZYCm2cUjU7Y","https://youtu.be/z95GDkzjezY?v=ZYCm2cUjU7Y","https://www.youtube.com/results?search_query=test"])a.equal(P.fromURL(url),null);
 console.log("Ambiguous YouTube IDs rejected.");
+
+const yt="https://www.youtube.com/watch?v=z95GDkzjezY",sp="https://open.spotify.com/track/2ZWmmrWUgDBcPSLihBMvhg",ap=apple+"?i=6818548340";
+for(const sources of [
+ {url:yt,embedUrl:ap,alternateEmbedUrl:sp},
+ {url:sp,embedUrl:ap,alternateEmbedUrl:yt},
+ {url:ap,embedUrl:sp,alternateEmbedUrl:yt},
+ {url:"https://example.org/release",embedUrl:yt,alternateEmbedUrl:ap}
+]){
+ const options=P.playerChoices(sources,P.fromURL(sp));
+ a.equal(options[0].provider,"youtube");
+ a.equal(new Set(options.map(e=>P.frame(e).src)).size,options.length);
+}
+a.equal(P.playerChoices({url:"https://music.youtube.com/search?q=artist+track",embedUrl:ap,alternateEmbedUrl:sp})[0].provider,"apple");
+console.log("YouTube is preferred in every source position; search URLs are never embedded; fallback providers remain available.");
