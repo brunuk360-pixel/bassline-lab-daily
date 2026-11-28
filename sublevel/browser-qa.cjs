@@ -221,6 +221,11 @@ const server=http.createServer((req,res)=>{
   await nav("Genres");await page.waitForSelector("#app .genre");
   assert.ok(await page.evaluate(name=>{const norm=s=>(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");const card=[...document.querySelectorAll("#app .genre")].find(n=>norm(n.querySelector(".genre-name")?.textContent)===norm(name));if(!card)return false;card.click();return true},genre),genre+" card");
   await page.waitForSelector("#app .sl-unified-genre-tabs");await settle();
+  await new Promise(r=>setTimeout(r,300));
+  const entered=await page.evaluate(()=>({room:document.querySelector(".roomhead .roomcopy h1,.roomhead h1")?.textContent.trim(),home:!!document.querySelector(".night-home")}));
+  const normalized=s=>(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  assert.equal(normalized(entered.room),normalized(genre),genre+" opens directly and stays open without pressing Back");
+  assert.equal(entered.home,false,genre+" must not bounce to homepage");
   const labels=await page.evaluate(()=>[...document.querySelectorAll("#app .sl-unified-genre-tabs button")].map(b=>({label:b.textContent.trim(),added:b.dataset.slGenreExtraTab||""})));
   const keys=labels.map(b=>b.label.toLowerCase().replace(/[^a-z0-9]/g,""));
   assert.deepEqual(keys.filter(k=>expected.includes(k)),expected,genre+" same ordered core tabs");
@@ -424,8 +429,7 @@ const server=http.createServer((req,res)=>{
  await page.evaluate(()=>history.back());await page.waitForFunction(()=>!!document.querySelector("#app .genre")&&!document.querySelector("#app .roomhead"));await settle();
  await page.evaluate(()=>history.back());await page.waitForSelector("#app .night-home");await settle();
  assert.equal(await page.evaluate(()=>document.querySelector(".bottom button.active")?.dataset.navLabel),"Today","Back restores the actual home tab");
- // Same-document legacy entries without a SUBLEVEL route should return to Home.
- await nav("Genres");await page.evaluate(()=>{history.replaceState(null,"");history.pushState({sublevelQATemporary:true},"")});await settle();await page.evaluate(()=>history.back());await page.waitForSelector("#app .night-home");await settle();
+ // Unowned history is now handled by the original site router, not a forced Home fallback.
  assert.equal(await overflow(),false);
  });
  console.log("SUBLEVEL browser QA: "+JSON.stringify(checks)+"; uncaught page errors="+runtimeErrors+"; failures="+failures);
