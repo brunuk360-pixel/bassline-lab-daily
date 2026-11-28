@@ -65,3 +65,70 @@ def validate_discover10(data):
             assert data.get("artwork", {}).get(id) == cover["art"], "Cover not resolved"
     print("Discover 10 validated:", len(rooms), "dated rooms;", len(genres-set(rooms)), "legacy rooms;", len(editions)-len(rooms), "archived editions", flush=True)
     return feed
+
+
+def validate_daily_transition(previous, candidate):
+    """Check that a daily data update preserves published records and editions."""
+    previous_rows = {row[0]: row for row in previous["items"]}
+    next_rows = {row[0]: row for row in candidate["items"]}
+    assert len(next_rows) == len(candidate["items"]), "Duplicate recording ID"
+    for key, row in previous_rows.items():
+        assert next_rows.get(key) == row, f"Permanent recording changed: {key}"
+    for field in ("reviewedArtwork", "reviewedEmbeds", "reviewedVideos",
+                  "releaseFacts", "dailyEditorial", "trackDetails", "research"):
+        entries = candidate.get(field, {})
+        for key, value in previous.get(field, {}).items():
+            assert entries.get(key) == value, f"Published {field} changed: {key}"
+    for field in ("profiles", "connections", "nativeCatalogue", "trackMetrics", "labelCatalogue", "events"):
+        for value in previous.get(field, []):
+            assert value in candidate.get(field, []), f"Published {field} item removed"
+
+    old_feed = previous.get("discover10", {})
+    new_feed = candidate.get("discover10", {})
+    old_rooms = old_feed.get("rooms", {})
+    new_rooms = new_feed.get("rooms", {})
+    core = {row["genre"] for row in previous["nativeCatalogue"]}
+    assert (set(old_rooms) & core) <= set(new_rooms), "A core room was removed"
+    for day, names in old_feed.get("weeks", {}).items():
+        assert new_feed.get("weeks", {}).get(day) == names, f"Guest edition history changed: {day}"
+    old_archive = old_feed.get("archive", {})
+    new_archive = new_feed.get("archive", {})
+    for genre, editions in old_archive.items():
+        for edition in editions:
+            assert edition in new_archive.get(genre, []), f"Archive changed: {genre} {edition['date']}"
+    for genre, old in old_rooms.items():
+        new = new_rooms.get(genre)
+        if new == old:
+            continue
+        assert old in new_archive.get(genre, []), f"Previous edition missing from archive: {genre}"
+        if new is None:
+            continue
+        assert new["date"] > old["date"], f"Edition date did not advance: {genre}"
+        previous_ids = {key for edition in [old, *old_archive.get(genre, [])] for key in edition["ids"]}
+        assert previous_ids.isdisjoint(new["ids"]), f"An already featured recording was reused: {genre}"
+        previous_titles = {(previous_rows[key][1].casefold().strip(), previous_rows[key][2].casefold().strip())
+                           for key in previous_ids}
+        for key in new["ids"]:
+            row = next_rows[key]
+            assert (row[1].casefold().strip(), row[2].casefold().strip()) not in previous_titles, (
+                f"An already featured recording was filed under a different ID: {genre} {key}"
+            )
+    return validate_discover10(candidate)
+
+
+if __name__ == "__main__":
+    import argparse
+    import json
+    from pathlib import Path
+    from discovery_assets import apply_reviewed_covers
+
+    parser = argparse.ArgumentParser(description=validate_daily_transition.__doc__)
+    parser.add_argument("previous", type=Path)
+    parser.add_argument("candidate", type=Path)
+    args = parser.parse_args()
+    previous = json.loads(args.previous.read_text(encoding="utf-8"))
+    candidate = json.loads(args.candidate.read_text(encoding="utf-8"))
+    candidate["artwork"] = {}
+    candidate["artworkSources"] = {}
+    apply_reviewed_covers(candidate)
+    validate_daily_transition(previous, candidate)

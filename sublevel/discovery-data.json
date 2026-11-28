@@ -12215,5 +12215,1431 @@
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/be/a8/4a/bea84ac2-6f3c-c99e-e849-cdcbe7f857ea/horns-soundtrack_2400.jpg/400x400bb.jpg",
       "artSource": "https://music.apple.com/gb/album/heroes/929304258?i=929304293&uo=4"
     }
+  },
+  "trackDetails": {
+    "gold": {
+      "title": "Gold Dust (Shy FX Re-Edit)",
+      "artist": "DJ Fresh",
+      "source": "https://open.spotify.com/album/1gGkB4BlOOG4jRQSksPASw",
+      "collection": "Gold Dust Remixes 2012",
+      "catalogueDate": "2010-07-30",
+      "duration": "3:03"
+    },
+    "discover-imminent-blade": {
+      "title": "Imminent",
+      "artist": "Blade (Dnb)",
+      "source": "https://www.traxsource.com/track/14773474/imminent",
+      "collection": "Imminent (Original) - Single",
+      "catalogueDate": "2026-07-08",
+      "duration": "5:14"
+    },
+    "discover-apple-6820161494": {
+      "title": "Feelings (Extended Mix)",
+      "artist": "Junior Jack, Mark Knight, James Hurr",
+      "source": "https://music.apple.com/gb/album/feelings-extended-mix/6820161489?i=6820161494",
+      "collection": "Feelings - Single",
+      "catalogueDate": "2026-10-30",
+      "duration": "5:43"
+    },
+    "discover-apple-6819207062": {
+      "title": "Vibin' (Moodena Extended Remix)",
+      "artist": "N-You-Up",
+      "source": "https://music.apple.com/gb/album/vibin-moodena-extended-remix/6819206804?i=6819207062",
+      "collection": "Vibin' (Moodena Remix) - Single",
+      "catalogueDate": "2026-10-30",
+      "duration": "5:51"
+    },
+    "discover-apple-6824906044": {
+      "title": "Luv Musica (Richard Earnshaw Revision)",
+      "artist": "Ridney",
+      "source": "https://music.apple.com/gb/album/luv-musica-richard-earnshaw-revision/6824906043?i=6824906044",
+      "collection": "Luv Musica (Richard Earnshaw Revision) - EP",
+      "catalogueDate": "2026-11-06",
+      "duration": "3:47"
+    },
+    "discover-apple-6822013411": {
+      "title": "Ileke (Extended)",
+      "artist": "Pablo Fierro",
+      "source": "https://music.apple.com/gb/album/ileke-extended/6822013410?i=6822013411",
+      "collection": "Ileke - Single",
+      "catalogueDate": "2026-11-18",
+      "duration": "4:58"
+    },
+    "discover-apple-6812344754": {
+      "title": "The Message",
+      "artist": "Fouk",
+      "source": "https://music.apple.com/gb/album/the-message/6812344752?i=6812344754",
+      "collection": "Mighty Lover - EP",
+      "catalogueDate": "2026-10-30",
+      "duration": "6:35"
+    },
+    "discover-apple-6814870741": {
+      "title": "Let Love In (Extended Mix)",
+      "artist": "Mirko & Meex",
+      "source": "https://music.apple.com/gb/album/let-love-in-extended-mix/6814870740?i=6814870741",
+      "collection": "Let Love In - Single",
+      "catalogueDate": "2026-10-23",
+      "duration": "5:46"
+    },
+    "discover-apple-6818635458": {
+      "title": "Stand!ng By (Fred Everything Remix)",
+      "artist": "Karizma",
+      "source": "https://music.apple.com/gb/album/stand-ng-by-fred-everything-remix/6818635131?i=6818635458",
+      "collection": "Call !t A Rem!x",
+      "catalogueDate": "2026-11-13",
+      "duration": "5:51"
+    },
+    "discover-apple-6822806588": {
+      "title": "A Million Cascades",
+      "artist": "Sébastien Léger, Dulus",
+      "source": "https://music.apple.com/gb/album/a-million-cascades/6822806585?i=6822806588",
+      "collection": "A Million Cascades - Single",
+      "catalogueDate": "2026-11-06",
+      "duration": "7:17"
+    },
+    "discover-apple-6812243583": {
+      "title": "Essence of a Black Track (Rick and Gary Deep Mix)",
+      "artist": "Black Traxx",
+      "source": "https://music.apple.com/gb/album/essence-of-a-black-track-rick-and-gary-deep-mix/6812243576?i=6812243583",
+      "collection": "Black Traxx, Vol. 7",
+      "catalogueDate": "2026-10-16",
+      "duration": "5:18"
+    },
+    "discover-apple-6822891700": {
+      "title": "Play All Night (Extended Mix)",
+      "artist": "Groove P",
+      "source": "https://music.apple.com/gb/album/play-all-night-extended-mix/6822891693?i=6822891700",
+      "collection": "Play All Night (Extended Mix) - Single",
+      "catalogueDate": "2026-11-13",
+      "duration": "5:50"
+    },
+    "discover-apple-6822410222": {
+      "title": "Repeaty",
+      "artist": "Sammy Virji",
+      "source": "https://music.apple.com/gb/album/repeaty/6822410220?i=6822410222",
+      "collection": "Open Late",
+      "catalogueDate": "2026-10-21",
+      "duration": "3:57"
+    },
+    "discover-apple-6809710069": {
+      "title": "Turn Up The Music",
+      "artist": "Jeremy Sylvester",
+      "source": "https://music.apple.com/gb/album/turn-up-the-music/6809710067?i=6809710069",
+      "collection": "Turn Up The Music - Single",
+      "catalogueDate": "2026-10-16",
+      "duration": "6:13"
+    },
+    "discover-apple-1491744752": {
+      "title": "Flowers (Sunship Remix)",
+      "artist": "Sweet Female Attitude",
+      "source": "https://music.apple.com/gb/album/flowers-sunship-remix/1491744726?i=1491744752",
+      "collection": "Flowers",
+      "catalogueDate": "1999-08-30",
+      "duration": "5:05"
+    },
+    "discover-apple-6798772424": {
+      "title": "Nectar",
+      "artist": "Main Phase & TSVI",
+      "source": "https://music.apple.com/gb/album/nectar/6798772202?i=6798772424",
+      "collection": "Swarm - Single",
+      "catalogueDate": "2026-09-04",
+      "duration": "5:58"
+    },
+    "discover-apple-6828005464": {
+      "title": "Into The Heat (TshegoTMM & Vencer Cafe Garage Remix)",
+      "artist": "Tracksuit Society",
+      "source": "https://music.apple.com/gb/album/into-the-heat-tshegotmm-vencer-cafe-garage-remix/6828005461?i=6828005464",
+      "collection": "Into the Heat - Single",
+      "catalogueDate": "2026-11-27",
+      "duration": "5:45"
+    },
+    "discover-apple-1814574286": {
+      "title": "Cops & Robbers",
+      "artist": "Sammy Virji & Skepta",
+      "source": "https://music.apple.com/gb/album/cops-robbers/1814574193?i=1814574286",
+      "collection": "Cops & Robbers - Single",
+      "catalogueDate": "2025-05-29",
+      "duration": "2:41"
+    },
+    "discover-apple-1821038075": {
+      "title": "Business",
+      "artist": "Fold & Cu.Rve",
+      "source": "https://music.apple.com/gb/album/business/1821037825?i=1821038075",
+      "collection": "Business - Single",
+      "catalogueDate": "2025-07-10",
+      "duration": "4:52"
+    },
+    "discover-apple-6831409138": {
+      "title": "Love Somebody Else (Extended Mix)",
+      "artist": "LOSTBOYJAY, Joi Cardwell",
+      "source": "https://music.apple.com/gb/album/love-somebody-else-extended-mix/6831409135?i=6831409138",
+      "collection": "Love Somebody Else - Single",
+      "catalogueDate": "2026-11-27",
+      "duration": "5:35"
+    },
+    "discover-apple-1824440663": {
+      "title": "Back 2 Front",
+      "artist": "Lemtom",
+      "source": "https://music.apple.com/gb/album/back-2-front/1824440620?i=1824440663",
+      "collection": "Back 2 Front - Single",
+      "catalogueDate": "2025-07-25",
+      "duration": "4:27"
+    },
+    "discover-apple-6825286635": {
+      "title": "Walls",
+      "artist": "City Soul Project, Roland Nights",
+      "source": "https://music.apple.com/gb/album/walls/6825286343?i=6825286635",
+      "collection": "Walls - Single",
+      "catalogueDate": "2026-11-20",
+      "duration": "7:11"
+    },
+    "discover-apple-1511473430": {
+      "title": "Gouryella",
+      "artist": "Gouryella",
+      "source": "https://music.apple.com/gb/album/gouryella/1511473429?i=1511473430",
+      "collection": "Gouryella",
+      "catalogueDate": "1999-01-05",
+      "duration": "3:37"
+    },
+    "discover-apple-1565941214": {
+      "title": "Out of the Blue",
+      "artist": "System F",
+      "source": "https://music.apple.com/gb/album/out-of-the-blue/1565941211?i=1565941214",
+      "collection": "Out of the Blue (Remastered)",
+      "catalogueDate": "1999-03-22",
+      "duration": "3:54"
+    },
+    "discover-apple-216996696": {
+      "title": "Saltwater",
+      "artist": "Chicane",
+      "source": "https://music.apple.com/gb/album/saltwater/216996071?i=216996696",
+      "collection": "The Classic Chillout Album",
+      "catalogueDate": "2002-03-13",
+      "duration": "3:55"
+    },
+    "discover-apple-67702581": {
+      "title": "9 PM (Till I Come)",
+      "artist": "ATB",
+      "source": "https://music.apple.com/gb/album/9-pm-till-i-come/67702633?i=67702581",
+      "collection": "Seven Years 1998-2005",
+      "catalogueDate": "1999-06-21",
+      "duration": "3:17"
+    },
+    "discover-apple-1463197973": {
+      "title": "For an Angel",
+      "artist": "Paul van Dyk",
+      "source": "https://music.apple.com/gb/album/for-an-angel/1463197954?i=1463197973",
+      "collection": "45 RPM",
+      "catalogueDate": "1994-01-01",
+      "duration": "6:22"
+    },
+    "discover-apple-1453181499": {
+      "title": "Airwave",
+      "artist": "Rank 1",
+      "source": "https://music.apple.com/gb/album/airwave/1453181255?i=1453181499",
+      "collection": "Airwave",
+      "catalogueDate": "2000-01-01",
+      "duration": "8:24"
+    },
+    "discover-apple-1794127624": {
+      "title": "Carte Blanche",
+      "artist": "Veracocha",
+      "source": "https://music.apple.com/gb/album/carte-blanche/1794127623?i=1794127624",
+      "collection": "Carte Blanche",
+      "catalogueDate": "1999-05-01",
+      "duration": "3:26"
+    },
+    "discover-apple-1297631568": {
+      "title": "Satellite",
+      "artist": "OceanLab",
+      "source": "https://music.apple.com/gb/album/satellite/1297629818?i=1297631568",
+      "collection": "Trance Top 1000 - The Anthems",
+      "catalogueDate": "2015-09-25",
+      "duration": "3:15"
+    },
+    "discover-apple-1529629405": {
+      "title": "Café Del Mar (Three 'N One Remix)",
+      "artist": "Energy 52",
+      "source": "https://music.apple.com/gb/album/caf%C3%A9-del-mar-three-n-one-remix/1529629401?i=1529629405",
+      "collection": "Anthems 02: Café Del Mar (Three'n One Remix & Original) - Single",
+      "catalogueDate": "1997-02-24",
+      "duration": "8:43"
+    },
+    "discover-apple-324144639": {
+      "title": "1998",
+      "artist": "Binary Finary",
+      "source": "https://music.apple.com/gb/album/1998/324144627?i=324144639",
+      "collection": "1998",
+      "catalogueDate": "1999-01-18",
+      "duration": "7:59"
+    },
+    "discover-apple-598481975": {
+      "title": "The Bells",
+      "artist": "Jeff Mills",
+      "source": "https://music.apple.com/gb/album/the-bells/598481473?i=598481975",
+      "collection": "Sequence - a Retrospective of Axis Records",
+      "catalogueDate": "2012-10-24",
+      "duration": "4:48"
+    },
+    "discover-apple-1105041157": {
+      "title": "Energy Flash",
+      "artist": "Joey Beltram",
+      "source": "https://music.apple.com/gb/album/energy-flash/1105040878?i=1105041157",
+      "collection": "Classics",
+      "catalogueDate": "1990-01-01",
+      "duration": "5:51"
+    },
+    "discover-apple-1804523655": {
+      "title": "Strings of Life",
+      "artist": "Derrick May",
+      "source": "https://music.apple.com/gb/album/strings-of-life/1804523507?i=1804523655",
+      "collection": "Innovator",
+      "catalogueDate": "1996-04-21",
+      "duration": "6:03"
+    },
+    "discover-apple-1621738415": {
+      "title": "Minus",
+      "artist": "Robert Hood",
+      "source": "https://music.apple.com/gb/album/minus/1621738221?i=1621738415",
+      "collection": "Internal Empire",
+      "catalogueDate": "1994-01-01",
+      "duration": "5:23"
+    },
+    "discover-apple-1508239038": {
+      "title": "Spastik",
+      "artist": "Plastikman",
+      "source": "https://music.apple.com/gb/album/spastik/1508238849?i=1508239038",
+      "collection": "Recycled Plastik",
+      "catalogueDate": "1994-04-11",
+      "duration": "9:16"
+    },
+    "discover-apple-160629414": {
+      "title": "The Man with the Red Face",
+      "artist": "Laurent Garnier",
+      "source": "https://music.apple.com/gb/album/the-man-with-the-red-face/160629362?i=160629414",
+      "collection": "F Comm Essentials",
+      "catalogueDate": "1999-07-12",
+      "duration": "3:35"
+    },
+    "discover-apple-303856244": {
+      "title": "Subzero",
+      "artist": "Ben Klock",
+      "source": "https://music.apple.com/gb/album/subzero/303856240?i=303856244",
+      "collection": "Before One - EP",
+      "catalogueDate": "2009-01-26",
+      "duration": "6:24"
+    },
+    "discover-apple-1593475438": {
+      "title": "Doppler",
+      "artist": "Charlotte de Witte",
+      "source": "https://music.apple.com/gb/album/doppler/1593475431?i=1593475438",
+      "collection": "Armada Electronic Elements - Winter Essentials 2021",
+      "catalogueDate": "2021-07-05",
+      "duration": "4:01"
+    },
+    "discover-apple-1078802111": {
+      "title": "Exhale",
+      "artist": "Amelie Lens",
+      "source": "https://music.apple.com/gb/album/exhale/1078801897?i=1078802111",
+      "collection": "Exhale - Single",
+      "catalogueDate": "2016-02-26",
+      "duration": "7:26"
+    },
+    "discover-apple-1699223195": {
+      "title": "Your Mind",
+      "artist": "Adam Beyer & Bart Skils",
+      "source": "https://music.apple.com/gb/album/your-mind/1699222388?i=1699223195",
+      "collection": "Dj Mag : Techno",
+      "catalogueDate": "2018-06-18",
+      "duration": "8:23"
+    },
+    "discover-apple-1469576109": {
+      "title": "Exodus",
+      "artist": "Bob Marley & The Wailers",
+      "source": "https://music.apple.com/gb/album/exodus/1469575763?i=1469576109",
+      "collection": "Legend – The Best Of Bob Marley & The Wailers",
+      "catalogueDate": "1984-05-08",
+      "duration": "7:41"
+    },
+    "discover-apple-1442853418": {
+      "title": "Pressure Drop",
+      "artist": "Toots & The Maytals",
+      "source": "https://music.apple.com/gb/album/pressure-drop/1442853033?i=1442853418",
+      "collection": "Funky Kingston",
+      "catalogueDate": "1973-01-01",
+      "duration": "3:46"
+    },
+    "discover-apple-414881571": {
+      "title": "Israelites",
+      "artist": "Desmond Dekker",
+      "source": "https://music.apple.com/gb/album/israelites/414881566?i=414881571",
+      "collection": "Israelites",
+      "catalogueDate": "1968-01-01",
+      "duration": "2:37"
+    },
+    "discover-apple-1443847620": {
+      "title": "Many Rivers to Cross",
+      "artist": "Jimmy Cliff",
+      "source": "https://music.apple.com/gb/album/many-rivers-to-cross/1443847616?i=1443847620",
+      "collection": "Wonderful World, Beautiful People",
+      "catalogueDate": "1969-01-01",
+      "duration": "2:44"
+    },
+    "discover-apple-1436091624": {
+      "title": "Marcus Garvey",
+      "artist": "Burning Spear",
+      "source": "https://music.apple.com/gb/album/marcus-garvey/1436091420?i=1436091624",
+      "collection": "Marcus Garvey",
+      "catalogueDate": "1975-12-12",
+      "duration": "3:27"
+    },
+    "discover-apple-6821092415": {
+      "title": "King Tubby Meets Rockers Uptown",
+      "artist": "Augustus Pablo",
+      "source": "https://music.apple.com/gb/album/king-tubby-meets-rockers-uptown/6821092401?i=6821092415",
+      "collection": "Roots, Rockers, & Dub",
+      "catalogueDate": "1976-09-24",
+      "duration": "2:32"
+    },
+    "discover-apple-1230095104": {
+      "title": "Fisherman",
+      "artist": "The Congos",
+      "source": "https://music.apple.com/gb/album/fisherman/1230095082?i=1230095104",
+      "collection": "Heart of the Congos (40th Anniversary Edition)",
+      "catalogueDate": "1977-03-07",
+      "duration": "6:06"
+    },
+    "discover-apple-1469576120": {
+      "title": "Night Nurse",
+      "artist": "Gregory Isaacs",
+      "source": "https://music.apple.com/gb/album/night-nurse/1469576104?i=1469576120",
+      "collection": "Night Nurse (Bonus Tracks Edition)",
+      "catalogueDate": "1982-01-05",
+      "duration": "4:07"
+    },
+    "discover-apple-540227105": {
+      "title": "Guess Who's Coming to Dinner",
+      "artist": "Black Uhuru",
+      "source": "https://music.apple.com/gb/album/guess-whos-coming-to-dinner/540226987?i=540227105",
+      "collection": "Guess Who's Coming to Dinner",
+      "catalogueDate": "1981-01-01",
+      "duration": "6:21"
+    },
+    "discover-apple-309416854": {
+      "title": "Bam Bam",
+      "artist": "Sister Nancy",
+      "source": "https://music.apple.com/gb/album/bam-bam/309416842?i=309416854",
+      "collection": "Dancehall 101, Vol. 2",
+      "catalogueDate": "1982-01-01",
+      "duration": "3:16"
+    },
+    "discover-apple-6830615416": {
+      "title": "Have Some Fun (Extended Mix)",
+      "artist": "Franc Fala",
+      "source": "https://music.apple.com/gb/album/have-some-fun-extended-mix/6830615413?i=6830615416",
+      "collection": "Have Some Fun - Single",
+      "catalogueDate": "2026-11-27",
+      "duration": "5:32"
+    },
+    "discover-apple-6828137766": {
+      "title": "Afterglow",
+      "artist": "ODARA (BE)",
+      "source": "https://music.apple.com/gb/album/afterglow/6828137765?i=6828137766",
+      "collection": "Afterglow - Single",
+      "catalogueDate": "2026-11-20",
+      "duration": "6:09"
+    },
+    "discover-apple-1783965267": {
+      "title": "Deep End",
+      "artist": "John Summit",
+      "source": "https://music.apple.com/gb/album/deep-end/1783965266?i=1783965267",
+      "collection": "Deep End - Single",
+      "catalogueDate": "2020-08-07",
+      "duration": "2:36"
+    },
+    "discover-apple-1332804166": {
+      "title": "Got The Fire",
+      "artist": "Michael Bibi",
+      "source": "https://music.apple.com/gb/album/got-the-fire/1332803643?i=1332804166",
+      "collection": "Got the Fire - Single",
+      "catalogueDate": "2018-02-09",
+      "duration": "6:44"
+    },
+    "discover-apple-959482837": {
+      "title": "Okay",
+      "artist": "Shiba San",
+      "source": "https://music.apple.com/gb/album/okay/959482836?i=959482837",
+      "collection": "Okay - Single",
+      "catalogueDate": "2014-01-01",
+      "duration": "5:59"
+    },
+    "discover-apple-1787187268": {
+      "title": "Beg",
+      "artist": "Yousef",
+      "source": "https://music.apple.com/gb/album/beg/1787187263?i=1787187268",
+      "collection": "Beg - Single",
+      "catalogueDate": "2012-11-19",
+      "duration": "6:50"
+    },
+    "discover-apple-1678040548": {
+      "title": "bRave",
+      "artist": "East End Dubs",
+      "source": "https://music.apple.com/gb/album/brave/1678040546?i=1678040548",
+      "collection": "Brave EP",
+      "catalogueDate": "2019-08-30",
+      "duration": "6:35"
+    },
+    "discover-apple-1709178108": {
+      "title": "Saving Up",
+      "artist": "Dom Dolla",
+      "source": "https://music.apple.com/gb/album/saving-up/1709177801?i=1709178108",
+      "collection": "Saving Up - Single",
+      "catalogueDate": "2023-10-06",
+      "duration": "3:28"
+    },
+    "discover-apple-1790431512": {
+      "title": "My Paradise",
+      "artist": "Jamie Jones",
+      "source": "https://music.apple.com/gb/album/my-paradise/1790431511?i=1790431512",
+      "collection": "My Paradise - Single",
+      "catalogueDate": "2022-04-29",
+      "duration": "3:31"
+    },
+    "discover-apple-927265677": {
+      "title": "Purple Love",
+      "artist": "Silkie",
+      "source": "https://music.apple.com/gb/album/purple-love/927265595?i=927265677",
+      "collection": "City Limits Volume 1",
+      "catalogueDate": "2009-06-01",
+      "duration": "4:13"
+    },
+    "discover-apple-927268393": {
+      "title": "The Fatman",
+      "artist": "Truth",
+      "source": "https://music.apple.com/gb/album/the-fatman/927268373?i=927268393",
+      "collection": "Deep Medi Releases, Vol. 3",
+      "catalogueDate": "2009-01-21",
+      "duration": "4:30"
+    },
+    "discover-apple-1790764001": {
+      "title": "Midnight Request Line",
+      "artist": "Skream",
+      "source": "https://music.apple.com/gb/album/midnight-request-line/1790763787?i=1790764001",
+      "collection": "Skream! (Expanded Edition)",
+      "catalogueDate": "2006-10-30",
+      "duration": "3:56"
+    },
+    "discover-apple-928361789": {
+      "title": "Cut End",
+      "artist": "Goth-Trad",
+      "source": "https://music.apple.com/gb/album/cut-end/928361780?i=928361789",
+      "collection": "Cut End / Goth - Single",
+      "catalogueDate": "2007-12-31",
+      "duration": "6:15"
+    },
+    "discover-apple-924936704": {
+      "title": "Dread",
+      "artist": "Kahn",
+      "source": "https://music.apple.com/gb/album/dread/924936685?i=924936704",
+      "collection": "Dread / Late Night Blues - Single",
+      "catalogueDate": "2012-12-03",
+      "duration": "4:50"
+    },
+    "discover-apple-1660485820": {
+      "title": "Building Steam With A Grain Of Salt",
+      "artist": "DJ Shadow",
+      "source": "https://music.apple.com/gb/album/building-steam-with-a-grain-of-salt/1660485817?i=1660485820",
+      "collection": "Endtroducing.....",
+      "catalogueDate": "1996-01-01",
+      "duration": "6:39"
+    },
+    "discover-apple-1440653203": {
+      "title": "Roads",
+      "artist": "Portishead",
+      "source": "https://music.apple.com/gb/album/roads/1440653096?i=1440653203",
+      "collection": "Dummy",
+      "catalogueDate": "1994-01-01",
+      "duration": "5:04"
+    },
+    "discover-apple-712439367": {
+      "title": "Destiny",
+      "artist": "Zero 7",
+      "source": "https://music.apple.com/gb/album/destiny/712439140?i=712439367",
+      "collection": "Blue Crush (The Original Motion Picture Soundtrack)",
+      "catalogueDate": "2001-04-23",
+      "duration": "5:40"
+    },
+    "discover-apple-416292278": {
+      "title": "Kiara",
+      "artist": "Bonobo",
+      "source": "https://music.apple.com/gb/album/kiara/416292276?i=416292278",
+      "collection": "Black Sands",
+      "catalogueDate": "2010-03-29",
+      "duration": "3:50"
+    },
+    "discover-apple-1436134743": {
+      "title": "Lovely Head",
+      "artist": "Goldfrapp",
+      "source": "https://music.apple.com/gb/album/lovely-head/1436134736?i=1436134743",
+      "collection": "The Singles",
+      "catalogueDate": "2000-05-15",
+      "duration": "3:48"
+    },
+    "discover-apple-724466660": {
+      "title": "Angel",
+      "artist": "Massive Attack",
+      "source": "https://music.apple.com/gb/album/angel/724466069?i=724466660",
+      "collection": "Mezzanine",
+      "catalogueDate": "1998-04-20",
+      "duration": "6:20"
+    },
+    "discover-apple-61336107": {
+      "title": "Prime Audio Soup",
+      "artist": "Meat Beat Manifesto",
+      "source": "https://music.apple.com/gb/album/prime-audio-soup/61336158?i=61336107",
+      "collection": "Actual Sounds + Voices",
+      "catalogueDate": "1998-09-14",
+      "duration": "6:18"
+    },
+    "discover-apple-457139225": {
+      "title": "Ain't Talkin' 'Bout Dub",
+      "artist": "Apollo 440",
+      "source": "https://music.apple.com/gb/album/aint-talkin-bout-dub/457139201?i=457139225",
+      "collection": "Electro Glide In Blue",
+      "catalogueDate": "1997-02-03",
+      "duration": "4:31"
+    },
+    "discover-apple-714366703": {
+      "title": "Setting Sun",
+      "artist": "The Chemical Brothers",
+      "source": "https://music.apple.com/gb/album/setting-sun/714366008?i=714366703",
+      "collection": "Dig Your Own Hole",
+      "catalogueDate": "1996-09-30",
+      "duration": "5:29"
+    },
+    "discover-apple-214143309": {
+      "title": "Start the Commotion",
+      "artist": "The Wiseguys",
+      "source": "https://music.apple.com/gb/album/start-the-commotion/214143263?i=214143309",
+      "collection": "Off the Wall - Ten Years of Wall of Sound, Vol. 1",
+      "catalogueDate": "2006-12-31",
+      "duration": "3:45"
+    },
+    "discover-apple-1436089996": {
+      "title": "Post Punk Progression",
+      "artist": "Cut La Roc",
+      "source": "https://music.apple.com/gb/album/post-punk-progression/1436089863?i=1436089996",
+      "collection": "La Roc Rocs",
+      "catalogueDate": "1999-01-01",
+      "duration": "3:29"
+    },
+    "discover-apple-1171802179": {
+      "title": "B-Boy Stance",
+      "artist": "Freestylers",
+      "source": "https://music.apple.com/gb/album/b-boy-stance/1171801735?i=1171802179",
+      "collection": "Rough Technique, Vol. 1",
+      "catalogueDate": "1998-01-01",
+      "duration": "5:17"
+    },
+    "discover-apple-696454959": {
+      "title": "Bentley's Gonna Sort You Out!",
+      "artist": "Bentley Rhythm Ace",
+      "source": "https://music.apple.com/gb/album/bentleys-gonna-sort-you-out/696454845?i=696454959",
+      "collection": "Bra",
+      "catalogueDate": "1996-01-01",
+      "duration": "4:55"
+    },
+    "discover-apple-1090955638": {
+      "title": "The Light",
+      "artist": "Common",
+      "source": "https://music.apple.com/gb/album/the-light/1090955159?i=1090955638",
+      "collection": "Live at the Jazz Room",
+      "catalogueDate": "2016-03-18",
+      "duration": "5:50"
+    },
+    "discover-apple-171028516": {
+      "title": "Put It On",
+      "artist": "Big L",
+      "source": "https://music.apple.com/gb/album/put-it-on/171028409?i=171028516",
+      "collection": "Lifestylez ov da Poor & Dangerous",
+      "catalogueDate": "1994-11-13",
+      "duration": "3:38"
+    },
+    "discover-apple-369570892": {
+      "title": "93 'Til Infinity",
+      "artist": "Souls of Mischief",
+      "source": "https://music.apple.com/gb/album/93-til-infinity/369570847?i=369570892",
+      "collection": "93 'til Infinity",
+      "catalogueDate": "1993-09-28",
+      "duration": "4:46"
+    },
+    "discover-apple-856131734": {
+      "title": "The World Is Yours",
+      "artist": "Nas",
+      "source": "https://music.apple.com/gb/album/the-world-is-yours/856131729?i=856131734",
+      "collection": "Illmatic",
+      "catalogueDate": "1994-04-19",
+      "duration": "4:50"
+    },
+    "discover-apple-1536682942": {
+      "title": "Elevators (Me & You)",
+      "artist": "Outkast",
+      "source": "https://music.apple.com/gb/album/elevators-me-you/1536682696?i=1536682942",
+      "collection": "Big Boi & Dre Present... OutKast",
+      "catalogueDate": "2001-12-04",
+      "duration": "4:18"
+    },
+    "discover-apple-108232524": {
+      "title": "Workinonit",
+      "artist": "J Dilla",
+      "source": "https://music.apple.com/gb/album/workinonit/108233171?i=108232524",
+      "collection": "Donuts",
+      "catalogueDate": "2006-02-07",
+      "duration": "2:57"
+    },
+    "discover-apple-253696600": {
+      "title": "Award Tour",
+      "artist": "A Tribe Called Quest",
+      "source": "https://music.apple.com/gb/album/award-tour/253696281?i=253696600",
+      "collection": "Hits, Rarities & Remixes",
+      "catalogueDate": "2003-06-17",
+      "duration": "3:28"
+    },
+    "discover-apple-1168969981": {
+      "title": "Man Don't Care",
+      "artist": "Jme",
+      "source": "https://music.apple.com/gb/album/man-dont-care/1168969548?i=1168969981",
+      "collection": "Integrity>",
+      "catalogueDate": "2015-05-04",
+      "duration": "3:33"
+    },
+    "discover-apple-1481897987": {
+      "title": "Playing Games",
+      "artist": "Summer Walker",
+      "source": "https://music.apple.com/gb/album/playing-games/1481897598?i=1481897987",
+      "collection": "Over It",
+      "catalogueDate": "2019-08-23",
+      "duration": "2:24"
+    },
+    "discover-apple-32332424": {
+      "title": "A Long Walk",
+      "artist": "Jill Scott",
+      "source": "https://music.apple.com/gb/album/a-long-walk/32332494?i=32332424",
+      "collection": "Who Is Jill Scott?: Words and Sounds, Vol. 1",
+      "catalogueDate": "2000-07-18",
+      "duration": "4:41"
+    },
+    "discover-apple-190428286": {
+      "title": "Differences",
+      "artist": "Ginuwine",
+      "source": "https://music.apple.com/gb/album/differences/190428024?i=190428286",
+      "collection": "The Life",
+      "catalogueDate": "2001-04-03",
+      "duration": "4:26"
+    },
+    "discover-apple-201275913": {
+      "title": "Me, Myself and I",
+      "artist": "Beyoncé",
+      "source": "https://music.apple.com/gb/album/me-myself-and-i/201274359?i=201275913",
+      "collection": "Dangerously in Love",
+      "catalogueDate": "2003-06-23",
+      "duration": "5:01"
+    },
+    "discover-apple-1294890800": {
+      "title": "Focus",
+      "artist": "H.E.R.",
+      "source": "https://music.apple.com/gb/album/focus/1294890052?i=1294890800",
+      "collection": "H.E.R.",
+      "catalogueDate": "2016-09-09",
+      "duration": "3:20"
+    },
+    "discover-apple-255343000": {
+      "title": "You Don't Know My Name",
+      "artist": "Alicia Keys",
+      "source": "https://music.apple.com/gb/album/you-dont-know-my-name/255342344?i=255343000",
+      "collection": "The Diary of Alicia Keys",
+      "catalogueDate": "2003-11-10",
+      "duration": "6:07"
+    },
+    "discover-apple-724535980": {
+      "title": "Time Is On My Side",
+      "artist": "Irma Thomas",
+      "source": "https://music.apple.com/gb/album/time-is-on-my-side/724533776?i=724535980",
+      "collection": "Straight from the Soul",
+      "catalogueDate": "2004-01-01",
+      "duration": "2:55"
+    },
+    "discover-apple-265606703": {
+      "title": "Cry to Me",
+      "artist": "Solomon Burke",
+      "source": "https://music.apple.com/gb/album/cry-to-me/265606216?i=265606703",
+      "collection": "I Almost Lost My Mind",
+      "catalogueDate": "1964-01-01",
+      "duration": "2:31"
+    },
+    "discover-apple-1440717209": {
+      "title": "I'll Take You There",
+      "artist": "The Staple Singers",
+      "source": "https://music.apple.com/gb/album/ill-take-you-there/1440716644?i=1440717209",
+      "collection": "The Best of the Staple Singers",
+      "catalogueDate": "1986-01-01",
+      "duration": "4:45"
+    },
+    "discover-apple-1074125636": {
+      "title": "I Can't Stand the Rain",
+      "artist": "Ann Peebles",
+      "source": "https://music.apple.com/gb/album/i-cant-stand-the-rain/1074125635?i=1074125636",
+      "collection": "I Can't Stand the Rain",
+      "catalogueDate": "1972-01-01",
+      "duration": "2:30"
+    },
+    "discover-apple-1711642355": {
+      "title": "The World (Is Going Up In Flames)",
+      "artist": "Charles Bradley",
+      "source": "https://music.apple.com/gb/album/the-world-is-going-up-in-flames/1711638965?i=1711642355",
+      "collection": "Valerian and the City of a Thousand Planets (Original Motion Picture Soundtrack)",
+      "catalogueDate": "2010-12-14",
+      "duration": "3:23"
+    },
+    "discover-apple-1352337430": {
+      "title": "Clean Up Woman",
+      "artist": "Betty Wright",
+      "source": "https://music.apple.com/gb/album/clean-up-woman/1352336286?i=1352337430",
+      "collection": "70's Soul - Classic Singles",
+      "catalogueDate": "1971-01-01",
+      "duration": "2:50"
+    },
+    "discover-apple-1443854565": {
+      "title": "Candy",
+      "artist": "Cameo",
+      "source": "https://music.apple.com/gb/album/candy/1443854519?i=1443854565",
+      "collection": "Word Up!",
+      "catalogueDate": "1986-09-09",
+      "duration": "5:40"
+    },
+    "discover-apple-1699651481": {
+      "title": "Love Hangover",
+      "artist": "Diana Ross",
+      "source": "https://music.apple.com/gb/album/love-hangover/1699650739?i=1699651481",
+      "collection": "They Cloned Tyrone (Music from and Inspired by the Netflix Film)",
+      "catalogueDate": "2023-07-21",
+      "duration": "7:46"
+    },
+    "discover-apple-281713779": {
+      "title": "Lost in Music",
+      "artist": "Sister Sledge",
+      "source": "https://music.apple.com/gb/album/lost-in-music/281713717?i=281713779",
+      "collection": "The Best of Sister Sledge",
+      "catalogueDate": "1979-01-01",
+      "duration": "4:47"
+    },
+    "discover-apple-1474995263": {
+      "title": "Never Can Say Goodbye",
+      "artist": "Gloria Gaynor",
+      "source": "https://music.apple.com/gb/album/never-can-say-goodbye/1474995257?i=1474995263",
+      "collection": "Never Can Say Goodbye",
+      "catalogueDate": "1975-01-23",
+      "duration": "6:19"
+    },
+    "discover-apple-1425179373": {
+      "title": "Hot Stuff",
+      "artist": "Donna Summer",
+      "source": "https://music.apple.com/gb/album/hot-stuff/1425179100?i=1425179373",
+      "collection": "Bad Girls",
+      "catalogueDate": "1979-04-13",
+      "duration": "5:15"
+    },
+    "discover-apple-1440825631": {
+      "title": "Runnin' Down a Dream",
+      "artist": "Tom Petty",
+      "source": "https://music.apple.com/gb/album/runnin-down-a-dream/1440825367?i=1440825631",
+      "collection": "Full Moon Fever",
+      "catalogueDate": "1989-04-24",
+      "duration": "4:51"
+    },
+    "discover-apple-640047768": {
+      "title": "Roadhouse Blues",
+      "artist": "The Doors",
+      "source": "https://music.apple.com/gb/album/roadhouse-blues/640047463?i=640047768",
+      "collection": "The Very Best of the Doors",
+      "catalogueDate": "1970-02-09",
+      "duration": "4:04"
+    },
+    "discover-apple-1440860171": {
+      "title": "Born to Be Wild",
+      "artist": "Steppenwolf",
+      "source": "https://music.apple.com/gb/album/born-to-be-wild/1440859623?i=1440860171",
+      "collection": "Steppenwolf",
+      "catalogueDate": "1968-01-29",
+      "duration": "3:31"
+    },
+    "discover-apple-118127325": {
+      "title": "Brass in Pocket",
+      "artist": "The Pretenders",
+      "source": "https://music.apple.com/gb/album/brass-in-pocket/118127946?i=118127325",
+      "collection": "Pretenders",
+      "catalogueDate": "1980-01-03",
+      "duration": "3:05"
+    },
+    "discover-apple-20833655": {
+      "title": "Psycho Killer",
+      "artist": "Talking Heads",
+      "source": "https://music.apple.com/gb/album/psycho-killer/20833651?i=20833655",
+      "collection": "The Best of Talking Heads (Remastered)",
+      "catalogueDate": "1977-09-16",
+      "duration": "4:20"
+    },
+    "discover-apple-1443910472": {
+      "title": "The Boys Are Back in Town",
+      "artist": "Thin Lizzy",
+      "source": "https://music.apple.com/gb/album/the-boys-are-back-in-town/1443910455?i=1443910472",
+      "collection": "Jailbreak (Deluxe Edition)",
+      "catalogueDate": "1976-01-01",
+      "duration": "4:27"
+    },
+    "discover-apple-913902137": {
+      "title": "More Than a Feeling",
+      "artist": "Boston",
+      "source": "https://music.apple.com/gb/album/more-than-a-feeling/913902091?i=913902137",
+      "collection": "Boston",
+      "catalogueDate": "1976-08-25",
+      "duration": "4:45"
+    },
+    "discover-apple-1444021196": {
+      "title": "Disco 2000",
+      "artist": "Pulp",
+      "source": "https://music.apple.com/gb/album/disco-2000/1444021184?i=1444021196",
+      "collection": "Different Class (Deluxe Edition)",
+      "catalogueDate": "1995-10-30",
+      "duration": "4:34"
+    },
+    "discover-apple-1440917412": {
+      "title": "Maps",
+      "artist": "Yeah Yeah Yeahs",
+      "source": "https://music.apple.com/gb/album/maps/1440916724?i=1440917412",
+      "collection": "Fever to Tell",
+      "catalogueDate": "2003-04-29",
+      "duration": "3:40"
+    },
+    "discover-apple-1589272590": {
+      "title": "Obstacle 1",
+      "artist": "Interpol",
+      "source": "https://music.apple.com/gb/album/obstacle-1/1589272584?i=1589272590",
+      "collection": "Turn On the Bright Lights",
+      "catalogueDate": "2002-08-19",
+      "duration": "4:11"
+    },
+    "discover-apple-520335957": {
+      "title": "Teen Age Riot",
+      "artist": "Sonic Youth",
+      "source": "https://music.apple.com/gb/album/teen-age-riot/520335802?i=520335957",
+      "collection": "Daydream Nation (Deluxe Edition)",
+      "catalogueDate": "1988-01-01",
+      "duration": "6:58"
+    },
+    "discover-apple-1251496094": {
+      "title": "Cannonball",
+      "artist": "The Breeders",
+      "source": "https://music.apple.com/gb/album/cannonball/1251495447?i=1251496094",
+      "collection": "Last Splash",
+      "catalogueDate": "1993-08-09",
+      "duration": "3:34"
+    },
+    "discover-apple-1104432807": {
+      "title": "Stranded",
+      "artist": "Gojira",
+      "source": "https://music.apple.com/gb/album/stranded/1104432592?i=1104432807",
+      "collection": "Magma",
+      "catalogueDate": "2016-04-22",
+      "duration": "4:30"
+    },
+    "discover-apple-300951502": {
+      "title": "Practice What You Preach",
+      "artist": "Testament",
+      "source": "https://music.apple.com/gb/album/practice-what-you-preach/300951411?i=300951502",
+      "collection": "Practice What You Preach",
+      "catalogueDate": "1989-07-25",
+      "duration": "4:57"
+    },
+    "discover-apple-979938033": {
+      "title": "The Trooper",
+      "artist": "Iron Maiden",
+      "source": "https://music.apple.com/gb/album/the-trooper/979936834?i=979938033",
+      "collection": "Piece of Mind",
+      "catalogueDate": "1983-05-16",
+      "duration": "4:13"
+    },
+    "discover-apple-273714713": {
+      "title": "Toxicity",
+      "artist": "System Of A Down",
+      "source": "https://music.apple.com/gb/album/toxicity/273714443?i=273714713",
+      "collection": "Toxicity",
+      "catalogueDate": "2001-09-04",
+      "duration": "3:39"
+    },
+    "discover-apple-207178166": {
+      "title": "Painkiller",
+      "artist": "Judas Priest",
+      "source": "https://music.apple.com/gb/album/painkiller/207178142?i=207178166",
+      "collection": "Painkiller (Bonus Track Version)",
+      "catalogueDate": "1990-09-03",
+      "duration": "6:06"
+    },
+    "discover-apple-1874757130": {
+      "title": "Into the Groove",
+      "artist": "Madonna",
+      "source": "https://music.apple.com/gb/album/into-the-groove/1874757108?i=1874757130",
+      "collection": "Celebration (Deluxe Version)",
+      "catalogueDate": "1984-11-12",
+      "duration": "4:45"
+    },
+    "discover-apple-1013022522": {
+      "title": "Teenage Dream",
+      "artist": "Katy Perry",
+      "source": "https://music.apple.com/gb/album/teenage-dream/1013022521?i=1013022522",
+      "collection": "Teenage Dream",
+      "catalogueDate": "2010-07-23",
+      "duration": "3:48"
+    },
+    "discover-apple-1541088828": {
+      "title": "Midnight Sky",
+      "artist": "Miley Cyrus",
+      "source": "https://music.apple.com/gb/album/midnight-sky/1541088821?i=1541088828",
+      "collection": "Plastic Hearts (Apple Music Backyard Sessions Edition)",
+      "catalogueDate": "2020-08-14",
+      "duration": "3:43"
+    },
+    "discover-apple-1440843823": {
+      "title": "Into You",
+      "artist": "Ariana Grande",
+      "source": "https://music.apple.com/gb/album/into-you/1440843376?i=1440843823",
+      "collection": "Dangerous Woman",
+      "catalogueDate": "2016-05-06",
+      "duration": "4:04"
+    },
+    "discover-apple-1442396577": {
+      "title": "Run Away with Me",
+      "artist": "Carly Rae Jepsen",
+      "source": "https://music.apple.com/gb/album/run-away-with-me/1442396574?i=1442396577",
+      "collection": "E•MO•TION (Deluxe)",
+      "catalogueDate": "2015-06-24",
+      "duration": "4:11"
+    },
+    "discover-apple-6832683005": {
+      "title": "A THOUSAND SONGS",
+      "artist": "Korede Bello",
+      "source": "https://music.apple.com/gb/album/a-thousand-songs/6832683004?i=6832683005",
+      "collection": "A THOUSAND SONGS - Single",
+      "catalogueDate": "2026-11-27",
+      "duration": "2:37"
+    },
+    "discover-apple-6829471228": {
+      "title": "Mmrɛ (Time)",
+      "artist": "Lasmid",
+      "source": "https://music.apple.com/gb/album/mmr%C9%9B-time/6829471226?i=6829471228",
+      "collection": "Mmrɛ (Time) - Single",
+      "catalogueDate": "2026-11-06",
+      "duration": "2:30"
+    },
+    "discover-apple-6838366991": {
+      "title": "Money Dey",
+      "artist": "Ric Hassani",
+      "source": "https://music.apple.com/gb/album/money-dey/6838366990?i=6838366991",
+      "collection": "Money Dey - Single",
+      "catalogueDate": "2026-11-27",
+      "duration": "2:44"
+    },
+    "discover-apple-1483612595": {
+      "title": "Baby",
+      "artist": "Joeboy",
+      "source": "https://music.apple.com/gb/album/baby/1483612285?i=1483612595",
+      "collection": "Love & Light - EP",
+      "catalogueDate": "2019-03-01",
+      "duration": "2:45"
+    },
+    "discover-apple-1761370049": {
+      "title": "KU LO SA",
+      "artist": "Oxlade",
+      "source": "https://music.apple.com/gb/album/ku-lo-sa/1761369738?i=1761370049",
+      "collection": "OFA (Oxlade From Africa)",
+      "catalogueDate": "2022-10-21",
+      "duration": "2:29"
+    },
+    "discover-apple-1499199107": {
+      "title": "Mama",
+      "artist": "Mayorkun",
+      "source": "https://music.apple.com/gb/album/mama/1499199106?i=1499199107",
+      "collection": "Mama - Single",
+      "catalogueDate": "2017-07-05",
+      "duration": "3:19"
+    },
+    "discover-apple-1471446273": {
+      "title": "On the Low",
+      "artist": "Burna Boy",
+      "source": "https://music.apple.com/gb/album/on-the-low/1471446047?i=1471446273",
+      "collection": "African Giant",
+      "catalogueDate": "2018-11-16",
+      "duration": "3:06"
+    },
+    "discover-apple-1224996746": {
+      "title": "All Over",
+      "artist": "Tiwa Savage",
+      "source": "https://music.apple.com/gb/album/all-over/1224996745?i=1224996746",
+      "collection": "All Over - Single",
+      "catalogueDate": "2017-04-08",
+      "duration": "3:31"
+    },
+    "discover-apple-1495916757": {
+      "title": "Bad Influence",
+      "artist": "Omah Lay",
+      "source": "https://music.apple.com/gb/album/bad-influence/1495916756?i=1495916757",
+      "collection": "Bad Influence - Single",
+      "catalogueDate": "2020-01-16",
+      "duration": "2:19"
+    },
+    "discover-apple-1188068892": {
+      "title": "Pana",
+      "artist": "Tekno",
+      "source": "https://music.apple.com/gb/album/pana/1188068758?i=1188068892",
+      "collection": "Pana - Single",
+      "catalogueDate": "2016-12-20",
+      "duration": "4:03"
+    },
+    "discover-bandcamp-2156884812": {
+      "title": "Pushing",
+      "artist": "Mark Patrick",
+      "source": "https://markpatrick1.bandcamp.com/track/pushing",
+      "duration": "5:36"
+    },
+    "discover-bandcamp-666584526": {
+      "title": "Dubstep Proper w Flava D & Riko Dan",
+      "artist": "Hamdi",
+      "source": "https://hamdimusic.bandcamp.com/track/dubstep-proper-w-flava-d-riko-dan",
+      "duration": "3:05"
+    },
+    "discover-bandcamp-4193734749": {
+      "title": "II VII V DUB",
+      "artist": "DEHUSSLAR MUSIC",
+      "source": "https://dehusslarmusic.bandcamp.com/track/ii-vii-v-dub",
+      "duration": "3:29"
+    },
+    "discover-bandcamp-1669816603": {
+      "title": "uprooted.",
+      "artist": "YATES!",
+      "source": "https://yatesatl.bandcamp.com/track/uprooted",
+      "duration": "3:35"
+    },
+    "discover-bandcamp-3037543892": {
+      "title": "The Forgotten",
+      "artist": "JAMiAM",
+      "source": "https://jamiam.bandcamp.com/track/the-forgotten",
+      "duration": "2:53"
+    },
+    "discover-bandcamp-279554231": {
+      "title": "Cold Transmission",
+      "artist": "Kercha",
+      "source": "https://kercha.bandcamp.com/track/cold-transmission",
+      "duration": "4:15"
+    },
+    "discover-bandcamp-375125529": {
+      "title": "Thaw",
+      "artist": "Shifting Path",
+      "source": "https://shiftingpath.bandcamp.com/track/thaw",
+      "duration": "4:43"
+    },
+    "discover-bandcamp-1751138324": {
+      "title": "Free From Desire",
+      "artist": "x26",
+      "source": "https://x26studio.bandcamp.com/track/free-from-desire",
+      "duration": "3:25"
+    },
+    "discover-bandcamp-2758565053": {
+      "title": "Refuge",
+      "artist": "San-Zo",
+      "source": "https://san-zo.bandcamp.com/track/refuge",
+      "duration": "3:51"
+    },
+    "discover-bandcamp-4104377250": {
+      "title": "Wasted",
+      "artist": "Tim Angrave , Mozez",
+      "source": "https://numenrecords.bandcamp.com/track/wasted",
+      "duration": "3:48"
+    },
+    "discover-bandcamp-3881478064": {
+      "title": "Nueva Numancia",
+      "artist": "Fase023",
+      "source": "https://tecnicakollektiv.bandcamp.com/track/nueva-numancia",
+      "duration": "4:19"
+    },
+    "discover-bandcamp-649273810": {
+      "title": "GOT YO BACK",
+      "artist": "TESSERACTS",
+      "source": "https://tesseracts-bass.bandcamp.com/track/got-yo-back",
+      "duration": "4:21"
+    },
+    "discover-bandcamp-1136856314": {
+      "title": "SHIFT...",
+      "artist": "KŌMA",
+      "source": "https://komamusic.bandcamp.com/track/shift",
+      "duration": "3:35"
+    },
+    "discover-bandcamp-2231710144": {
+      "title": "Lost Antidotes",
+      "artist": "Billy Danze, Caper , Evaize & OvALoAD",
+      "source": "https://darkstarzrecords.bandcamp.com/track/lost-antidotes",
+      "duration": "3:31"
+    },
+    "discover-bandcamp-3595072007": {
+      "title": "Look where we are",
+      "artist": "Boi Sauce™",
+      "source": "https://boisauce.bandcamp.com/track/look-where-we-are",
+      "duration": "1:24"
+    },
+    "discover-bandcamp-866453382": {
+      "title": "VACATION",
+      "artist": "ULI",
+      "source": "https://produli.bandcamp.com/track/vacation",
+      "duration": "1:51"
+    },
+    "discover-bandcamp-1599366240": {
+      "title": "Right On Time",
+      "artist": "Mesotron",
+      "source": "https://mesotron.bandcamp.com/track/right-on-time-2",
+      "duration": "5:58"
+    },
+    "discover-bandcamp-3163507089": {
+      "title": "DEESIDE",
+      "artist": "Neil Landstrumm",
+      "source": "https://neillandstrumm.bandcamp.com/track/deeside",
+      "duration": "3:27"
+    },
+    "discover-bandcamp-275851521": {
+      "title": "BLACK ALARM",
+      "artist": "Casper Grey",
+      "source": "https://casperisgrey.bandcamp.com/track/black-alarm",
+      "duration": "2:45"
+    },
+    "discover-bandcamp-4010932910": {
+      "title": "Eskistyle",
+      "artist": "1UP",
+      "source": "https://hangtight1up.bandcamp.com/track/eskistyle",
+      "duration": "4:09"
+    },
+    "discover-bandcamp-3971971672": {
+      "title": "Omatase",
+      "artist": "G3 & NAKAMURA MINAMI",
+      "source": "https://g3p0.bandcamp.com/track/omatase",
+      "duration": "2:23"
+    },
+    "discover-bandcamp-1374505608": {
+      "title": "Solid Gear",
+      "artist": "MORGUE",
+      "source": "https://morgueuk.bandcamp.com/track/solid-gear",
+      "duration": "3:05"
+    },
+    "discover-bandcamp-1964748713": {
+      "title": "Elf - Old Barz",
+      "artist": "Elf",
+      "source": "https://lolingo.bandcamp.com/track/elf-old-barz-2",
+      "duration": "3:03"
+    },
+    "discover-bandcamp-1371148865": {
+      "title": "Deapoh - Sickness (Digital Download)",
+      "artist": "Deapoh",
+      "source": "https://baredubs.bandcamp.com/track/deapoh-sickness-digital-download",
+      "duration": "4:37"
+    },
+    "discover-bandcamp-816620593": {
+      "title": "Man A Road",
+      "artist": "Laizu",
+      "source": "https://laizugrime.bandcamp.com/track/man-a-road",
+      "duration": "3:39"
+    },
+    "discover-bandcamp-2906048503": {
+      "title": "Too Far Away feat. Gene Noble & Illa J",
+      "artist": "Lyric Jones & Ian Wallace",
+      "source": "https://ianwallaceproductions.bandcamp.com/track/too-far-away-feat-gene-noble-illa-j-2",
+      "duration": "3:49"
+    },
+    "discover-bandcamp-1047927420": {
+      "title": "What You Want",
+      "artist": "Novine, Mr. Käfer",
+      "source": "https://wearestereofox.bandcamp.com/track/what-you-want",
+      "duration": "2:04"
+    },
+    "discover-bandcamp-2513033444": {
+      "title": "Try Again Tomorrow ft. Nina Ann Nelson",
+      "artist": "Full Crate",
+      "source": "https://fullcrate.bandcamp.com/track/try-again-tomorrow-ft-nina-ann-nelson",
+      "duration": "3:30"
+    },
+    "discover-bandcamp-2007014988": {
+      "title": "Starlight",
+      "artist": "Cleopatra, Quincy Hinch",
+      "source": "https://cleopatramusic.bandcamp.com/track/starlight",
+      "duration": "3:59"
+    },
+    "discover-bandcamp-3538443301": {
+      "title": "Tell Me",
+      "artist": "Tomi Jenkins",
+      "source": "https://tomijenkins.bandcamp.com/track/tell-me",
+      "duration": "2:53"
+    },
+    "discover-bandcamp-2644634159": {
+      "title": "Heart Belongs",
+      "artist": "Mali Hayes",
+      "source": "https://malihayes.bandcamp.com/track/heart-belongs",
+      "duration": "3:24"
+    },
+    "discover-bandcamp-871943230": {
+      "title": "I See You",
+      "artist": "Archie Baker",
+      "source": "https://archiebaker.bandcamp.com/track/i-see-you",
+      "duration": "3:33"
+    },
+    "discover-bandcamp-2630432069": {
+      "title": "However (Soul 2 Soul)",
+      "artist": "rickyBE",
+      "source": "https://rickybemusic.bandcamp.com/track/however-soul-2-soul",
+      "duration": "4:50"
+    },
+    "discover-bandcamp-2953564582": {
+      "title": "Disco a Go Go (Original Mix)",
+      "artist": "SAAND",
+      "source": "https://dynamitediscoclub.bandcamp.com/track/disco-a-go-go-original-mix",
+      "duration": "7:02"
+    },
+    "discover-bandcamp-3669912742": {
+      "title": "Disco Boogie",
+      "artist": "Hotmood",
+      "source": "https://discoweey.bandcamp.com/track/disco-boogie",
+      "duration": "4:40"
+    },
+    "discover-bandcamp-2873623554": {
+      "title": "Don't You Know I Love You (Funky Mix)",
+      "artist": "Super Paolo",
+      "source": "https://superpaolo1.bandcamp.com/track/dont-you-know-i-love-you-funky-mix",
+      "duration": "5:17"
+    },
+    "discover-bandcamp-2944390976": {
+      "title": "Too Good (Original Mix)",
+      "artist": "Jazz Mango",
+      "source": "https://dynamitediscoclub.bandcamp.com/track/too-good-original-mix",
+      "duration": "5:12"
+    },
+    "discover-bandcamp-2158586268": {
+      "title": "Let Me Tell You Something (Extended Club Mix)",
+      "artist": "Never Dull",
+      "source": "https://neverdull.bandcamp.com/track/let-me-tell-you-something-extended-club-mix",
+      "duration": "5:01"
+    },
+    "discover-bandcamp-1629909048": {
+      "title": "KT",
+      "artist": "ForEach Loop",
+      "source": "https://foreachloop.bandcamp.com/track/kt",
+      "duration": "3:46"
+    },
+    "discover-bandcamp-3174319728": {
+      "title": "Amnesia",
+      "artist": "Riflebirds",
+      "source": "https://riflebirds.bandcamp.com/track/amnesia",
+      "duration": "3:03"
+    },
+    "discover-bandcamp-451273422": {
+      "title": "Interstate",
+      "artist": "Rain on Fridays",
+      "source": "https://rainonfridays.bandcamp.com/track/interstate",
+      "duration": "2:47"
+    },
+    "discover-bandcamp-1834442151": {
+      "title": "The Dark Blue Wave",
+      "artist": "Great Hare",
+      "source": "https://greathare.bandcamp.com/track/the-dark-blue-wave-2",
+      "duration": "6:15"
+    },
+    "discover-bandcamp-1472230269": {
+      "title": "Blockks",
+      "artist": "Alpine Skies",
+      "source": "https://wearealpineskies.bandcamp.com/track/blockks",
+      "duration": "2:36"
+    },
+    "discover-bandcamp-2000160762": {
+      "title": "There Be Whales Here (single)",
+      "artist": "Manager",
+      "source": "https://managertheband.bandcamp.com/track/there-be-whales-here-single",
+      "duration": "3:11"
+    },
+    "discover-bandcamp-2543728571": {
+      "title": "Until You Are In Tune",
+      "artist": "MEMORIALS",
+      "source": "https://memorialsmusic.bandcamp.com/track/until-you-are-in-tune",
+      "duration": "4:35"
+    },
+    "discover-bandcamp-1229366179": {
+      "title": "I'll Be Here",
+      "artist": "Keen",
+      "source": "https://keentherealband.bandcamp.com/track/ill-be-here",
+      "duration": "4:22"
+    },
+    "discover-bandcamp-3096964587": {
+      "title": "Them!",
+      "artist": "Diabology",
+      "source": "https://diabology.bandcamp.com/track/them",
+      "duration": "5:08"
+    },
+    "discover-bandcamp-49700252": {
+      "title": "Momentum",
+      "artist": "Distant Acheron",
+      "source": "https://distantacheron.bandcamp.com/track/momentum",
+      "duration": "4:24"
+    },
+    "discover-bandcamp-1262364098": {
+      "title": "Path Of Existence",
+      "artist": "MOTHS",
+      "source": "https://mothspr.bandcamp.com/track/path-of-existence",
+      "duration": "6:00"
+    },
+    "discover-bandcamp-451578583": {
+      "title": "Doomsday Clock",
+      "artist": "Subsun",
+      "source": "https://subsunrock.bandcamp.com/track/doomsday-clock-2",
+      "duration": "4:48"
+    },
+    "discover-bandcamp-446128682": {
+      "title": "Over the Top",
+      "artist": "Wraith",
+      "source": "https://wraith219.bandcamp.com/track/over-the-top",
+      "duration": "4:23"
+    },
+    "discover-bandcamp-2001504937": {
+      "title": "Rain",
+      "artist": "Crush",
+      "source": "https://numavi.bandcamp.com/track/rain",
+      "duration": "3:03"
+    },
+    "discover-bandcamp-1164256894": {
+      "title": "Hypnotized",
+      "artist": "Scott Baker Graham",
+      "source": "https://scottbakergraham.bandcamp.com/track/hypnotized-2",
+      "duration": "2:46"
+    },
+    "discover-bandcamp-1841178561": {
+      "title": "Breaking Apart",
+      "artist": "New Arcades",
+      "source": "https://newarcades.bandcamp.com/track/breaking-apart",
+      "duration": "3:54"
+    },
+    "discover-bandcamp-2044743258": {
+      "title": "Sincerity for Beginners",
+      "artist": "Spy Fox Six",
+      "source": "https://spyfoxsix.bandcamp.com/track/sincerity-for-beginners",
+      "duration": "6:23"
+    },
+    "discover-bandcamp-4027660559": {
+      "title": "Forever",
+      "artist": "Quiet Light",
+      "source": "https://quietlight.bandcamp.com/track/forever",
+      "duration": "4:06"
+    }
   }
 }

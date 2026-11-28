@@ -1,6 +1,6 @@
 import copy
 import unittest
-from discover10 import validate_discover10
+from discover10 import validate_daily_transition, validate_discover10
 
 def fixture():
     ids = [f"track-{i}" for i in range(11)]
@@ -17,6 +17,39 @@ class Discover10Tests(unittest.TestCase):
         d["discover10"]["rooms"]["House"]["ids"]= [r[0] for r in d["items"][1:]]
         validate_discover10(d)
         self.assertEqual(d["items"][0],old)
+    def test_daily_transition_preserves_recording_data_and_archive(self):
+        previous = fixture()
+        previous["trackMetrics"] = [{"title": "Title 0", "bpm": 120}]
+        previous["trackDetails"] = {"track-0": {"duration": "3:12"}}
+        candidate = copy.deepcopy(previous)
+        old = candidate["discover10"]["rooms"]["House"]
+        candidate["discover10"]["archive"] = {"House": [old]}
+        new_ids = []
+        for row in previous["items"][:10]:
+            new = [f"new-{row[0]}", f"New {row[1]}", *row[2:]]
+            new[6] += "-new"
+            key = new[0]
+            cover = previous["reviewedArtwork"][row[0]]["art"].replace(".jpg", "-new.jpg")
+            candidate["items"].append(new)
+            candidate["artwork"][key] = cover
+            candidate["reviewedArtwork"][key] = {
+                "title": new[1], "artist": new[2], "releaseUrl": new[6], "art": cover, "source": new[6],
+            }
+            new_ids.append(key)
+        candidate["discover10"]["rooms"]["House"] = {"date": "2026-01-02", "ids": new_ids}
+        validate_daily_transition(previous, candidate)
+        for field in ("archive", "trackDetails", "trackMetrics", "reviewedArtwork"):
+            broken = copy.deepcopy(candidate)
+            if field == "archive":
+                del broken["discover10"]["archive"]
+            else:
+                del broken[field]
+            with self.subTest(field=field), self.assertRaises(AssertionError):
+                validate_daily_transition(previous, broken)
+        candidate["discover10"]["rooms"]["House"]["ids"][0] = "track-0"
+        with self.assertRaisesRegex(AssertionError, "already featured"):
+            validate_daily_transition(previous, candidate)
+
     def test_reject_stale_cover(self):
         d=fixture()
         d["reviewedArtwork"]["track-0"]=copy.deepcopy(d["reviewedArtwork"]["track-1"])

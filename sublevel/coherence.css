@@ -94,3 +94,12 @@ html body .bottom button.active::before{background:var(--sl-teal)!important}
 }
 @media(max-width:360px){html body #app .weekly-page .weekly-cover{padding:12px 28% 12px 13%!important}html body #app .weekly-page .weekly-cover h1{font-size:24px!important}}
 @media(prefers-reduced-motion:reduce){html body #app .xgrid .xmode{transition:none!important}}
+
+/* Lift the masthead lettering while keeping its teal mark and photography. */
+html body .shell header.top .night-wordmark g[fill="#f5f6f4"]{fill:#fff!important}
+html body .shell header.top .night-wordmark{filter:drop-shadow(0 1px 3px #000)!important;opacity:1!important}
+
+/* Keep the same focus treatment across the main shell and discovery rooms. */
+html body :is(.shell,.sl-discovery-dialog,.sl-player) :is(a,button,input,select,textarea):focus-visible{
+ outline:2px solid var(--sl-teal);outline-offset:3px
+}

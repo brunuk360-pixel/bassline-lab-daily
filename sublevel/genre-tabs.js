@@ -54,7 +54,7 @@ function show(b,id,name,tabs){
  }else if(id==="bassculture"){
   panel.append(make("h3",null,"Inside the scene"),make("p",null,info[1]),make("p","sl-genre-muted","An editorial listening prompt for this genre."));
  }else if(id==="newreleases"){
-  const re=new RegExp(info[2],"i"),matches=D.items.filter(r=>["New release","Reissue","Remix","Remix album"].includes(r[5])&&re.test(r[4])).sort((a,b)=>b[3].localeCompare(a[3]));
+  const re=new RegExp(info[2],"i"),matches=D.items.filter(r=>r[3]&&(["New release","Reissue","Remix","Remix album"].includes(r[5])&&re.test(r[4])||r[5]==="Discovery track"&&r[4]===name)).sort((a,b)=>b[3].localeCompare(a[3]));
   panel.append(make("p","sl-genre-muted","Four weeks of source-dated releases. Open a week to browse its records."));
   const records=matches.map(([id,title,artist,date,genre,tag,url])=>({id,title,artist,date,genre,url,art:D.artwork?.[id]||""}));
   const rowFor=(r,list)=>{const row=make("article","sl-genre-release");if(r.art){const img=make("img");img.src=r.art;img.alt=r.title+" release artwork";img.loading="lazy";img.addEventListener("error",()=>img.remove(),{once:true});row.append(img)}const text=make("div");text.append(make("strong",null,r.title),make("small",null,r.artist+" · "+r.date));window.SUBLEVELMetrics?.append(text,r.title,r.artist,{album:/\/album\//.test(r.url)});row.append(text);if(window.SUBLEVELPlayer)row.append(window.SUBLEVELPlayer.action(r,list));return row};
@@ -67,7 +67,7 @@ function show(b,id,name,tabs){
  panel.append(button("← Back to Discover 10",()=>{const d=[...tabs.querySelectorAll("button")].find(n=>key(n)==="discover10");if(d)d.click()},"sl-genre-back"));
  tabs.after(panel);extra=panel;
 }
-app.addEventListener("click",e=>{const b=e.target.closest?.(".tabs button");if(!b)return;if(key(b)==="newreleases"&&!b.dataset.slGenreExtraTab){e.preventDefault();e.stopImmediatePropagation();show(b,"newreleases",title(),b.closest(".tabs"));return}if(!b.dataset.slGenreExtraTab)clear()},true);
+app.addEventListener("click",e=>{const b=e.target.closest?.(".tabs button");if(!b||b.closest(".tabs")!==tabBar)return;if(key(b)==="newreleases"&&!b.dataset.slGenreExtraTab){e.preventDefault();e.stopImmediatePropagation();show(b,"newreleases",title(),b.closest(".tabs"));return}if(!b.dataset.slGenreExtraTab)clear()},true);
 const genrePalettes={"drumbass":["#112c2a","#c6ed75"],"ukgarage":["#38203e","#dda2ef"],"house":["#3b3022","#f0c68c"],"techhouse":["#302f23","#79c9b7"],"techno":["#252b3a","#9eb7fa"],"trance":["#30263e","#bca5ff"],"dubstep":["#392a22","#ffb277"],"breakbeatbigbeat":["#342c20","#e8cc81"],"hiphop":["#3a2a24","#edb28a"],"grime":["#25352b","#b9da91"],"rb":["#392538","#efa8cd"],"soul":["#3d2e25","#eac18c"],"funkdisco":["#402d35","#ffb0c9"],"rock":["#382b28","#efaa94"],"indiealternative":["#2c3430","#b7d2a9"],"metal":["#362526","#f5a5a0"],"pop":["#392c42","#e8bafa"],"afrobeats":["#3d3220","#f2cd76"],"reggaedub":["#253627","#e4d28b"],"triphopdowntempo":["#29313b","#a9c8de"]};
 // Keep original credited scene assets where discoverable; a local licensed
 // editorial photograph is a visible fallback, never substituted as record art.
@@ -123,7 +123,7 @@ function decorateGenre(name){
 // Route random discovery through today's real list, not the frozen original.
 app.addEventListener("click",event=>{
  const b=event.target.closest?.(".room-actions button");
- if(!b||!app.dataset.slDiscoverDaily||!/^random$/i.test(b.textContent.trim()))return;
+ if(!b||(!app.dataset.slDiscoverDaily||app.dataset.slOriginalTracks)||!/^random$/i.test(b.textContent.trim()))return;
  const edition=chooseEdition(title()),api=window.SUBLEVELDiscover10;
  if(!edition||!api)return;
  const ids=edition.ids;if(!ids.length)return;
@@ -171,19 +171,38 @@ function weeklyDirectory(){
  const view=button("View edition",()=>showGenre(genre.value,date.value),"sl-genre-back");view.disabled=!genres.length;
  history.append(label,dateLabel,view);section.append(shelf,history,results);const credit=make("a","sl-genre-source","Scene photography credits ↗");credit.href="photo-credits.html";credit.target="_blank";credit.rel="noopener noreferrer";section.append(credit);host.append(section)
 }
+function clearDiscover(){
+ app.querySelector(".sl-discover-daily")?.remove();
+ delete app.dataset.slDiscoverDaily;
+ delete app.dataset.slOriginalTracks;
+}
 function mountDiscover(name,tabs){
  const edition=chooseEdition(name),api=window.SUBLEVELDiscover10;
  const discover=[...tabs.querySelectorAll("button")].find(b=>key(b)==="discover10");
  const active=discover?.matches(".active,.on,.selected,.current,[aria-selected=true],[aria-pressed=true]")&&!app.dataset.slGenreExtra&&app.dataset.slChartMode!=="top";
  const old=app.querySelector(".sl-discover-daily");
- if(!active||!edition||!api){old?.remove();delete app.dataset.slDiscoverDaily;return}
+ if(!active||!edition||!api){clearDiscover();return}
  const records=edition.ids.map(api.record);
- if(records.length!==10||records.some(r=>!r?.art)){old?.remove();delete app.dataset.slDiscoverDaily;return}
+ if(records.length!==10||records.some(r=>!r?.art)){clearDiscover();return}
  const signature=name+"|"+edition.date+"|"+edition.ids.join("|");
  if(old?.dataset.signature===signature&&old.previousElementSibling===tabs){app.dataset.slDiscoverDaily="true";return}
- old?.remove();
+ clearDiscover();
  const panel=make("section","sl-discover-daily");panel.dataset.signature=signature;panel.setAttribute("aria-label",name+" Discover 10");
- panel.append(make("p","sl-discover-date","Editorial discovery · Updated "+edition.date+" · 10 tracks"));
+ const view=make("div","sl-discover-view");
+ const overview=make("p","sl-discover-date","Editorial discovery · Updated "+edition.date+" · 10 tracks");
+ const originalTracks=[...tabs.parentElement.children].find(n=>n.matches(".tracks"));
+ view.append(overview);
+ if(originalTracks){
+  const original=button("Original track list",()=>{
+   const show=!app.dataset.slOriginalTracks;
+   if(show)app.dataset.slOriginalTracks="true";else delete app.dataset.slOriginalTracks;
+   original.setAttribute("aria-pressed",String(show));
+   overview.textContent=show?"Original track list":"Editorial discovery · Updated "+edition.date+" · 10 tracks";
+   original.textContent=show?"Back to Discover 10":"Original track list";
+  },"sl-d-button sl-discover-original");
+  original.setAttribute("aria-pressed","false");view.append(original);
+ }
+ panel.append(view);
  const list=make("div","tracks sl-discover-list");
  for(const [i,r] of records.entries()){
   const row=make("article","track sl-discover-row");row.dataset.recordId=r.id;
@@ -195,11 +214,26 @@ function mountDiscover(name,tabs){
   const play=button("▶",()=>window.SUBLEVELPlayer?.play(r,records),"play sl-discover-play");if(playable)play.dataset.slNativePlay="true";play.setAttribute("aria-label",(playable?"Play ":"Find playback for ")+r.title+(playable?" here":""));
   const queue=button("+",()=>{window.SUBLEVELPlayer?.addNext(r);queue.textContent="✓"},"iconbtn");queue.setAttribute("aria-label","Queue "+r.title);
   const detail=make("div","sl-discover-detail");detail.hidden=true;
-  const expand=button("⌄",()=>{detail.hidden=!detail.hidden;expand.setAttribute("aria-expanded",String(!detail.hidden));expand.textContent=detail.hidden?"⌄":"⌃"},"iconbtn expandarrow");expand.setAttribute("aria-expanded","false");expand.setAttribute("aria-label","Details for "+r.title);
-  const original=make("a","sl-genre-source","Release source ↗");original.href=r.url;original.target="_blank";original.rel="noopener noreferrer";
-  const art=make("a","sl-genre-source","Artwork source ↗");art.href=r.artSource;art.target="_blank";art.rel="noopener noreferrer";
-  const save=api.save(r.id);
-  detail.append(make("p",null,r.note),button("Listening room",()=>api.details(r.id,edition.ids),"sl-d-button"),original,art);if(save)detail.append(save);
+  const openDetails=()=>{
+   detail.hidden=!detail.hidden;
+   expand.setAttribute("aria-expanded",String(!detail.hidden));
+   expand.textContent=detail.hidden?"⌄":"⌃";
+   if(detail.hidden||detail.childElementCount)return;
+   const dossier=api.dossier(r.id);if(dossier)detail.append(dossier);
+   const links=make("div","sl-d-actions");
+   for(const [label,url] of [["Release source ↗",r.url],["Artwork source ↗",r.artSource]]){
+    if(!url)continue;
+    const source=make("a","sl-genre-source",label);source.href=url;source.target="_blank";source.rel="noopener noreferrer";links.append(source)
+   }
+   links.prepend(button("Listening room",()=>api.details(r.id,edition.ids),"sl-d-button"));
+   const save=api.save(r.id);if(save)links.append(save);
+   detail.append(links)
+  };
+  const expand=button("⌄",openDetails,"iconbtn expandarrow");
+  detail.id="sl-discover-detail-"+i;
+  expand.setAttribute("aria-controls",detail.id);
+  expand.setAttribute("aria-expanded","false");
+  expand.setAttribute("aria-label","Details for "+r.title);
   line.append(rank,cover,copy,play,queue,expand);row.append(line,detail);list.append(row)
  }
  panel.append(list);
@@ -232,7 +266,7 @@ function mount(){
  styleGenreCards();weeklyDirectory();
  const name=title(),tabs=app.querySelector(".roomhead")&&app.querySelector(".tabs");
  if(name&&tabs)decorateGenre(name);else{app.style.removeProperty("--sl-genre-accent");app.style.removeProperty("--sl-genre-panel")}
- if(!name||!tabs){clear();delete app.dataset.slDiscoverDaily;app.querySelector(".sl-discover-daily")?.remove();room="";tabBar=null;return}
+ if(!name||!tabs){clear();clearDiscover();room="";tabBar=null;return}
  if(name!==room||tabs!==tabBar){clear();room=name;tabBar=tabs}
  const all=[...tabs.querySelectorAll("button")];
  for(const [id,label] of standard){

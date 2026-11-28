@@ -85,7 +85,7 @@ const server=http.createServer((req,res)=>{
  await clickStable(".sl-d-queue summary");assert.equal(await page.$eval(".sl-d-queue",d=>d.open),true);assert.ok(await page.$eval(".sl-d-queue-row",n=>n.getClientRects().length>0));
  await clickStable(".sl-d-queue summary");assert.equal(await page.$eval(".sl-d-queue",d=>d.open),false);
 
- assert.ok(await page.$(".sl-d-release-hero h1"));assert.equal(await page.evaluate(()=>document.querySelectorAll(".sl-d-release-meta dt").length),3);assert.equal(await page.$eval(".sl-discovery-dialog",d=>d.scrollWidth>d.clientWidth+2),false);
+ assert.ok(await page.$(".sl-d-release-hero h1"));assert.deepEqual(await page.$$eval(".sl-d-release-meta dt",nodes=>nodes.slice(0,3).map(n=>n.textContent)),["Genre","Release date","Playback"]);assert.equal(await page.$eval(".sl-discovery-dialog",d=>d.scrollWidth>d.clientWidth+2),false);
  await page.click(".sl-d-close");await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open);
  });
  await check("Discovery room theme and on-screen navigation",async()=>{
@@ -205,6 +205,20 @@ const server=http.createServer((req,res)=>{
  const clickTab=async key=>{await page.evaluate(key=>[...document.querySelectorAll("#app .tabs button")].find(b=>b.textContent.toLowerCase().replace(/[^a-z0-9]/g,"")===key).click(),key);await settle()};
  await clickStable(".sl-discover-row .play[data-sl-native-play=true]");await page.waitForSelector(".sl-player iframe");await clickStable('.sl-player button[aria-label="Stop and close player"]');
  await clickStable(".sl-discover-row .expandarrow");assert.ok(await page.$(".sl-discover-row .sl-discover-detail:not([hidden])"));
+ assert.ok(await page.$(".sl-discover-row .sl-discover-detail:not([hidden]) .sl-track-overview .sl-d-release-meta"));
+ assert.ok(await page.$(".sl-discover-row .sl-discover-detail:not([hidden]) a.sl-genre-source[href^='https://']"));
+ const dossierKey = "allnight";
+ const dossier = `.sl-discover-row[data-record-id="${dossierKey}"]`;
+ if(await page.$(dossier)){
+  await page.$eval(dossier+" .expandarrow",button=>button.click());
+  assert.match(await page.$eval(dossier+" .sl-research-edition",n=>n.textContent),/Pat Fulgoni/);
+ }
+ await page.$eval(".sl-discover-original",button=>button.click());
+ await page.waitForFunction(()=>[...document.querySelectorAll("#app .tracks:not(.sl-discover-list) .track")].some(n=>n.getClientRects().length));
+ assert.equal(await page.$eval(".sl-discover-list",n=>getComputedStyle(n).display),"none");
+ await page.$eval(".sl-discover-original",button=>button.click());
+ await page.waitForSelector(".sl-discover-list",{visible:true});
+
  // Rotate the actual feed in this isolated browser only, then restore it.
  await page.evaluate(()=>{window.__slDiscovery.discover10.rooms["Drum & Bass"].ids.reverse()});
  try{await clickTab("top10");await clickTab("discover10");a=await audit();assert.deepEqual(a.ids,a.expected);assert.ok(a.valid,"Reordered recordings retain their own covers");assert.equal(a.visible,10)}

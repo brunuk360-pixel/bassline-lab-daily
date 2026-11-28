@@ -290,6 +290,40 @@ function dailyStory(r){
  else if(verified&&r.note)block("Editorial listening note",r.note);
  return box
 }
+function releaseTracklist(r){
+ const facts=D.releaseFacts?.[r.id];
+ if(facts?.title===r.title&&facts.artist===r.artist&&facts.source===r.url&&Array.isArray(facts.tracks)&&facts.tracks.length){
+  const details=create("section","sl-d-release-tracklist");details.append(create("span","sl-d-kicker","FROM THE RELEASE PAGE"),create("h2",null,"Tracklist"));
+  if(facts.label)details.append(create("p","sl-d-muted","Label · "+facts.label));
+  const tracks=create("ol","sl-d-release-tracks");
+  facts.tracks.forEach(([title,duration],i)=>{const row=create("li");row.append(create("span","sl-d-track-number",String(i+1).padStart(2,"0")),create("strong",null,title),create("time",null,duration));tracks.append(row)});
+  details.append(tracks);if(facts.credits)details.append(create("p","sl-d-muted",facts.credits));details.append(link("Release tracklist & credits ↗",facts.source,"sl-d-art-credit"));return details;
+ }
+ return null
+}
+function permanentTrackFacts(r){
+ const facts=D.trackDetails?.[r.id];
+ if(facts?.title!==r.title||facts.artist!==r.artist||facts.source!==r.url)return [];
+ return [["Catalogue release",facts.collection],["Catalogue date",facts.catalogueDate],["Duration",facts.duration]].filter(([,value])=>value)
+}
+function inlineTrackDetails(r){
+ const panel=create("div","sl-track-overview");
+ const grid=create("dl","sl-d-release-meta");
+ for(const [key,value] of [["Genre",r.genre],["Release date",r.date],...permanentTrackFacts(r)]){
+  if(!value)continue;
+  const field=create("div");field.append(create("dt",null,key),create("dd",null,value));grid.append(field)
+ }
+ panel.append(grid);
+ window.SUBLEVELMetrics?.append(panel,r.title,r.artist);
+ if(D.dailyEditorial?.[r.id]||D.profiles.some(p=>p[3].includes(r.id)))panel.append(dailyStory(r));
+ else if(r.note){const notes=create("section","sl-d-release-editorial");notes.append(create("h3",null,"Listening notes"),create("p",null,r.note));panel.append(notes)}
+ const details=releaseTracklist(r);if(details)panel.append(details);
+ const dossier=window.SUBLEVELResearch?.panel(r.title,r.artist,false);if(dossier)panel.append(dossier);
+ if(connections.some(c=>c.from===r.id||c.to===r.id)){
+  panel.append(create("h3",null,"Sample & remix connections"),connectionPanel(r.id,"All",(id,list)=>{open("hub");startListening(id,list)}))
+ }
+ return panel
+}
 function dailyShelf(list){
  const shelf=create("div","sl-d-list sl-d-daily-shelf");
  list.forEach((r,i)=>{
@@ -365,6 +399,7 @@ window.SUBLEVELReleaseWeeks=releaseWeeks;
  window.SUBLEVELDiscover10=Object.freeze({
   record:id=>byId(id),
   save:id=>byId(id)?saveButton(id):null,
+  dossier:id=>byId(id)?inlineTrackDetails(byId(id)):null,
   details:(id,ids)=>{if(!byId(id))return;open("hub");startListening(id,ids.map(byId).filter(Boolean))}
  });
 function recentReleases(){
@@ -451,7 +486,7 @@ function network(profile){
  return box
 }
 
-function connectionPanel(id,filter="All"){
+function connectionPanel(id,filter="All",openTrack=startListening){
  const edges=connections.filter(c=>(c.from===id||c.to===id)&&(filter==="All"||c.type===filter));
  const panel=create("div","sl-d-connected");
  const base=byId(id);if(!base||!edges.length)return panel;
@@ -461,7 +496,7 @@ function connectionPanel(id,filter="All"){
   const other=byId(edge.from===id?edge.to:edge.from);
   const row=create("article","sl-d-edge");const kind=edge.type==="Sample"?(edge.from===id?"Sample source":"Sampled by"):(edge.from===id?"Remix":"Original recording");
   row.append(create("span","sl-d-kicker",kind));const info=create("div","sl-d-edge-copy");info.append(artwork(other));const txt=create("div");txt.append(create("strong",null,other.title),create("small",null,other.artist),create("p",null,edge.note));info.append(txt);row.append(info);
-  const actions=create("div","sl-d-actions");actions.append(button("Listen / details →",()=>startListening(other.id,[base,other])),link("Evidence ↗",edge.source),saveButton(other.id));row.append(actions);list.append(row);
+  const actions=create("div","sl-d-actions");actions.append(button("Listen / details →",()=>openTrack(other.id,[base,other])),link("Evidence ↗",edge.source),saveButton(other.id));row.append(actions);list.append(row);
  }
  panel.append(list);return panel;
 }
@@ -620,19 +655,12 @@ file.addEventListener("change",async()=>{try{
  const hero=create("section","sl-d-release-hero");const info=create("div","sl-d-release-info");
  if(r.art){const cover=create("figure","sl-d-release-cover");const image=artwork(r);cover.append(image);if(r.artSource)cover.append(link("Artwork source ↗",r.artSource,"sl-d-art-credit"));image.addEventListener("error",()=>{cover.remove();hero.classList.add("sl-d-release-no-cover")},{once:true});hero.append(cover)}else hero.classList.add("sl-d-release-no-cover");
  info.append(create("span","sl-d-kicker","LISTENING ROOM / "+r.tag),create("h1",null,r.title),create("p","sl-d-release-artist",r.artist));
- const metadata=create("dl","sl-d-release-meta");for(const [key,value] of [["Genre",r.genre],["Release date",r.date||"Not verified"],["Playback",window.SUBLEVELPlayer?.available(r)?"Official embedded source":"External source"]]){const field=create("div");field.append(create("dt",null,key),create("dd",null,value));metadata.append(field)}info.append(metadata);
+ const metadata=create("dl","sl-d-release-meta");for(const [key,value] of [["Genre",r.genre],["Release date",r.date||"Not verified"],["Playback",window.SUBLEVELPlayer?.available(r)?"Official embedded source":"External source"],...permanentTrackFacts(r)]){const field=create("div");field.append(create("dt",null,key),create("dd",null,value));metadata.append(field)}info.append(metadata);
  const primary=create("div","sl-d-actions sl-d-release-primary");if(window.SUBLEVELPlayer?.available(r))primary.append(window.SUBLEVELPlayer.action(r,queue.map(byId).filter(Boolean)));primary.append(link("Open original release ↗",r.url,"sl-d-button sl-d-primary"),saveButton(r.id));window.SUBLEVELMetrics?.append(info,r.title,r.artist,{album:/\/album\//.test(r.url)});info.append(primary);hero.append(info);content.append(hero);
  if(queue.length>1){const pager=create("div","sl-d-pager");const prev=button("← Previous",()=>move(-1)),next=button("Next →",()=>move(1));prev.disabled=position<=0;next.disabled=position>=queue.length-1;pager.append(prev,create("span",null,(position+1)+" / "+queue.length),next);content.append(pager)}
  content.append(queuePanel());
  const editorial=create("section","sl-d-release-editorial");editorial.append(create("span","sl-d-kicker","EDITORIAL NOTES"),create("p",null,r.note));content.append(editorial);if(D.dailyEditorial?.[r.id]||daily().some(p=>p.id===r.id))content.append(dailyStory(r));
- const facts=D.releaseFacts?.[r.id];
- if(facts?.title===r.title&&facts.artist===r.artist&&facts.source===r.url&&Array.isArray(facts.tracks)){
-  const details=create("section","sl-d-release-tracklist");details.append(create("span","sl-d-kicker","FROM THE RELEASE PAGE"),create("h2",null,"Tracklist"));
-  if(facts.label)details.append(create("p","sl-d-muted","Label · "+facts.label));
-  const tracks=create("ol","sl-d-release-tracks");
-  facts.tracks.forEach(([title,duration],i)=>{const row=create("li");row.append(create("span","sl-d-track-number",String(i+1).padStart(2,"0")),create("strong",null,title),create("time",null,duration));tracks.append(row)});
-  details.append(tracks);if(facts.credits)details.append(create("p","sl-d-muted",facts.credits));details.append(link("Release tracklist & credits ↗",facts.source,"sl-d-art-credit"));content.append(details);
- }
+ const details=releaseTracklist(r);if(details)content.append(details);
  content.append(playlistPicker(r.id));
  const sources=create("details","sl-d-release-sources");sources.append(create("summary",null,"Find this release on other services"));const actions=create("div","sl-d-actions");actions.append(link("Search Spotify ↗",search(r.artist+" "+r.title)),link("Search YouTube Music ↗","https://music.youtube.com/search?q="+encodeURIComponent(r.artist+" "+r.title)),link("Search Apple Music ↗","https://music.apple.com/gb/search?term="+encodeURIComponent(r.artist+" "+r.title)));sources.append(actions,create("p","sl-d-muted","Search results may include different versions. Embedded playback and preview length depend on the provider."));content.append(sources);
  

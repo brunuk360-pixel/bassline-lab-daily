@@ -72,7 +72,12 @@ html body #app:has(.sl-genre-angled) .sl-genre-editorial .sl-genre-kicker{color:
 
 /* Dated Discover 10: keep the native template in the DOM for chart rendering,
    but hide its content while a reviewed daily edition is selected. */
-html body #app[data-sl-discover-daily] .sl-unified-genre-tabs ~ :not(.sl-discover-daily){display:none!important}
+html body #app[data-sl-discover-daily]:not([data-sl-original-tracks]) .sl-unified-genre-tabs ~ :is(.tracks,.source,.section-progress):not(.sl-discover-daily){display:none!important}
+html body #app[data-sl-original-tracks] .sl-discover-daily > :is(.sl-discover-list,.sl-discover-archive){display:none!important}
+.sl-discover-view{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;column-gap:12px}
+.sl-discover-original{min-height:44px}
+.sl-track-overview .sl-d-release-meta dd{overflow-wrap:anywhere}
+.sl-track-overview .sl-d-release-editorial h3{margin:0 0 8px}
 .sl-discover-date{color:#b5c5c0;font-size:12px;margin:10px 0}
 .sl-discover-detail{padding:10px 8px 12px;color:#c5d3ce;font-size:13px}
 .sl-discover-detail[hidden]{display:none!important}
