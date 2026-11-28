@@ -1552,7 +1552,10 @@
         {
           "rank": 8,
           "title": "Ozone Breakdown (Altern 8 Rewire)",
-          "artist": "Renegade Soundwave"
+          "artist": "Renegade Soundwave",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/de/5d/97/de5d9735-bf19-a7f1-30b5-15a2072322bd/cover.jpg/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/ozone-breakdown-altern-8-rewire/6811966992?i=6811966995&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/ozone-breakdown-altern-8-rewire/6811966992?i=6811966995"
         },
         {
           "rank": 9,
@@ -1637,7 +1640,10 @@
         {
           "rank": 8,
           "title": "Long Road",
-          "artist": "Funki Porcini"
+          "artist": "Funki Porcini",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bd/20/6b/bd206b9d-2837-658f-9612-72667b2fbb79/5054429134773.png/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/long-road/1408807224?i=1408807632&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/long-road/1408807224?i=1408807632"
         },
         {
           "rank": 9,
@@ -2164,5 +2170,5 @@
       "Broader DJ-play category, not trip-hop-only; sample: 85 DJs and 77 sets."
     ]
   ],
-  "lookupCursor": 300
+  "lookupCursor": 312
 }
