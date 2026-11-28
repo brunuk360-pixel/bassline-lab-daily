@@ -7,6 +7,13 @@ The GitHub copy is authoritative; downloaded copies may become stale. If GitHub 
 
 ## Latest resume point — 28 November 2026, UK time
 
+### Breakbeat / Big Beat, Hip-Hop, and Grime live at 19:22 UK
+
+- Release `f5e0722f8a35e3d4421c8afdff6a3c466ae8288b` went live as Render deploy `dep-dc5ihpajnfac73dbbj70` at 19:22:28 UK. Twelve core rooms now have dated Discover 10 editions and eight retain their legacy lists. The thirty selections use thirty matched artwork URLs and exclude exact matches to existing permanent records and legacy room picks. Fifteen tracks have verified November dates on artist or label Bandcamp pages, including nine in Grime. The other fifteen are externally verified catalogue discoveries with no asserted release date. The existing layout and saved IDs were preserved.
+- Added exact official YouTube audio for “Setting Sun,” “The World Is Yours,” and “Man Don't Care.” Exact Apple Music and Bandcamp identities cover all new tracks. The existing YouTube, Spotify, and Apple Music order still applies before verified Bandcamp fallback.
+- Python and Node unit checks passed. All 33 Render browser checks passed with zero page errors. An isolated check of the public HTML and actual source artwork matched and decoded all thirty cards at 390px and 1280px and opened one expected Bandcamp and YouTube embed per room at each width. Actual provider audio remains unverified.
+- `f51e934` retains eight exact R&B and Funk & Disco cover references for catalogue maintenance, with native lookup cursor 252 and chart lookup cursor 384. Next build R&B, Soul, and Funk & Disco from fresh external pools. The existing Daily Dig automation is enabled for 29 November 08:00 UK, with no run recorded as of this checkpoint. Verify its first unattended publish and archive after the scheduled time.
+
 ### Tech House, Dubstep, and Trip-Hop & Downtempo live at 19:13 UK
 
 - Added 30 new-to-SUBLEVEL recordings with matching artwork from external catalogues in `adc06b08ae3b3d813adacf03e16b2048f8ab954e`. The three rooms now have dated Discover 10 lists, bringing the total to nine dated rooms and eleven legacy rooms. Twelve picks have independently verified November release dates from Bandcamp or Beatport; the rest are catalogue discoveries with no asserted release date. Random sampling within the recent and catalogue pools used the UK date and genre. The edition layout and previous saved IDs were preserved.
