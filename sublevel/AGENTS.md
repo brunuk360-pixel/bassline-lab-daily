@@ -6,7 +6,7 @@ Read [DEVELOPMENT.md](DEVELOPMENT.md) before editing. Use its product direction 
 
 - Help listeners find underground music, understand the recording and its context, and hear it in the same session. Preserve the expandable track dossiers, original genre lists, archived editions, chart desk, magazine, saved library and persistent player. Deepen existing routes and content when adding features.
 - Keep Discover 10 editorial and Top 10 source-ranked. Draw each daily edition from verified external recordings, use exact release artwork, and check that current selections are unique across rooms and distinct from published rankings. Preserve the previous dated edition when advancing the feed.
-- Maintain the approved true-black (#000000) page canvas, neutral charcoal surfaces and teal accents, angled mastheads, sleeve artwork, bright wordmark and mobile-first navigation. Use shared typography and controls for new surfaces. Preserve Unsigned and its existing service and member data.
+- Maintain the approved charcoal-and-teal design, angled mastheads, sleeve artwork, bright wordmark and mobile-first navigation. Use shared typography and controls for new surfaces. Preserve Unsigned and its existing service and member data.
 - Keep stable recording IDs and associated evidence, artwork, metadata, saved state and playlist references. Use verified YouTube, Spotify and Apple Music identities in that order, followed by other verified in-site providers. Leave unverified facts blank.
 
 ## Before calling a change complete
