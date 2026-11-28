@@ -8,6 +8,12 @@ The GitHub copy is authoritative; downloaded copies may become stale. If GitHub 
 
 ## Latest resume point — 28 November 2026, UK time
 
+### User-approved true-black background — 22:05 UK
+
+- User requested black instead of the blue-tinted background. Changed shared `--sl-bg` and `--base` to #000000, neutralized surface/raised tokens to #111111/#202020, and explicitly set the shell, app, homepage, bottom navigation and discovery dialog/bar to true black without a background gradient. Homepage index and player use neutral charcoal. Preserved artwork, themed genre panels, teal accents, layout, navigation and animations. Commit `63f3c1f89399748a3ac88518fda110c46e825a07`.
+- Added computed-background browser regression covering mobile/desktop homepage, genre directory and discovery screens; JavaScript syntax checked, commit `f315ff6aa285e119861b37c50d01da9907b664a4`. Render deployment `dep-dc5l0gkipgvc73cou95g` triggered 22:05:54 UK, building at last check. Verify full browser results and live colour before declaring complete; physical-device visual review still pending. Keep the true-black canvas in future changes. No content, database, costs or other project changes.
+
+
 ### Discover 10 and chart separation verified at 21:54 UK
 
 - The current Discover lists overlapped published chart entries in 24 slots: four Drum & Bass, ten House and ten UK Garage. Replaced only those slots in the 28 November edition, using eleven verified November releases and thirteen external catalogue discoveries. This is a same-date editorial correction. All previous stable recording IDs, saved references, track facts and chart rankings were preserved. The replacements have matched sources, covers and verified track details.
