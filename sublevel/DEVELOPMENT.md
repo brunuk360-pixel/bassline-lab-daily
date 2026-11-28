@@ -8,7 +8,11 @@ The GitHub copy is authoritative; downloaded copies may become stale. If GitHub 
 
 ## Latest resume point — 28 November 2026, UK time
 
-### User-approved true-black background — 22:05 UK
+### Reversed true-black background change — 28 November
+
+- User rejected the pure-black look and requested reversal. Restored the exact pre-change `coherence.css`, `browser-qa.cjs` and `AGENTS.md` from commit `2d84fdd23ea18f2f0ce4bdf12b89b4f0d57117d3`; restored blob SHAs verified identical. Original charcoal/teal palette and panel colours restored in source, with no catalogue or functionality rollback. Pure-black design instruction is superseded; do not reintroduce it unless requested. Deploy restored revision and verify live status.
+
+### Superseded true-black experiment — 22:05 UK
 
 - User requested black instead of the blue-tinted background. Changed shared `--sl-bg` and `--base` to #000000, neutralized surface/raised tokens to #111111/#202020, and explicitly set the shell, app, homepage, bottom navigation and discovery dialog/bar to true black without a background gradient. Homepage index and player use neutral charcoal. Preserved artwork, themed genre panels, teal accents, layout, navigation and animations. Commit `63f3c1f89399748a3ac88518fda110c46e825a07`.
 - Added computed-background browser regression covering mobile/desktop homepage, genre directory and discovery screens; JavaScript syntax checked, commit `f315ff6aa285e119861b37c50d01da9907b664a4`. Render deployment `dep-dc5l0gkipgvc73cou95g` triggered 22:05:54 UK, building at last check. Verify full browser results and live colour before declaring complete; physical-device visual review still pending. Keep the true-black canvas in future changes. No content, database, costs or other project changes.
