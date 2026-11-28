@@ -18,8 +18,30 @@ def validate_discover10(data):
     assert isinstance(rooms, dict)
     genres = {r["genre"] for r in data["nativeCatalogue"]}
     rows = {r[0]: r for r in data["items"]}
-    assert set(rooms) <= genres, "Unknown Discover 10 room"
-    for genre, edition in rooms.items():
+    # Extra genres are introduced in dated weekly editions, not by mutating
+    # the original navigation catalogue. Retired genres remain in the archive.
+    weeks = feed.get("weeks", {})
+    assert isinstance(weeks, dict)
+    weekly_genres = set()
+    for day, names in weeks.items():
+        start = date.fromisoformat(day)
+        assert start.weekday() == 0 and start <= date.today(), "Invalid weekly edition date"
+        assert isinstance(names, list) and len(names) == len(set(names)), "Duplicate weekly genre"
+        assert all(isinstance(n, str) and n.strip() and n not in genres for n in names), "Invalid guest genre"
+        weekly_genres.update(names)
+    archive = feed.get("archive", {})
+    assert isinstance(archive, dict)
+    allowed = genres | weekly_genres
+    assert set(rooms) <= allowed and set(archive) <= allowed, "Unknown Discover 10 room"
+    editions = list(rooms.items())
+    for genre, entries in archive.items():
+        assert isinstance(entries, list)
+        dates = [e["date"] for e in entries]
+        assert len(dates) == len(set(dates)), "Duplicate archive date"
+        if genre in rooms:
+            assert all(day < rooms[genre]["date"] for day in dates), "Archive must precede latest edition"
+        editions.extend((genre, e) for e in entries)
+    for genre, edition in editions:
         stamp = date.fromisoformat(edition["date"])
         assert stamp <= date.today(), "Future Discover 10 edition"
         ids = edition["ids"]
@@ -41,5 +63,5 @@ def validate_discover10(data):
             assert (cover.get("title"), cover.get("artist"), cover.get("releaseUrl")) == (row[1], row[2], row[6]), "Cover recording identity mismatch"
             assert trusted_cover_url(cover.get("art", "")) and https(cover.get("source")), "No verified cover"
             assert data.get("artwork", {}).get(id) == cover["art"], "Cover not resolved"
-    print("Discover 10 validated:", len(rooms), "dated rooms;", len(genres)-len(rooms), "legacy rooms", flush=True)
+    print("Discover 10 validated:", len(rooms), "dated rooms;", len(genres-set(rooms)), "legacy rooms;", len(editions)-len(rooms), "archived editions", flush=True)
     return feed
