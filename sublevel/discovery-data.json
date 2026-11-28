@@ -5858,7 +5858,7 @@
       "originalUrl": "https://music.youtube.com/search?q=Bonobo%20Kiara"
     }
   ],
-  "nativeLookupCursor": 198,
+  "nativeLookupCursor": 216,
   "reviewedNativeApple": [
     {
       "title": "Tarantula",
@@ -6776,6 +6776,34 @@
       "originalUrl": "https://music.youtube.com/search?q=Beyonc%C3%A9%20Love%20on%20Top",
       "source": "https://music.apple.com/gb/album/love-on-top/626204707?i=626205216",
       "checked": "2026-11-28"
+    },
+    {
+      "title": "Marcus Garvey",
+      "artist": "Burning Spear",
+      "originalUrl": "https://music.youtube.com/search?q=Burning%20Spear%20Marcus%20Garvey",
+      "source": "https://music.apple.com/gb/album/marcus-garvey/1436091420?i=1436091624",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "King Tubby Meets Rockers Uptown",
+      "artist": "Augustus Pablo",
+      "originalUrl": "https://music.youtube.com/search?q=Augustus%20Pablo%20King%20Tubby%20Meets%20Rockers%20Uptown",
+      "source": "https://music.apple.com/gb/album/king-tubby-meets-rockers-uptown/6821092401?i=6821092415",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Fisherman",
+      "artist": "The Congos",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Congos%20Fisherman",
+      "source": "https://music.apple.com/gb/album/fisherman/1230095082?i=1230095104",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Night Nurse",
+      "artist": "Gregory Isaacs",
+      "originalUrl": "https://music.youtube.com/search?q=Gregory%20Isaacs%20Night%20Nurse",
+      "source": "https://music.apple.com/gb/album/night-nurse/1469576104?i=1469576120",
+      "checked": "2026-11-28"
     }
   ],
   "trackMetrics": [
@@ -7484,6 +7512,86 @@
       "checked": "2026-11-28",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/05/35/6b/05356b8f-730f-bc36-7ca5-3a139d95dd2b/mzi.eqjkwcds.jpg/400x400bb.jpg",
       "artSource": "https://music.apple.com/gb/album/bam-bam/309416842?i=309416854&uo=4"
+    },
+    "https://music.youtube.com/search?q=Flux%20Pavilion%20I%20Can't%20Stop": {
+      "title": "I Can't Stop",
+      "artist": "Flux Pavilion",
+      "originalUrl": "https://music.youtube.com/search?q=Flux%20Pavilion%20I%20Can't%20Stop",
+      "source": "https://music.apple.com/gb/album/i-cant-stop/1769016649?i=1769016658",
+      "checked": "2026-11-28",
+      "genre": "Dubstep",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d4/9a/2f/d49a2f3c-5c13-9c50-5d0c-f6f0f460b0c3/5055312509937.png/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/i-cant-stop/1769016649?i=1769016658&uo=4"
+    },
+    "https://music.youtube.com/search?q=Excision%20%26%20Downlink%20Existence%20VIP": {
+      "title": "Existence VIP",
+      "artist": "Excision & Downlink",
+      "originalUrl": "https://music.youtube.com/search?q=Excision%20%26%20Downlink%20Existence%20VIP",
+      "source": "https://music.apple.com/gb/album/existence-vip/443802312?i=443802317",
+      "checked": "2026-11-28",
+      "genre": "Dubstep",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/5f/4e/f0/5f4ef058-c449-365e-4c6f-b1890b396fc8/mzi.ivhuhpwk.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/existence-vip/443802312?i=443802317&uo=4"
+    },
+    "https://music.youtube.com/search?q=Massive%20Attack%20Unfinished%20Sympathy": {
+      "title": "Unfinished Sympathy",
+      "artist": "Massive Attack",
+      "originalUrl": "https://music.youtube.com/search?q=Massive%20Attack%20Unfinished%20Sympathy",
+      "source": "https://music.apple.com/gb/album/unfinished-sympathy/724338637?i=724339232",
+      "checked": "2026-11-28",
+      "genre": "Trip-Hop & Downtempo",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/5b/4a/83/5b4a833a-c8bd-7078-fb58-eaa6d9c4c97c/00094636006857.rgb.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/unfinished-sympathy/724338637?i=724339232&uo=4"
+    },
+    "https://music.youtube.com/search?q=Portishead%20Glory%20Box": {
+      "title": "Glory Box",
+      "artist": "Portishead",
+      "originalUrl": "https://music.youtube.com/search?q=Portishead%20Glory%20Box",
+      "source": "https://music.apple.com/gb/album/glory-box/1440653096?i=1440653206",
+      "checked": "2026-11-28",
+      "genre": "Trip-Hop & Downtempo",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c1/71/93/c1719342-df7d-e9c5-c87c-53dae5afb289/00042282855329.rgb.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/glory-box/1440653096?i=1440653206&uo=4"
+    },
+    "https://music.youtube.com/search?q=Tricky%20Hell%20Is%20Round%20the%20Corner": {
+      "title": "Hell Is Round the Corner",
+      "artist": "Tricky",
+      "originalUrl": "https://music.youtube.com/search?q=Tricky%20Hell%20Is%20Round%20the%20Corner",
+      "source": "https://music.apple.com/gb/album/hell-is-round-the-corner/1444028647?i=1444028933",
+      "checked": "2026-11-28",
+      "genre": "Trip-Hop & Downtempo",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/32/63/c9/3263c92e-affe-3b81-54b7-a3a177a771d4/00600753223116.rgb.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/hell-is-round-the-corner/1444028647?i=1444028933&uo=4"
+    },
+    "https://music.youtube.com/search?q=Massive%20Attack%20Teardrop": {
+      "title": "Teardrop",
+      "artist": "Massive Attack",
+      "originalUrl": "https://music.youtube.com/search?q=Massive%20Attack%20Teardrop",
+      "source": "https://music.apple.com/gb/album/teardrop/724466069?i=724466700",
+      "checked": "2026-11-28",
+      "genre": "Trip-Hop & Downtempo",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0a/98/55/0a98555b-8d9d-3b46-660a-b91261557d17/00724384559953.rgb.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/teardrop/724466069?i=724466700&uo=4"
+    },
+    "https://music.youtube.com/search?q=DJ%20Shadow%20Midnight%20in%20a%20Perfect%20World": {
+      "title": "Midnight in a Perfect World",
+      "artist": "DJ Shadow",
+      "originalUrl": "https://music.youtube.com/search?q=DJ%20Shadow%20Midnight%20in%20a%20Perfect%20World",
+      "source": "https://music.apple.com/gb/album/midnight-in-a-perfect-world/1443112602?i=1443113893",
+      "checked": "2026-11-28",
+      "genre": "Trip-Hop & Downtempo",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/74/fc/ff/74fcff95-24a9-980a-d59a-8acd9821b7d9/15UMGIM41040.rgb.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/midnight-in-a-perfect-world/1443112602?i=1443113893&uo=4"
+    },
+    "https://music.youtube.com/search?q=Air%20La%20Femme%20d'Argent": {
+      "title": "La Femme d'Argent",
+      "artist": "Air",
+      "originalUrl": "https://music.youtube.com/search?q=Air%20La%20Femme%20d'Argent",
+      "source": "https://music.apple.com/gb/album/la-femme-dargent/697240234?i=697240265",
+      "checked": "2026-11-28",
+      "genre": "Trip-Hop & Downtempo",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Features114/v4/ed/cf/a2/edcfa2bc-4a9a-75f6-80b5-6576d826742c/dj.romspvqk.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/la-femme-dargent/697240234?i=697240265&uo=4"
     }
   }
 }
