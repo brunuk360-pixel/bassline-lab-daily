@@ -124,14 +124,17 @@ function decorateGenre(name){
 app.addEventListener("click",event=>{
  const b=event.target.closest?.(".room-actions button");
  if(!b||!app.dataset.slDiscoverDaily||!/^random$/i.test(b.textContent.trim()))return;
- const edition=D.discover10?.rooms?.[title()],api=window.SUBLEVELDiscover10;
+ const edition=chooseEdition(title()),api=window.SUBLEVELDiscover10;
  if(!edition||!api)return;
  const ids=edition.ids;if(!ids.length)return;
  event.preventDefault();event.stopImmediatePropagation();
  const id=ids[Math.floor(Math.random()*ids.length)];api.details(id,ids)
 },true);
+const editionChoices=name=>[D.discover10?.rooms?.[name],...(D.discover10?.archive?.[name]||[])].filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date));
+const archiveSelection=new Map();
+function chooseEdition(name){const choices=editionChoices(name);return choices.find(e=>e.date===archiveSelection.get(name))||choices[0]}
 function mountDiscover(name,tabs){
- const edition=D.discover10?.rooms?.[name],api=window.SUBLEVELDiscover10;
+ const edition=chooseEdition(name),api=window.SUBLEVELDiscover10;
  const discover=[...tabs.querySelectorAll("button")].find(b=>key(b)==="discover10");
  const active=discover?.matches(".active,.on,.selected,.current,[aria-selected=true],[aria-pressed=true]")&&!app.dataset.slGenreExtra&&app.dataset.slChartMode!=="top";
  const old=app.querySelector(".sl-discover-daily");
@@ -161,7 +164,14 @@ function mountDiscover(name,tabs){
   detail.append(make("p",null,r.note),button("Listening room",()=>api.details(r.id,edition.ids),"sl-d-button"),original,art);if(save)detail.append(save);
   line.append(rank,cover,copy,play,queue,expand);row.append(line,detail);list.append(row)
  }
- panel.append(list);tabs.after(panel);app.dataset.slDiscoverDaily="true";
+ panel.append(list);
+ const history=make("details","sl-discover-archive");history.append(make("summary",null,"Previous Discover 10 editions"));
+ const dates=editionChoices(name);
+ const label=make("label",null,"Edition date");const select=make("select");select.setAttribute("aria-label",name+" Discover 10 edition date");
+ for(const e of dates){const opt=make("option",null,e.date+(e===dates[0]?" · Latest":""));opt.value=e.date;select.append(opt)}
+ select.value=edition.date;select.addEventListener("change",()=>{archiveSelection.set(name,select.value);mountDiscover(name,tabs);const next=app.querySelector(".sl-discover-archive");if(next)next.open=true});
+ label.append(select);history.append(label,make("p","sl-discover-date",dates.length===1?"Earlier dates will appear here after the next successful daily refresh.":"Browse previously published selections; artwork and saved tracks remain linked to the original recordings."));
+ panel.append(history);tabs.after(panel);app.dataset.slDiscoverDaily="true";
 }
 function mount(){
  const name=title(),tabs=app.querySelector(".roomhead")&&app.querySelector(".tabs");
