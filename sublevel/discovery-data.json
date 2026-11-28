@@ -939,6 +939,106 @@
       "Discovery track",
       "https://www.traxsource.com/track/14773474/imminent",
       "Use this as a contrast to the melodic catalogue selections; listen to the drum phrasing and arrangement."
+    ],
+    [
+      "discover-apple-6820161494",
+      "Feelings (Extended Mix)",
+      "Junior Jack, Mark Knight, James Hurr",
+      "",
+      "House",
+      "Discovery track",
+      "https://music.apple.com/gb/album/feelings-extended-mix/6820161489?i=6820161494",
+      "Compare the extended mix's pacing with the deeper house choices."
+    ],
+    [
+      "discover-apple-6819207062",
+      "Vibin' (Moodena Extended Remix)",
+      "N-You-Up",
+      "",
+      "House",
+      "Discovery track",
+      "https://music.apple.com/gb/album/vibin-moodena-extended-remix/6819206804?i=6819207062",
+      "Focus on how the remix develops its groove over the extended arrangement."
+    ],
+    [
+      "discover-apple-6824906044",
+      "Luv Musica (Richard Earnshaw Revision)",
+      "Ridney",
+      "",
+      "House",
+      "Discovery track",
+      "https://music.apple.com/gb/album/luv-musica-richard-earnshaw-revision/6824906043?i=6824906044",
+      "Compare Richard Earnshaw's revision with the other club-oriented selections."
+    ],
+    [
+      "discover-apple-6822013411",
+      "Ileke (Extended)",
+      "Pablo Fierro",
+      "",
+      "House",
+      "Discovery track",
+      "https://music.apple.com/gb/album/ileke-extended/6822013410?i=6822013411",
+      "Explore the rhythmic approach of the extended mix alongside the straight house picks."
+    ],
+    [
+      "discover-apple-6812344754",
+      "The Message",
+      "Fouk",
+      "",
+      "House",
+      "Discovery track",
+      "https://music.apple.com/gb/album/the-message/6812344752?i=6812344754",
+      "Use this as a deeper house reference; listen for the balance of percussion and harmony."
+    ],
+    [
+      "discover-apple-6814870741",
+      "Let Love In (Extended Mix)",
+      "Mirko & Meex",
+      "",
+      "House",
+      "Discovery track",
+      "https://music.apple.com/gb/album/let-love-in-extended-mix/6814870740?i=6814870741",
+      "Compare the extended arrangement with Feelings and Luv Musica."
+    ],
+    [
+      "discover-apple-6818635458",
+      "Stand!ng By (Fred Everything Remix)",
+      "Karizma",
+      "",
+      "House",
+      "Discovery track",
+      "https://music.apple.com/gb/album/stand-ng-by-fred-everything-remix/6818635131?i=6818635458",
+      "Listen to Fred Everything's remix approach and compare its pacing with Moodena's remix."
+    ],
+    [
+      "discover-apple-6822806588",
+      "A Million Cascades",
+      "Sébastien Léger, Dulus",
+      "",
+      "House",
+      "Discovery track",
+      "https://music.apple.com/gb/album/a-million-cascades/6822806585?i=6822806588",
+      "Explore the melodic and progressive side of the house spectrum."
+    ],
+    [
+      "discover-apple-6812243583",
+      "Essence of a Black Track (Rick and Gary Deep Mix)",
+      "Black Traxx",
+      "",
+      "House",
+      "Discovery track",
+      "https://music.apple.com/gb/album/essence-of-a-black-track-rick-and-gary-deep-mix/6812243576?i=6812243583",
+      "Compare the Rick and Gary Deep Mix with the contemporary selections."
+    ],
+    [
+      "discover-apple-6822891700",
+      "Play All Night (Extended Mix)",
+      "Groove P",
+      "",
+      "House",
+      "Discovery track",
+      "https://music.apple.com/gb/album/play-all-night-extended-mix/6822891693?i=6822891700",
+      "Finish the selection with an extended club mix; listen for the transition points."
     ]
   ],
   "profiles": [
@@ -1824,6 +1924,106 @@
       "source": "https://music.apple.com/gb/album/imminent/6778479863?i=6778479864",
       "checked": "2026-11-28",
       "evidence": "https://music.apple.com/gb/album/imminent/6778479863?i=6778479864&uo=4"
+    },
+    "discover-apple-6820161494": {
+      "title": "Feelings (Extended Mix)",
+      "artist": "Junior Jack, Mark Knight, James Hurr",
+      "provider": "apple",
+      "kind": "track",
+      "id": "6820161494",
+      "source": "https://music.apple.com/gb/album/feelings-extended-mix/6820161489?i=6820161494",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/feelings-extended-mix/6820161489?i=6820161494&uo=4"
+    },
+    "discover-apple-6819207062": {
+      "title": "Vibin' (Moodena Extended Remix)",
+      "artist": "N-You-Up",
+      "provider": "apple",
+      "kind": "track",
+      "id": "6819207062",
+      "source": "https://music.apple.com/gb/album/vibin-moodena-extended-remix/6819206804?i=6819207062",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/vibin-moodena-extended-remix/6819206804?i=6819207062&uo=4"
+    },
+    "discover-apple-6824906044": {
+      "title": "Luv Musica (Richard Earnshaw Revision)",
+      "artist": "Ridney",
+      "provider": "apple",
+      "kind": "track",
+      "id": "6824906044",
+      "source": "https://music.apple.com/gb/album/luv-musica-richard-earnshaw-revision/6824906043?i=6824906044",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/luv-musica-richard-earnshaw-revision/6824906043?i=6824906044&uo=4"
+    },
+    "discover-apple-6822013411": {
+      "title": "Ileke (Extended)",
+      "artist": "Pablo Fierro",
+      "provider": "apple",
+      "kind": "track",
+      "id": "6822013411",
+      "source": "https://music.apple.com/gb/album/ileke-extended/6822013410?i=6822013411",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/ileke-extended/6822013410?i=6822013411&uo=4"
+    },
+    "discover-apple-6812344754": {
+      "title": "The Message",
+      "artist": "Fouk",
+      "provider": "apple",
+      "kind": "track",
+      "id": "6812344754",
+      "source": "https://music.apple.com/gb/album/the-message/6812344752?i=6812344754",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/the-message/6812344752?i=6812344754&uo=4"
+    },
+    "discover-apple-6814870741": {
+      "title": "Let Love In (Extended Mix)",
+      "artist": "Mirko & Meex",
+      "provider": "apple",
+      "kind": "track",
+      "id": "6814870741",
+      "source": "https://music.apple.com/gb/album/let-love-in-extended-mix/6814870740?i=6814870741",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/let-love-in-extended-mix/6814870740?i=6814870741&uo=4"
+    },
+    "discover-apple-6818635458": {
+      "title": "Stand!ng By (Fred Everything Remix)",
+      "artist": "Karizma",
+      "provider": "apple",
+      "kind": "track",
+      "id": "6818635458",
+      "source": "https://music.apple.com/gb/album/stand-ng-by-fred-everything-remix/6818635131?i=6818635458",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/stand-ng-by-fred-everything-remix/6818635131?i=6818635458&uo=4"
+    },
+    "discover-apple-6822806588": {
+      "title": "A Million Cascades",
+      "artist": "Sébastien Léger, Dulus",
+      "provider": "apple",
+      "kind": "track",
+      "id": "6822806588",
+      "source": "https://music.apple.com/gb/album/a-million-cascades/6822806585?i=6822806588",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/a-million-cascades/6822806585?i=6822806588&uo=4"
+    },
+    "discover-apple-6812243583": {
+      "title": "Essence of a Black Track (Rick and Gary Deep Mix)",
+      "artist": "Black Traxx",
+      "provider": "apple",
+      "kind": "track",
+      "id": "6812243583",
+      "source": "https://music.apple.com/gb/album/essence-of-a-black-track-rick-and-gary-deep-mix/6812243576?i=6812243583",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/essence-of-a-black-track-rick-and-gary-deep-mix/6812243576?i=6812243583&uo=4"
+    },
+    "discover-apple-6822891700": {
+      "title": "Play All Night (Extended Mix)",
+      "artist": "Groove P",
+      "provider": "apple",
+      "kind": "track",
+      "id": "6822891700",
+      "source": "https://music.apple.com/gb/album/play-all-night-extended-mix/6822891693?i=6822891700",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/play-all-night-extended-mix/6822891693?i=6822891700&uo=4"
     }
   },
   "reviewedArtwork": {
@@ -2184,6 +2384,96 @@
       "source": "https://music.apple.com/gb/album/imminent/6778479863?i=6778479864&uo=4",
       "checked": "2026-11-28",
       "evidence": "Previously reviewed D&B chart recording and matching release cover."
+    },
+    "discover-apple-6820161494": {
+      "title": "Feelings (Extended Mix)",
+      "artist": "Junior Jack, Mark Knight, James Hurr",
+      "releaseUrl": "https://music.apple.com/gb/album/feelings-extended-mix/6820161489?i=6820161494",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3a/83/f0/3a83f0dd-c61e-5f7f-3d57-f78793a0b4aa/5052075037141.png/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/feelings-extended-mix/6820161489?i=6820161494&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact track catalogue and release artwork from house source."
+    },
+    "discover-apple-6819207062": {
+      "title": "Vibin' (Moodena Extended Remix)",
+      "artist": "N-You-Up",
+      "releaseUrl": "https://music.apple.com/gb/album/vibin-moodena-extended-remix/6819206804?i=6819207062",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/90/a0/f4/90a0f416-8d9d-97e0-1003-da7ad4d808fc/cover.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/vibin-moodena-extended-remix/6819206804?i=6819207062&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact track catalogue and release artwork from deep-house source."
+    },
+    "discover-apple-6824906044": {
+      "title": "Luv Musica (Richard Earnshaw Revision)",
+      "artist": "Ridney",
+      "releaseUrl": "https://music.apple.com/gb/album/luv-musica-richard-earnshaw-revision/6824906043?i=6824906044",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d9/5c/04/d95c0432-78dd-e6a1-455d-c60047015fc9/cover.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/luv-musica-richard-earnshaw-revision/6824906043?i=6824906044&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact track catalogue and release artwork from house source."
+    },
+    "discover-apple-6822013411": {
+      "title": "Ileke (Extended)",
+      "artist": "Pablo Fierro",
+      "releaseUrl": "https://music.apple.com/gb/album/ileke-extended/6822013410?i=6822013411",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/43/dd/b8/43ddb812-62d7-6160-f470-01849a70670d/cover.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/ileke-extended/6822013410?i=6822013411&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact track catalogue and release artwork from afro-house source."
+    },
+    "discover-apple-6812344754": {
+      "title": "The Message",
+      "artist": "Fouk",
+      "releaseUrl": "https://music.apple.com/gb/album/the-message/6812344752?i=6812344754",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1a/99/18/1a9918d9-6ff1-d025-b8d0-e079d6eca114/0823670077031.png/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/the-message/6812344752?i=6812344754&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact track catalogue and release artwork from deep-house source."
+    },
+    "discover-apple-6814870741": {
+      "title": "Let Love In (Extended Mix)",
+      "artist": "Mirko & Meex",
+      "releaseUrl": "https://music.apple.com/gb/album/let-love-in-extended-mix/6814870740?i=6814870741",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0f/51/22/0f512253-933d-912d-d1c1-90d9c7bee565/cover.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/let-love-in-extended-mix/6814870740?i=6814870741&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact track catalogue and release artwork from house source."
+    },
+    "discover-apple-6818635458": {
+      "title": "Stand!ng By (Fred Everything Remix)",
+      "artist": "Karizma",
+      "releaseUrl": "https://music.apple.com/gb/album/stand-ng-by-fred-everything-remix/6818635131?i=6818635458",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e3/3a/3a/e33a3aad-e245-7364-ec61-5981727e77cc/885288715842.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/stand-ng-by-fred-everything-remix/6818635131?i=6818635458&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact track catalogue and release artwork from deep-house source."
+    },
+    "discover-apple-6822806588": {
+      "title": "A Million Cascades",
+      "artist": "Sébastien Léger, Dulus",
+      "releaseUrl": "https://music.apple.com/gb/album/a-million-cascades/6822806585?i=6822806588",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b7/cf/2b/b7cf2ba0-6345-8781-3b09-3e0e3f5910b0/711641025214.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/a-million-cascades/6822806585?i=6822806588&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact track catalogue and release artwork from progressive-house source."
+    },
+    "discover-apple-6812243583": {
+      "title": "Essence of a Black Track (Rick and Gary Deep Mix)",
+      "artist": "Black Traxx",
+      "releaseUrl": "https://music.apple.com/gb/album/essence-of-a-black-track-rick-and-gary-deep-mix/6812243576?i=6812243583",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bb/b6/a2/bbb6a29a-3f28-d7ce-520f-e485bb96b12d/885288537444.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/essence-of-a-black-track-rick-and-gary-deep-mix/6812243576?i=6812243583&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact track catalogue and release artwork from deep-house source."
+    },
+    "discover-apple-6822891700": {
+      "title": "Play All Night (Extended Mix)",
+      "artist": "Groove P",
+      "releaseUrl": "https://music.apple.com/gb/album/play-all-night-extended-mix/6822891693?i=6822891700",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/41/2f/e8/412fe805-0350-7b0a-d691-ac871471cc63/cover.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/play-all-night-extended-mix/6822891693?i=6822891700&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact track catalogue and release artwork from house source."
     }
   },
   "releaseFacts": {
@@ -5497,6 +5787,21 @@
           "discover-imminent-blade",
           "memory",
           "apex"
+        ]
+      },
+      "House": {
+        "date": "2026-11-28",
+        "ids": [
+          "discover-apple-6820161494",
+          "discover-apple-6819207062",
+          "discover-apple-6824906044",
+          "discover-apple-6822013411",
+          "discover-apple-6812344754",
+          "discover-apple-6814870741",
+          "discover-apple-6818635458",
+          "discover-apple-6822806588",
+          "discover-apple-6812243583",
+          "discover-apple-6822891700"
         ]
       }
     },
