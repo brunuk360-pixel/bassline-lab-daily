@@ -3791,7 +3791,7 @@
       "originalUrl": "https://music.youtube.com/search?q=Bonobo%20Kiara"
     }
   ],
-  "nativeLookupCursor": 108,
+  "nativeLookupCursor": 126,
   "reviewedNativeApple": [
     {
       "title": "Tarantula",
@@ -4351,6 +4351,90 @@
       "artist": "Bonobo",
       "originalUrl": "https://music.youtube.com/search?q=Bonobo%20Kiara",
       "source": "https://music.apple.com/gb/album/kiara/416292276?i=416292278",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Existence VIP",
+      "artist": "Excision & Downlink",
+      "originalUrl": "https://music.youtube.com/search?q=Excision%20%26%20Downlink%20Existence%20VIP",
+      "source": "https://music.apple.com/gb/album/existence-vip/443802312?i=443802317",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Busy Child",
+      "artist": "The Crystal Method",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Crystal%20Method%20Busy%20Child",
+      "source": "https://music.apple.com/gb/album/busy-child/1491491745?i=1491491751",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Spybreak!",
+      "artist": "Propellerheads",
+      "originalUrl": "https://music.youtube.com/search?q=Propellerheads%20Spybreak!",
+      "source": "https://music.apple.com/gb/album/spybreak/1396741028?i=1396741503",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Push Up",
+      "artist": "Freestylers",
+      "originalUrl": "https://music.youtube.com/search?q=Freestylers%20Push%20Up",
+      "source": "https://music.apple.com/gb/album/push-up/925640694?i=925640713",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Scram",
+      "artist": "Plump DJs",
+      "originalUrl": "https://music.youtube.com/search?q=Plump%20DJs%20Scram",
+      "source": "https://music.apple.com/gb/album/scram/452474228?i=452474230",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Finished Symphony",
+      "artist": "Hybrid",
+      "originalUrl": "https://music.youtube.com/search?q=Hybrid%20Finished%20Symphony",
+      "source": "https://music.apple.com/gb/album/finished-symphony/304600551?i=304600554",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Phat Planet",
+      "artist": "Leftfield",
+      "originalUrl": "https://music.youtube.com/search?q=Leftfield%20Phat%20Planet",
+      "source": "https://music.apple.com/gb/album/phat-planet/206898205?i=206898533",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Ooh La La",
+      "artist": "The Wiseguys",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Wiseguys%20Ooh%20La%20La",
+      "source": "https://music.apple.com/gb/album/ooh-la-la/260027275?i=260027594",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "N.Y. State of Mind",
+      "artist": "Nas",
+      "originalUrl": "https://music.youtube.com/search?q=Nas%20N.Y.%20State%20of%20Mind",
+      "source": "https://music.apple.com/gb/album/n-y-state-of-mind/1223059940?i=1223060392",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Electric Relaxation",
+      "artist": "A Tribe Called Quest",
+      "originalUrl": "https://music.youtube.com/search?q=A%20Tribe%20Called%20Quest%20Electric%20Relaxation",
+      "source": "https://music.apple.com/gb/album/electric-relaxation/266768420?i=266768672",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Juicy",
+      "artist": "The Notorious B.I.G.",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Notorious%20B.I.G.%20Juicy",
+      "source": "https://music.apple.com/gb/album/juicy/204669415?i=204669680",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Ms. Jackson",
+      "artist": "OutKast",
+      "originalUrl": "https://music.youtube.com/search?q=OutKast%20Ms.%20Jackson",
+      "source": "https://music.apple.com/gb/album/ms-jackson/287618876?i=287620291",
       "checked": "2026-11-28"
     }
   ],
