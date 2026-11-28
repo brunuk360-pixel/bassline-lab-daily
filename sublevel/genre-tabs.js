@@ -133,6 +133,39 @@ app.addEventListener("click",event=>{
 const editionChoices=name=>[D.discover10?.rooms?.[name],...(D.discover10?.archive?.[name]||[])].filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date));
 const archiveSelection=new Map();
 function chooseEdition(name){const choices=editionChoices(name);return choices.find(e=>e.date===archiveSelection.get(name))||choices[0]}
+function weeklyDirectory(){
+ const feed=D.discover10,api=window.SUBLEVELDiscover10,host=app.querySelector(".signature-genres");
+ if(!feed||!api||!host||app.querySelector(".roomhead"))return;
+ if(host.querySelector(".sl-weekly-genres"))return;
+ const weeks=Object.keys(feed.weeks||{}).sort().reverse();
+ const section=make("section","sl-weekly-genres");
+ section.append(make("span","sl-genre-kicker","SUBLEVEL / WEEKLY DISCOVERY"),make("h2",null,"Guest genres"));
+ const latest=weeks[0],active=latest?feed.weeks[latest]:[];
+ const shelf=make("div","sl-weekly-shelf"),results=make("div","sl-weekly-results");
+ function showGenre(name,date){
+  const edition=editionChoices(name).find(e=>e.date===date);
+  results.replaceChildren();
+  if(!edition)return;
+  const records=edition.ids.map(api.record).filter(Boolean);
+  results.append(make("h3",null,name+" · "+edition.date),make("p","sl-discover-date","Editorial Discover 10"));
+  records.forEach((r,i)=>{
+   const row=make("article","sl-genre-release"),img=make("img");img.src=r.art;img.alt=r.title+" artwork";img.loading="lazy";img.addEventListener("error",()=>img.remove(),{once:true});
+   const text=make("div");text.append(make("strong",null,String(i+1).padStart(2,"0")+" / "+r.title),make("small",null,r.artist));window.SUBLEVELMetrics?.append(text,r.title,r.artist);
+   row.append(img,text,button("▶",()=>window.SUBLEVELPlayer?.play(r,records),"play"),button("Details",()=>api.details(r.id,edition.ids),"sl-d-button"));results.append(row)
+  })
+ }
+ for(const name of active){const e=editionChoices(name)[0];if(e)shelf.append(button(name+" ↗",()=>showGenre(name,e.date),"sl-weekly-genre"))}
+ if(!shelf.children.length)shelf.append(make("p","sl-discover-date","New guest genres will appear after a verified weekly edition is published."));
+ const history=make("details","sl-discover-archive");history.append(make("summary",null,"Previous genre editions"));
+ const genres=[...new Set([...Object.keys(feed.rooms||{}),...Object.keys(feed.archive||{}),...weeks.flatMap(w=>feed.weeks[w])])].filter(n=>editionChoices(n).length).sort();
+ const label=make("label",null,"Genre"),genre=make("select"),dateLabel=make("label",null,"Edition date"),date=make("select");
+ genre.setAttribute("aria-label","Archived genre");date.setAttribute("aria-label","Archived edition date");
+ genres.forEach(n=>{const opt=make("option",null,n);opt.value=n;genre.append(opt)});
+ const refresh=()=>{date.replaceChildren();for(const e of editionChoices(genre.value)){const opt=make("option",null,e.date);opt.value=e.date;date.append(opt)}};
+ genre.addEventListener("change",refresh);refresh();label.append(genre);dateLabel.append(date);
+ const view=button("View edition",()=>showGenre(genre.value,date.value),"sl-genre-back");view.disabled=!genres.length;
+ history.append(label,dateLabel,view);section.append(shelf,history,results);host.append(section)
+}
 function mountDiscover(name,tabs){
  const edition=chooseEdition(name),api=window.SUBLEVELDiscover10;
  const discover=[...tabs.querySelectorAll("button")].find(b=>key(b)==="discover10");
@@ -174,6 +207,7 @@ function mountDiscover(name,tabs){
  panel.append(history);tabs.after(panel);app.dataset.slDiscoverDaily="true";
 }
 function mount(){
+ weeklyDirectory();
  const name=title(),tabs=app.querySelector(".roomhead")&&app.querySelector(".tabs");
  if(name&&tabs)decorateGenre(name);else{app.style.removeProperty("--sl-genre-accent");app.style.removeProperty("--sl-genre-panel")}
  if(!name||!tabs){clear();delete app.dataset.slDiscoverDaily;app.querySelector(".sl-discover-daily")?.remove();room="";tabBar=null;return}
