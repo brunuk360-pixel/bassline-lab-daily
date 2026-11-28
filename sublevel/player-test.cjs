@@ -40,8 +40,12 @@ for(const sources of [
  {url:"https://example.org/release",embedUrl:yt,alternateEmbedUrl:ap}
 ]){
  const options=P.playerChoices(sources,P.fromURL(sp));
- a.equal(options[0].provider,"youtube");
+ a.deepEqual(options.map(e=>e.provider),["youtube","spotify","apple"]);
  a.equal(new Set(options.map(e=>P.frame(e).src)).size,options.length);
 }
-a.equal(P.playerChoices({url:"https://music.youtube.com/search?q=artist+track",embedUrl:ap,alternateEmbedUrl:sp})[0].provider,"apple");
-console.log("YouTube is preferred in every source position; search URLs are never embedded; fallback providers remain available.");
+const search="https://music.youtube.com/search?q=artist+track";
+a.deepEqual(P.playerChoices({url:search,embedUrl:ap,alternateEmbedUrl:sp}).map(e=>e.provider),["spotify","apple"]);
+a.deepEqual(P.playerChoices({url:sp,embedUrl:ap}).map(e=>e.provider),["spotify","apple"]);
+a.deepEqual(P.playerChoices({url:search,embedUrl:ap}).map(e=>e.provider),["apple"]);
+a.deepEqual(P.playerChoices({url:search,embedUrl:"https://soundcloud.com/example/track",alternateEmbedUrl:ap}).map(e=>e.provider),["apple","soundcloud"]);
+console.log("Player priority is YouTube, Spotify, then Apple Music, independent of source field.");

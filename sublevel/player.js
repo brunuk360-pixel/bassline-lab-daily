@@ -42,12 +42,13 @@ function editQueue(list,currentIndex,target,operation){
  }
  return {items,index:items.findIndex(r=>r.id===current.id)}
 }
+const providerPriority={youtube:0,spotify:1,apple:2};
 function playerChoices(r,reviewed){
  const choices=[reviewed,fromURL(r?.embedUrl),fromURL(r?.alternateEmbedUrl),r?.embedSpec?.provider==="bandcamp"&&/^https:\/\/[a-z0-9-]+\.bandcamp\.com\/track\/[\w.-]+\/?$/.test(r.embedSpec.source)&&r.embedSpec.kind==="track"?r.embedSpec:null,fromURL(r?.url)].filter(e=>e&&frame(e));
  const used=new Set();
- // Stable partition: YouTube first regardless of which source field supplied it.
+ // Keep the original order within each provider rank.
  const unique=choices.filter(e=>{const k=frame(e).src;if(used.has(k))return false;used.add(k);return true});
- return [...unique.filter(e=>e.provider==="youtube"),...unique.filter(e=>e.provider!=="youtube")];
+ return unique.sort((a,b)=>(providerPriority[a.provider]??3)-(providerPriority[b.provider]??3));
 }
 const api={fromURL,frame,clean,editQueue,playerChoices};
 if(typeof module==="object"&&module.exports){module.exports=api;return}
