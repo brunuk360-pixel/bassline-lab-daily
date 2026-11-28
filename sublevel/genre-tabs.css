@@ -79,3 +79,38 @@ html body #app[data-sl-discover-daily] .sl-unified-genre-tabs ~ :not(.sl-discove
 .sl-discover-detail .sl-genre-source,.sl-discover-detail button{margin-right:10px}
 .sl-discover-list .cover img{width:100%;height:100%;object-fit:cover}
 .sl-discover-list .tracktitle{min-width:0;overflow-wrap:anywhere}
+
+/* Edition archive: quiet, collapsed at the foot of the discovery lists. */
+.sl-discover-archive{margin:20px 0 0;padding:10px 0;border-top:1px solid #79c9b733;color:#dbe6df}
+.sl-discover-archive summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700}
+.sl-discover-archive summary::after{content:"+";color:#79c9b7;font-size:20px}
+.sl-discover-archive[open] summary::after{content:"−"}
+.sl-discover-archive label{display:block;font-size:12px;color:#b5c5c0;margin:8px 0}
+.sl-discover-archive select{display:block;width:100%;min-height:44px;font-size:16px;color:#f3f5ef;background:#10191b;border:1px solid #79c9b755;padding:8px;box-sizing:border-box;margin-top:5px}
+.sl-weekly-genres{grid-column:1/-1;width:100%;min-width:0;padding:18px 0 0;border-top:1px solid #79c9b733}
+.sl-weekly-genres h2{font-size:22px;margin:6px 0 10px}
+.sl-weekly-shelf{display:flex;flex-wrap:wrap;gap:8px}
+.sl-weekly-genre{padding:10px 14px;min-height:44px;background:#142321;color:#dbe6df;border:1px solid #79c9b755}
+.sl-weekly-results .sl-genre-release>div{min-width:0}
+.sl-weekly-results .sl-genre-release .play{min-width:44px;min-height:44px}
+.sl-weekly-results h3{margin:18px 0 8px}
+
+/* Editorial sleeves: same charcoal and muted scene treatment as the room
+   mastheads. Preserve original vinyl nodes, keyframes and tap behavior. */
+html body #app .genre.genre-sleeve[data-sl-sleeve-theme]{
+ background:#0a1214!important;border:0!important;border-bottom:1px solid #79c9b733!important;border-radius:0!important;box-shadow:none!important;isolation:isolate!important
+}
+html body #app .genre-sleeve[data-sl-sleeve-theme] .scene-photo{
+ filter:brightness(.76) saturate(.65) contrast(1.08)!important;opacity:.88!important;object-fit:cover!important;object-position:center!important
+}
+html body #app .genre-sleeve[data-sl-sleeve-theme] .sleeve-inner{
+ background:linear-gradient(115deg,#0a1214f5 0%,color-mix(in srgb,var(--sl-sleeve-ink) 68%,#0a1214) 36%,#0a121425 74%,transparent 100%)!important;
+ border:0!important;box-shadow:none!important
+}
+html body #app .genre-sleeve[data-sl-sleeve-theme] .genre-name{
+ color:#f3f5ef!important;font-size:clamp(20px,12cqw,32px)!important;line-height:1.07!important;font-weight:700!important;letter-spacing:-.035em!important;text-shadow:0 1px 3px #0009!important
+}
+html body #app .genre-sleeve[data-sl-sleeve-theme] .genre-name.long{font-size:clamp(17px,10cqw,28px)!important}
+html body #app .genre-sleeve[data-sl-sleeve-theme] .sleeve-kicker{color:var(--sl-sleeve-accent,#79c9b7)!important;font-size:9px!important;letter-spacing:.12em!important}
+html body #app .genre-sleeve[data-sl-sleeve-theme] :is(.vinyl,.vinyl-disc,.record-disc,.sleeve-vinyl){filter:saturate(.65) brightness(.86)!important}
+@media(prefers-reduced-motion:reduce){#app .genre-sleeve[data-sl-sleeve-theme] *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
