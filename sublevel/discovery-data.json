@@ -2369,6 +2369,14 @@
       "source": "https://www.youtube.com/watch?v=h1qhYOi_aBE",
       "evidence": "YouTube indexed release title Sing It Back (Boris Dlugosch Musical Mix), Moloko with Boris Dlugosch and Michael Lange; corroborating official Ministry of Sound release https://ministryofsoundtheannual.bandcamp.com/track/sing-it-back-boris-dlugosch-musical-mix; direct video fetch unavailable",
       "checked": "2026-11-28"
+    },
+    {
+      "title": "The Man with the Red Face",
+      "artist": "Laurent Garnier",
+      "originalUrl": "https://music.youtube.com/search?q=Laurent%20Garnier%20The%20Man%20with%20the%20Red%20Face",
+      "source": "https://www.youtube.com/watch?v=JjNcukPxxds",
+      "evidence": "Laurent Garnier official artist channel — exact title and artist; indexed official audio. Direct audio and embedding availability not tested.",
+      "checked": "2026-11-28"
     }
   ],
   "dailyEditorial": {
