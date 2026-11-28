@@ -38,4 +38,24 @@ class Discover10Tests(unittest.TestCase):
         del d["discover10"]
         self.assertEqual(validate_discover10(d)["rooms"],{})
 
+    def test_archived_edition_retains_record_ids(self):
+        d=fixture()
+        d["discover10"]["archive"]={"House":[{"date":"2026-01-01","ids":[r[0] for r in d["items"][:10]]}]}
+        d["discover10"]["rooms"]["House"]={"date":"2026-01-02","ids":[r[0] for r in d["items"][1:]]}
+        validate_discover10(d)
+        self.assertIn("track-0",d["discover10"]["archive"]["House"][0]["ids"])
+    def test_reject_duplicate_archive_dates(self):
+        d=fixture()
+        old=copy.deepcopy(d["discover10"]["rooms"]["House"])
+        d["discover10"]["archive"]={"House":[old,old]}
+        with self.assertRaises(AssertionError): validate_discover10(d)
+    def test_weekly_guest_genre_retained(self):
+        d=fixture()
+        d["discover10"]["weeks"]={"2026-01-05":["Deep House"],"2026-01-12":["Acid House"]}
+        edition=d["discover10"]["rooms"].pop("House")
+        edition["date"]="2026-01-05"
+        d["discover10"]["archive"]={"Deep House":[edition]}
+        for row in d["items"]: row[4]="Deep House"
+        validate_discover10(d)
+
 if __name__=="__main__": unittest.main()
