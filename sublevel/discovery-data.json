@@ -2657,6 +2657,22 @@
       "source": "https://www.youtube.com/watch?v=kPshovMYGg0",
       "evidence": "YouTube licensed audio provided by Absolute Marketing International Ltd; Babylon Vol. 1, Sub Soldiers 2007; exact title and artist",
       "checked": "2026-11-28"
+    },
+    {
+      "title": "Forget",
+      "artist": "Patrick Topping",
+      "originalUrl": "https://music.youtube.com/search?q=Patrick%20Topping%20Forget",
+      "source": "https://www.youtube.com/watch?v=fdAAVJZXoYM",
+      "evidence": "Hot Creations official label upload, Boxed Off EP A1",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Deceiver",
+      "artist": "Chris Lake & Green Velvet",
+      "originalUrl": "https://music.youtube.com/search?q=Chris%20Lake%20%26%20Green%20Velvet%20Deceiver",
+      "source": "https://www.youtube.com/watch?v=s-ua75beKHk",
+      "evidence": "Chris Lake official artist channel, Black Book Records release",
+      "checked": "2026-11-28"
     }
   ],
   "dailyEditorial": {
@@ -5189,6 +5205,26 @@
       "key": null,
       "source": "https://www.beatstats.com/track/battle-feat-lain/4862139?genre=12",
       "note": "3:04 retailer recording; other versions differ, key withheld",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Minus",
+      "artist": "Robert Hood",
+      "bpm": 139,
+      "key": "G minor",
+      "source": "https://www.beatport.com/track/minus/3114788",
+      "note": "Tresor original mix, 5:22; same metadata on 2019 listing",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Exhale",
+      "artist": "Amelie Lens",
+      "bpm": 130,
+      "key": "D major",
+      "source": "https://www.beatport.com/track/exhale/7586204",
+      "note": "Lyase Recordings original mix, 7:25",
       "checked": "2026-11-28",
       "method": "catalogue estimate"
     }
