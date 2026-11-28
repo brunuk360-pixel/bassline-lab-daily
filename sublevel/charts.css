@@ -40,3 +40,7 @@ html body #app .night-home .ed-rotation .sl-rod-controls{top:9px;right:9px;left:
 html body #app .night-home .sl-rod-controls :is(button,a){min-height:44px!important;min-width:44px!important;padding:5px 9px!important;font-size:11px!important;letter-spacing:.015em;background:#101b1cd9!important;border:1px solid #79c9b755!important;color:#c7e8de!important;border-radius:2px!important;box-shadow:none!important}
 html body #app .night-home .sl-rod-controls :is(button,a):focus-visible{outline:2px solid #8bd4c1;outline-offset:2px}
 html body #app .night-home .sl-rod-feature .ed-recordtext::after{color:#8bd4c1!important;letter-spacing:.02em!important}
+
+.sl-chart-row-dossier{grid-column:2/-1;min-width:0;padding:0 0 6px}
+.sl-chart-row-dossier summary{color:var(--sl-teal,#79c9b7);cursor:pointer;min-height:44px;align-content:center}
+.sl-chart-native-detail .sl-track-overview{margin:10px 0 0}

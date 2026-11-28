@@ -57,7 +57,12 @@ function show(b,id,name,tabs){
   const re=new RegExp(info[2],"i"),matches=D.items.filter(r=>r[3]&&(["New release","Reissue","Remix","Remix album"].includes(r[5])&&re.test(r[4])||r[5]==="Discovery track"&&r[4]===name)).sort((a,b)=>b[3].localeCompare(a[3]));
   panel.append(make("p","sl-genre-muted","Four weeks of source-dated releases. Open a week to browse its records."));
   const records=matches.map(([id,title,artist,date,genre,tag,url])=>({id,title,artist,date,genre,url,art:D.artwork?.[id]||""}));
-  const rowFor=(r,list)=>{const row=make("article","sl-genre-release");if(r.art){const img=make("img");img.src=r.art;img.alt=r.title+" release artwork";img.loading="lazy";img.addEventListener("error",()=>img.remove(),{once:true});row.append(img)}const text=make("div");text.append(make("strong",null,r.title),make("small",null,r.artist+" · "+r.date));window.SUBLEVELMetrics?.append(text,r.title,r.artist,{album:/\/album\//.test(r.url)});row.append(text);if(window.SUBLEVELPlayer)row.append(window.SUBLEVELPlayer.action(r,list));return row};
+  const rowFor=(r,list)=>{const row=make("article","sl-genre-release");if(r.art){const img=make("img");img.src=r.art;img.alt=r.title+" release artwork";img.loading="lazy";img.addEventListener("error",()=>img.remove(),{once:true});row.append(img)}const text=make("div");text.append(make("strong",null,r.title),make("small",null,r.artist+" · "+r.date));window.SUBLEVELMetrics?.append(text,r.title,r.artist,{album:/\/album\//.test(r.url)});row.append(text);if(window.SUBLEVELPlayer)row.append(window.SUBLEVELPlayer.action(r,list));
+   const details=make("details","sl-genre-release-dossier");details.append(make("summary",null,"Track details"));
+   details.addEventListener("toggle",()=>{if(details.open&&details.childElementCount===1){
+    const dossier=window.SUBLEVELDiscover10?.dossier(r.id);if(dossier)details.append(dossier)
+   }});
+   row.append(details);return row};
   if(window.SUBLEVELReleaseWeeks)panel.append(window.SUBLEVELReleaseWeeks(records,rowFor,false,true));else records.forEach(r=>panel.append(rowFor(r,records)));
  }
  if(id!=="newreleases"){

@@ -119,3 +119,6 @@ html body #app .genre-sleeve[data-sl-sleeve-theme] .genre-name.long{font-size:cl
 html body #app .genre-sleeve[data-sl-sleeve-theme] .sleeve-kicker{color:var(--sl-sleeve-accent,#79c9b7)!important;font-size:9px!important;letter-spacing:.12em!important}
 html body #app .genre-sleeve[data-sl-sleeve-theme] :is(.vinyl,.vinyl-disc,.record-disc,.sleeve-vinyl){filter:saturate(.65) brightness(.86)!important}
 @media(prefers-reduced-motion:reduce){#app .genre-sleeve[data-sl-sleeve-theme] *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+.sl-genre-release-dossier{grid-column:1/-1;min-width:0}
+.sl-genre-release-dossier summary{color:var(--sl-teal,#79c9b7);cursor:pointer;min-height:44px;align-content:center}

@@ -400,6 +400,11 @@ window.SUBLEVELReleaseWeeks=releaseWeeks;
   record:id=>byId(id),
   save:id=>byId(id)?saveButton(id):null,
   dossier:id=>byId(id)?inlineTrackDetails(byId(id)):null,
+  recordingDossier:(title,artist)=>{
+   const exact=value=>value.trim().toLowerCase().replace(/\s+/g," ");
+   const matches=records.filter(r=>exact(r.title)===exact(title)&&exact(r.artist)===exact(artist));
+   return matches.length===1?inlineTrackDetails(matches[0]):window.SUBLEVELResearch?.panel(title,artist,false)
+  },
   details:(id,ids)=>{if(!byId(id))return;open("hub");startListening(id,ids.map(byId).filter(Boolean))}
  });
 function recentReleases(){

@@ -17,6 +17,12 @@ function nativeShell(sample,tag,classes=""){
  const el=make(sample&&safeTags.includes(sample.tagName)?sample.tagName.toLowerCase():tag,sample?.className||classes);
  return el
 }
+function appendTrackDossier(details,r,chart){
+ const meta=make("p","sl-chart-meta","Rank "+r.rank+" · "+chart.source);
+ details.append(meta);
+ const dossier=window.SUBLEVELDiscover10?.recordingDossier(r.title,r.artist);
+ if(dossier)details.append(dossier);
+}
 function nativeChartRows(chart,template){
  const original=template?.querySelector(".track"),sample=original?.querySelector(".trackline"),sampleTitle=sample?.querySelector(".tracktitle"),sampleCover=sample?.querySelector(".cover");
  if(!sample||!sampleTitle||!sampleCover)return null;
@@ -38,7 +44,7 @@ function nativeChartRows(chart,template){
   const details=make("div","sl-chart-native-detail");details.hidden=true;
   const expand=action(sampleExpand?.className||"iconbtn expandarrow","Expand "+r.title,"⌄",()=>toggle());
   expand.classList.add("sl-chart-native-expand");expand.setAttribute("aria-expanded","false");
-  const toggle=()=>{details.hidden=!details.hidden;expand.setAttribute("aria-expanded",String(!details.hidden));expand.textContent=details.hidden?"⌄":"⌃";copy.setAttribute("aria-expanded",String(!details.hidden))};
+  const toggle=()=>{if(details.hidden&&!details.dataset.dossier){appendTrackDossier(details,r,chart);details.dataset.dossier="true"}details.hidden=!details.hidden;expand.setAttribute("aria-expanded",String(!details.hidden));expand.textContent=details.hidden?"⌄":"⌃";copy.setAttribute("aria-expanded",String(!details.hidden))};
   if(copy.tagName==="BUTTON")copy.type="button";else{copy.setAttribute("role","button");copy.tabIndex=0;copy.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}})}
   copy.setAttribute("aria-expanded","false");copy.addEventListener("click",toggle);
   let play;
@@ -69,7 +75,11 @@ function chartPanel(genre,template=null){
  const list=make("ol","sl-chart-list");const tracks=chart.rows.map(r=>({id:"chart:"+chart.id+":"+r.title+":"+r.artist,title:r.title,artist:r.artist,url:r.url||r.embedUrl||"https://music.youtube.com/search?q="+encodeURIComponent(r.artist+" "+r.title),embedUrl:r.embedUrl,alternateEmbedUrl:r.alternateEmbedUrl,embedSpec:r.embedSpec}));for(const r of chart.rows){
  const row=make("li","sl-chart-row");row.append(make("span","sl-chart-rank",String(r.rank).padStart(2,"0")));
  if(r.art){const img=make("img","sl-chart-cover");img.src=r.art;img.alt="";img.loading="lazy";img.addEventListener("error",()=>img.remove(),{once:true});row.append(img)}
- const copy=make("div","sl-chart-copy");copy.append(make("strong",null,r.title),make("small",null,r.artist));window.SUBLEVELMetrics?.append(copy,r.title,r.artist);row.append(copy,link(r.url||r.embedUrl?"Listen / release ↗":"Find music ↗",r.url||r.embedUrl||"https://music.youtube.com/search?q="+encodeURIComponent(r.artist+" "+r.title)));const track=tracks[r.rank-1];if(window.SUBLEVELPlayer?.available(track)){const play=make("button","sl-chart-link sl-chart-play","▶ Play here");play.type="button";play.addEventListener("click",()=>window.SUBLEVELPlayer.play(track,tracks));row.append(play)}list.append(row)}
+ const copy=make("div","sl-chart-copy");copy.append(make("strong",null,r.title),make("small",null,r.artist));window.SUBLEVELMetrics?.append(copy,r.title,r.artist);row.append(copy,link(r.url||r.embedUrl?"Listen / release ↗":"Find music ↗",r.url||r.embedUrl||"https://music.youtube.com/search?q="+encodeURIComponent(r.artist+" "+r.title)));const track=tracks[r.rank-1];if(window.SUBLEVELPlayer?.available(track)){const play=make("button","sl-chart-link sl-chart-play","▶ Play here");play.type="button";play.addEventListener("click",()=>window.SUBLEVELPlayer.play(track,tracks));row.append(play)}
+ const details=make("details","sl-chart-row-dossier");
+ details.append(make("summary",null,"Track details"));
+ details.addEventListener("toggle",()=>{if(details.open&&!details.dataset.dossier){appendTrackDossier(details,r,chart);details.dataset.dossier="true"}});
+ row.append(details);list.append(row)}
  panel.append(list)
  }
  }else panel.append(make("p","sl-chart-meta",source?"A full verified Top 10 is not available in this edition. Check the live source rather than relying on an incomplete ranking.":"No verified dedicated chart has been linked for this genre. Editorial recommendations below are not current rankings."));
