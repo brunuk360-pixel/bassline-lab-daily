@@ -4015,7 +4015,7 @@
       "originalUrl": "https://music.youtube.com/search?q=Bonobo%20Kiara"
     }
   ],
-  "nativeLookupCursor": 126,
+  "nativeLookupCursor": 144,
   "reviewedNativeApple": [
     {
       "title": "Tarantula",
@@ -4659,6 +4659,97 @@
       "artist": "OutKast",
       "originalUrl": "https://music.youtube.com/search?q=OutKast%20Ms.%20Jackson",
       "source": "https://music.apple.com/gb/album/ms-jackson/287618876?i=287620291",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "This Is a Low",
+      "artist": "Blur",
+      "originalUrl": "https://music.youtube.com/search?q=Blur%20This%20Is%20a%20Low",
+      "source": "https://music.apple.com/gb/album/this-is-a-low/699665183?i=699665849",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Mr. Brightside",
+      "artist": "The Killers",
+      "originalUrl": "https://music.youtube.com/search?q=The%20Killers%20Mr.%20Brightside",
+      "source": "https://music.apple.com/gb/album/mr-brightside/1440717563?i=1440717826",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Spanish Sahara",
+      "artist": "Foals",
+      "originalUrl": "https://music.youtube.com/search?q=Foals%20Spanish%20Sahara",
+      "source": "https://music.apple.com/gb/album/spanish-sahara/366714402?i=366714407",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Seventeen Going Under",
+      "artist": "Sam Fender",
+      "originalUrl": "https://music.youtube.com/search?q=Sam%20Fender%20Seventeen%20Going%20Under",
+      "source": "https://music.apple.com/gb/album/seventeen-going-under/1577930637?i=1577930641",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Calm Down",
+      "artist": "Rema",
+      "originalUrl": "https://music.youtube.com/search?q=Rema%20Calm%20Down",
+      "source": "https://music.apple.com/gb/album/calm-down/1614063395?i=1614063459",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Fall",
+      "artist": "Davido",
+      "originalUrl": "https://music.youtube.com/search?q=Davido%20Fall",
+      "source": "https://music.apple.com/gb/album/fall/1243164651?i=1243164657",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Free Mind",
+      "artist": "Tems",
+      "originalUrl": "https://music.youtube.com/search?q=Tems%20Free%20Mind",
+      "source": "https://music.apple.com/gb/album/free-mind/1532252592?i=1532252603",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Rush",
+      "artist": "Ayra Starr",
+      "originalUrl": "https://music.youtube.com/search?q=Ayra%20Starr%20Rush",
+      "source": "https://music.apple.com/gb/album/rush/1642898371?i=1642898573",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Understand",
+      "artist": "Omah Lay",
+      "originalUrl": "https://music.youtube.com/search?q=Omah%20Lay%20Understand",
+      "source": "https://music.apple.com/gb/album/understand/1624954180?i=1624954190",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Exodus",
+      "artist": "Bob Marley & The Wailers",
+      "originalUrl": "https://music.youtube.com/search?q=Bob%20Marley%20%26%20The%20Wailers%20Exodus",
+      "source": "https://music.apple.com/gb/album/exodus/1469575763?i=1469576109",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Pressure Drop",
+      "artist": "Toots & The Maytals",
+      "originalUrl": "https://music.youtube.com/search?q=Toots%20%26%20The%20Maytals%20Pressure%20Drop",
+      "source": "https://music.apple.com/gb/album/pressure-drop/1442853033?i=1442853418",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Israelites",
+      "artist": "Desmond Dekker",
+      "originalUrl": "https://music.youtube.com/search?q=Desmond%20Dekker%20Israelites",
+      "source": "https://music.apple.com/gb/album/israelites/414881566?i=414881571",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Many Rivers to Cross",
+      "artist": "Jimmy Cliff",
+      "originalUrl": "https://music.youtube.com/search?q=Jimmy%20Cliff%20Many%20Rivers%20to%20Cross",
+      "source": "https://music.apple.com/gb/album/many-rivers-to-cross/1443847616?i=1443847620",
       "checked": "2026-11-28"
     }
   ],
