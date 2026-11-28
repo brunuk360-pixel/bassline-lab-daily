@@ -2617,6 +2617,22 @@
       "source": "https://www.youtube.com/watch?v=vuhV22cHXGE",
       "evidence": "Jeff Mills Topic; provided by Metrophon Music Spain S.L.",
       "checked": "2026-11-28"
+    },
+    {
+      "title": "Ladbroke Grove",
+      "artist": "AJ Tracey",
+      "originalUrl": "https://music.youtube.com/search?q=AJ%20Tracey%20Ladbroke%20Grove",
+      "source": "https://www.youtube.com/watch?v=r_Q40kOt9X0",
+      "evidence": "Official Artist Channel https://www.youtube.com/watch?v=r_Q40kOt9X0; original video corroborated by https://www.thefader.com/2019/05/09/aj-tracey-ladbroke-grove-video",
+      "checked": "2026-11-28"
+    },
+    {
+      "title": "Neighbourhood",
+      "artist": "Zed Bias",
+      "originalUrl": "https://music.youtube.com/search?q=Zed%20Bias%20Neighbourhood",
+      "source": "https://www.youtube.com/watch?v=ljz9XYbXsUs",
+      "evidence": "Original 2000 single music video featuring Nicky Prince and MC Rumpus, indexed video https://www.youtube.com/watch?v=ljz9XYbXsUs; corroborated by https://www.clipland.com/Summary/700001136/",
+      "checked": "2026-11-28"
     }
   ],
   "dailyEditorial": {
@@ -4933,6 +4949,26 @@
       "key": null,
       "source": "https://songbpm.com/%40basement-jaxx/red-alert",
       "note": "Catalogue tempo; key pending verification",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Ladbroke Grove",
+      "artist": "AJ Tracey",
+      "bpm": 134,
+      "key": "B minor",
+      "source": "https://songbpm.com/@aj-tracey/ladbroke-grove",
+      "note": "3:11 original catalogue recording",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "The Groovy Cat",
+      "artist": "PAWSA",
+      "bpm": 127,
+      "key": "F major",
+      "source": "https://songbpm.com/@pawsa/the-groovy-cat",
+      "note": "4:32 catalogue recording; extended mix separate",
       "checked": "2026-11-28",
       "method": "catalogue estimate"
     }
