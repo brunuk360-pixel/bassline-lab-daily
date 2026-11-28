@@ -214,9 +214,11 @@ import sys
 subprocess.run([sys.executable,str(root/"artwork-test.py")],check=True)
 subprocess.run([sys.executable,str(root/"unsigned"/"test_backup_operator.py")],check=True)
 discovery=load_discovery(root)
-from discover10 import validate_discover10
+from discover10 import validate_discover10, validate_discover10_separation
 subprocess.run([sys.executable,str(root/"discover10-test.py")],check=True)
 validate_discover10(discovery)
+chart_feed=json.loads((root/"charts.json").read_text(encoding="utf-8"))
+validate_discover10_separation(discovery, chart_feed)
 assert len(discovery["items"])>=10
 ids=[row[0] for row in discovery["items"]]
 assert len(ids)==len(set(ids)), "Duplicate discovery IDs"
@@ -356,7 +358,6 @@ print("Unsigned beta entry included; community accounts remain separate.")
 
 # Source-dated chart data is separate from editorial picks.
 from datetime import date
-chart_feed=json.loads((root/"charts.json").read_text(encoding="utf-8"))
 assert date.fromisoformat(chart_feed["checked"])
 chart_ids=set()
 for chart in chart_feed["charts"]:
@@ -376,6 +377,7 @@ for source in chart_feed["sources"]:
     assert source[1].startswith("https://")
     assert len(source)==2 or source[2] in chart_ids
 fill_chart_covers(chart_feed)
+validate_discover10_separation(discovery, chart_feed)
 chart_css=(root/"charts.css").read_text(encoding="utf-8")
 chart_js=(root/"charts.js").read_text(encoding="utf-8")
 if shutil.which("node"):

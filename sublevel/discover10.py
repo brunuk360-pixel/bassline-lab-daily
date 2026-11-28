@@ -1,6 +1,8 @@
 """Validate dated editorial room editions against the permanent recording catalogue."""
 from datetime import date
-from urllib.parse import urlparse
+import re
+import unicodedata
+from urllib.parse import parse_qs, urlparse
 from discovery_assets import trusted_cover_url
 
 def https(value):
@@ -10,6 +12,70 @@ def https(value):
         return p.scheme == "https" and bool(p.hostname) and not p.username and not p.password
     except ValueError:
         return False
+
+def recording_keys(title, artist, urls=()):
+    """Compare recording identity across editorial and third-party catalogues."""
+    def normal(value):
+        return "".join(c for c in unicodedata.normalize("NFKD", value.casefold()) if c.isalnum())
+
+    # Ignore generic mix labels. Keep named remixes and live versions distinct.
+    title = re.sub(r"\s*(?:\b(?:original mix|extended mix|radio edit)\)?|\(extended\))$", "", title, flags=re.I)
+    artist = re.sub(r"\b(?:and|feat(?:uring)?|ft)\b", " ", artist, flags=re.I)
+    names = ("name", normal(title), normal(artist))
+    keys = {names} if names[1] and names[2] else set()
+    for value in urls:
+        if not value or not isinstance(value, str):
+            continue
+        page = urlparse(value)
+        if page.scheme != "https":
+            continue
+        query = parse_qs(page.query)
+        host = page.hostname or ""
+        path = page.path.rstrip("/")
+        if host == "music.apple.com" and len(query.get("i", [])) == 1 and query["i"][0].isdigit():
+            keys.add(("apple", query["i"][0]))
+        elif host == "open.spotify.com" and re.fullmatch(r"/track/[A-Za-z0-9]{22}", path):
+            keys.add(("spotify", path.rsplit("/", 1)[1]))
+        elif host in ("youtube.com", "www.youtube.com", "music.youtube.com", "youtu.be"):
+            video = (query.get("v") or [""])[0] if path == "/watch" else path.lstrip("/") if host == "youtu.be" else ""
+            if re.fullmatch(r"[A-Za-z0-9_-]{11}", video):
+                keys.add(("youtube", video))
+        elif host.endswith(".bandcamp.com") and path.startswith("/track/"):
+            keys.add(("bandcamp", host + path))
+    return keys
+
+
+def discover10_collisions(data, charts):
+    """Only current editorial picks are compared. Historical archives stay intact."""
+    chart_keys = {}
+    for chart in charts.get("charts", []):
+        for row in chart["rows"]:
+            for key in recording_keys(row["title"], row["artist"],
+                                      [row.get(f) for f in ("url", "embedUrl", "alternateEmbedUrl", "artSource")]):
+                chart_keys.setdefault(key, chart["id"])
+
+    records = {row[0]: row for row in data["items"]}
+    seen = {}
+    overlaps = []
+    for genre, edition in data.get("discover10", {}).get("rooms", {}).items():
+        for ident in edition["ids"]:
+            row = records[ident]
+            urls = [row[6]]
+            for field in ("reviewedEmbeds", "reviewedVideos", "reviewedArtwork"):
+                urls.append(data.get(field, {}).get(ident, {}).get("source"))
+            keys = recording_keys(row[1], row[2], urls)
+            matches = sorted({chart_keys[key] for key in keys if key in chart_keys})
+            repeats = sorted({seen[key] for key in keys if key in seen})
+            if matches or repeats:
+                overlaps.append((genre, ident, matches, repeats))
+            for key in keys:
+                seen.setdefault(key, ident)
+    return overlaps
+
+
+def validate_discover10_separation(data, charts):
+    overlaps = discover10_collisions(data, charts)
+    assert not overlaps, f"Discover 10 overlaps current editions or Top 10: {overlaps}"
 
 def validate_discover10(data):
     feed = data.get("discover10", {"version": 1, "rooms": {}})
@@ -125,6 +191,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=validate_daily_transition.__doc__)
     parser.add_argument("previous", type=Path)
     parser.add_argument("candidate", type=Path)
+    parser.add_argument("--charts", type=Path, default=Path(__file__).with_name("charts.json"))
     args = parser.parse_args()
     previous = json.loads(args.previous.read_text(encoding="utf-8"))
     candidate = json.loads(args.candidate.read_text(encoding="utf-8"))
@@ -132,3 +199,4 @@ if __name__ == "__main__":
     candidate["artworkSources"] = {}
     apply_reviewed_covers(candidate)
     validate_daily_transition(previous, candidate)
+    validate_discover10_separation(candidate, json.loads(args.charts.read_text(encoding="utf-8")))

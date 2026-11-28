@@ -1,6 +1,6 @@
 import copy
 import unittest
-from discover10 import validate_daily_transition, validate_discover10
+from discover10 import validate_daily_transition, validate_discover10, validate_discover10_separation
 
 def fixture():
     ids = [f"track-{i}" for i in range(11)]
@@ -49,6 +49,30 @@ class Discover10Tests(unittest.TestCase):
         candidate["discover10"]["rooms"]["House"]["ids"][0] = "track-0"
         with self.assertRaisesRegex(AssertionError, "already featured"):
             validate_daily_transition(previous, candidate)
+
+    def test_current_picks_exclude_chart_recordings(self):
+        d = fixture()
+        charts = {"charts": [{"id": "house", "rows": [
+            {"title": "TITLE 0 (Original Mix)", "artist": "artist 0"},
+        ]}]}
+        with self.assertRaisesRegex(AssertionError, "Top 10"):
+            validate_discover10_separation(d, charts)
+        d["discover10"]["archive"] = {"House": [copy.deepcopy(d["discover10"]["rooms"]["House"])]}
+        d["discover10"]["rooms"]["House"] = {"date": "2026-01-02", "ids": [r[0] for r in d["items"][1:]]}
+        validate_discover10_separation(d, charts)
+
+    def test_provider_identity_and_cross_genre_repeats_are_detected(self):
+        d = fixture()
+        d["reviewedEmbeds"] = {"track-0": {"source": "https://music.apple.com/gb/album/item/123?i=456"}}
+        charts = {"charts": [{"id": "another-room", "rows": [
+            {"title": "Different store title", "artist": "Different credit",
+             "embedUrl": "https://music.apple.com/us/album/other/789?i=456"},
+        ]}]}
+        with self.assertRaisesRegex(AssertionError, "another-room"):
+            validate_discover10_separation(d, charts)
+        d["discover10"]["rooms"]["Soul"] = copy.deepcopy(d["discover10"]["rooms"]["House"])
+        with self.assertRaisesRegex(AssertionError, "Soul"):
+            validate_discover10_separation(d, {})
 
     def test_reject_stale_cover(self):
         d=fixture()
