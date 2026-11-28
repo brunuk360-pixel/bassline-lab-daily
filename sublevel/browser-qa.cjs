@@ -115,6 +115,9 @@ const server=http.createServer((req,res)=>{
  await page.evaluate(()=>history.back());await page.waitForFunction(()=>!!document.querySelector("#app .roomhead")&&!document.querySelector(".sl-chart-inline"));await settle();
  await page.evaluate(()=>history.back());await page.waitForFunction(()=>!!document.querySelector("#app .genre")&&!document.querySelector("#app .roomhead"));await settle();
  await page.evaluate(()=>history.back());await page.waitForSelector("#app .night-home");await settle();
+ assert.equal(await page.evaluate(()=>document.querySelector(".bottom button.active")?.dataset.navLabel),"Today","Back restores the actual home tab");
+ // Same-document legacy entries without a SUBLEVEL route should return to Home.
+ await nav("Genres");await page.evaluate(()=>{history.replaceState(null,"");history.pushState({sublevelQATemporary:true},"");history.back()});await page.waitForSelector("#app .night-home");await settle();
  assert.equal(await overflow(),false);
  });
  await check("Discovery room theme and on-screen navigation",async()=>{
