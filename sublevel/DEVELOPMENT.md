@@ -7,6 +7,13 @@ The GitHub copy is authoritative; downloaded copies may become stale. If GitHub 
 
 ## Latest resume point — 28 November 2026, UK time
 
+### Tech House, Dubstep, and Trip-Hop & Downtempo live at 19:13 UK
+
+- Added 30 new-to-SUBLEVEL recordings with matching artwork from external catalogues in `adc06b08ae3b3d813adacf03e16b2048f8ab954e`. The three rooms now have dated Discover 10 lists, bringing the total to nine dated rooms and eleven legacy rooms. Twelve picks have independently verified November release dates from Bandcamp or Beatport; the rest are catalogue discoveries with no asserted release date. Random sampling within the recent and catalogue pools used the UK date and genre. The edition layout and previous saved IDs were preserved.
+- The initial deployment `dep-dc5ib0l6e07s73asu020` rendered the cards, but Bandcamp lookups in Render did not resolve ten existing track embeds. Follow-up commit `c1e7e7c0bcf9372af163258665ecdc5bc21c21c1` retains the reviewed Bandcamp track IDs against their exact track URLs when build-time lookup is unavailable. The follow-up `dep-dc5idl17lnhs73c3m9lg` went live at 19:13:33 UK. Discover 10 retains the YouTube, Spotify, Apple Music priority and uses Bandcamp where that is the verified source. Exact official YouTube links were added for John Summit's “Deep End” and Massive Attack's “Angel.”
+- Python and Node tests passed, including a mock of unavailable Bandcamp metadata and a mismatched URL. All 33 Render browser checks passed with zero uncaught page errors. A separate isolated check against the public build verified all 30 matching image decodes at 390px and 1280px, Bandcamp embeds on the first track of all three rooms, and the two YouTube embeds. Actual provider audio was outside this check.
+- Research commit `12aa690` retained seven exact cover references and four native Apple matches. Lookup cursors are now native 234 and chart 372. Next develop Breakbeat / Big Beat, Hip-Hop and Grime from fresh external candidate pools. The first unattended Daily Dig refresh still needs verification after the 29 November 08:00 UK run.
+
 ### Daily Discover 10 refresh rule
 
 - Every core genre and active guest genre should receive ten new-to-the-room discoveries each UK day. Research a fresh external pool from artist and label release pages, official provider catalogues and specialist listings. Prefer recent releases, distinguish older discoveries from new releases, and use the existing catalogue and archives to check identities and exclude repeats.
