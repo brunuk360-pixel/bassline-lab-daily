@@ -157,4 +157,28 @@ class ChartEnrichmentTests(unittest.TestCase):
         with patch("discovery_assets.apple_cover",return_value=("https://is1-ssl.mzstatic.com/test.jpg","https://music.apple.com/gb/album/track/123")):
             enrich_chart_apple(feed)
         self.assertTrue(all(not r.get("art") and not r.get("embedUrl") for c in feed["charts"] for r in c["rows"]))
+from discovery_assets import enrich_native_apple
+class NativeDiscoverCoverTests(unittest.TestCase):
+    art="https://is1-ssl.mzstatic.com/image/thumb/test/400x400bb.jpg"
+    source="https://music.apple.com/gb/album/track/123?i=456"
+    def fixture(self):
+        rows=[{"title":"Track "+str(i),"artist":"Artist "+str(i),"genre":"Techno" if i<3 else "House","originalUrl":"https://music.youtube.com/search?q="+str(i)} for i in range(6)]
+        return {"nativeCatalogue":rows,"discoverCoverPriority":["Techno"],"reviewedNativeEmbeds":[dict(rows[0])],"reviewedNativeApple":[{**rows[1],"source":self.source}],"discoverNativeCovers":{}}
+    def test_priority_covers_include_video_and_apple_rows_within_budget(self):
+        data=self.fixture()
+        with patch("discovery_assets.apple_cover",return_value=(self.art,self.source)) as fetch,patch("discovery_assets.time.sleep"),patch("builtins.print") as logs:
+            enrich_native_apple(data,limit=4)
+        self.assertEqual(fetch.call_count,4)
+        self.assertEqual(set(c.args[0][1] for c in fetch.call_args_list[:2]),{"Track 0","Track 1"})
+        self.assertEqual(sum(str(c.args[0]).startswith("SUBLEVEL_DISCOVER_COVER ") for c in logs.call_args_list),2)
+        self.assertEqual(len([m for m in data["reviewedNativeApple"] if m["originalUrl"]==data["nativeCatalogue"][1]["originalUrl"]]),1)
+    def test_retained_exact_cover_skips_priority_and_invalid_cover_not_logged(self):
+        data=self.fixture()
+        row=data["nativeCatalogue"][0]
+        data["discoverNativeCovers"][row["originalUrl"]]={**row,"art":self.art,"source":self.source}
+        with patch("discovery_assets.apple_cover",return_value=("https://invalid.example/art.jpg",self.source)) as fetch,patch("discovery_assets.time.sleep"),patch("builtins.print") as logs:
+            enrich_native_apple(data,limit=4)
+        self.assertEqual(fetch.call_count,4)
+        self.assertNotIn("Track 0",[c.args[0][1] for c in fetch.call_args_list])
+        self.assertFalse(any(str(c.args[0]).startswith("SUBLEVEL_DISCOVER_COVER ") for c in logs.call_args_list))
 if __name__=="__main__":unittest.main()
