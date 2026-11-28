@@ -1012,7 +1012,10 @@
         {
           "rank": 10,
           "title": "WILLING AND ABLE",
-          "artist": "NOAH KAHAN"
+          "artist": "NOAH KAHAN",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e0/53/5b/e0535bb5-a269-8cc4-e12f-589e26809569/26UMGIM02802.rgb.jpg/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/willing-and-able/1872241079?i=1872241466&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/willing-and-able/1872241079?i=1872241466"
         }
       ]
     },
@@ -1088,7 +1091,10 @@
         {
           "rank": 10,
           "title": "MARIANNE",
-          "artist": "FONTAINES DC"
+          "artist": "FONTAINES DC",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/87/5c/d3/875cd3d1-7f12-d67b-8e64-f75f88a35990/191404168431.png/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/marianne/6792083077?i=6792083082&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/marianne/6792083077?i=6792083082"
         }
       ]
     },
@@ -1170,7 +1176,10 @@
         {
           "rank": 10,
           "title": "JANICE STFU",
-          "artist": "DRAKE"
+          "artist": "DRAKE",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7f/39/61/7f396123-be56-bc11-eaab-976441808e58/26UMGIM63622.rgb.jpg/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/janice-stfu/6769649287?i=6769649576&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/janice-stfu/6769649287?i=6769649576"
         }
       ]
     },
@@ -1243,7 +1252,10 @@
         {
           "rank": 10,
           "title": "Habit (Extended Mix)",
-          "artist": "Sophia Guerrero"
+          "artist": "Sophia Guerrero",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b1/65/5a/b1655a2e-0716-b914-5d27-8a1535d61a76/5052075611570.png/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/habit-extended-mix/6814871965?i=6814871967&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/habit-extended-mix/6814871965?i=6814871967"
         }
       ]
     },
@@ -2170,5 +2182,5 @@
       "Broader DJ-play category, not trip-hop-only; sample: 85 DJs and 77 sets."
     ]
   ],
-  "lookupCursor": 312
+  "lookupCursor": 324
 }
