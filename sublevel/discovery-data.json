@@ -1139,6 +1139,106 @@
       "Discovery track",
       "https://music.apple.com/gb/album/walls/6825286343?i=6825286635",
       "Discover the City Soul Project and Roland Nights collaboration."
+    ],
+    [
+      "discover-apple-1511473430",
+      "Gouryella",
+      "Gouryella",
+      "",
+      "Trance",
+      "Discovery track",
+      "https://music.apple.com/gb/album/gouryella/1511473429?i=1511473430",
+      "Open with the lead melody and follow how its repetitions build anticipation."
+    ],
+    [
+      "discover-apple-1565941214",
+      "Out of the Blue",
+      "System F",
+      "",
+      "Trance",
+      "Discovery track",
+      "https://music.apple.com/gb/album/out-of-the-blue/1565941211?i=1565941214",
+      "Listen for the contrast between the driving rhythm and the expansive lead."
+    ],
+    [
+      "discover-apple-216996696",
+      "Saltwater",
+      "Chicane",
+      "",
+      "Trance",
+      "Discovery track",
+      "https://music.apple.com/gb/album/saltwater/216996071?i=216996696",
+      "Listen to how the vocal line changes the feel of the instrumental layers."
+    ],
+    [
+      "discover-apple-67702581",
+      "9 PM (Till I Come)",
+      "ATB",
+      "",
+      "Trance",
+      "Discovery track",
+      "https://music.apple.com/gb/album/9-pm-till-i-come/67702633?i=67702581",
+      "Notice how a short, repeated hook can carry the structure of a dance record."
+    ],
+    [
+      "discover-apple-1463197973",
+      "For an Angel",
+      "Paul van Dyk",
+      "",
+      "Trance",
+      "Discovery track",
+      "https://music.apple.com/gb/album/for-an-angel/1463197954?i=1463197973",
+      "Follow the melody through the breakdown and back into the full rhythm."
+    ],
+    [
+      "discover-apple-1453181499",
+      "Airwave",
+      "Rank 1",
+      "",
+      "Trance",
+      "Discovery track",
+      "https://music.apple.com/gb/album/airwave/1453181255?i=1453181499",
+      "Listen for the gradual transitions between the layers beneath the main melody."
+    ],
+    [
+      "discover-apple-1794127624",
+      "Carte Blanche",
+      "Veracocha",
+      "",
+      "Trance",
+      "Discovery track",
+      "https://music.apple.com/gb/album/carte-blanche/1794127623?i=1794127624",
+      "Compare the shape of this lead with the more vocal-led choices in the edition."
+    ],
+    [
+      "discover-apple-1297631568",
+      "Satellite",
+      "OceanLab",
+      "",
+      "Trance",
+      "Discovery track",
+      "https://music.apple.com/gb/album/satellite/1297629818?i=1297631568",
+      "Focus on how the vocal phrase and instrumental hook share space."
+    ],
+    [
+      "discover-apple-1529629405",
+      "Café Del Mar (Three 'N One Remix)",
+      "Energy 52",
+      "",
+      "Trance",
+      "Discovery track",
+      "https://music.apple.com/gb/album/caf%C3%A9-del-mar-three-n-one-remix/1529629401?i=1529629405",
+      "Listen to this specific remix for the long build into the familiar melody."
+    ],
+    [
+      "discover-apple-324144639",
+      "1998",
+      "Binary Finary",
+      "",
+      "Trance",
+      "Discovery track",
+      "https://music.apple.com/gb/album/1998/324144627?i=324144639",
+      "Close with a record that invites comparison with the earlier instrumental selections."
     ]
   ],
   "profiles": [
@@ -2224,6 +2324,106 @@
       "source": "https://music.apple.com/gb/album/walls/6825286343?i=6825286635",
       "checked": "2026-11-28",
       "evidence": "https://music.apple.com/gb/album/walls/6825286343?i=6825286635&uo=4"
+    },
+    "discover-apple-1511473430": {
+      "title": "Gouryella",
+      "artist": "Gouryella",
+      "provider": "apple",
+      "kind": "track",
+      "id": "1511473430",
+      "source": "https://music.apple.com/gb/album/gouryella/1511473429?i=1511473430",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/gouryella/1511473429?i=1511473430&uo=4"
+    },
+    "discover-apple-1565941214": {
+      "title": "Out of the Blue",
+      "artist": "System F",
+      "provider": "apple",
+      "kind": "track",
+      "id": "1565941214",
+      "source": "https://music.apple.com/gb/album/out-of-the-blue/1565941211?i=1565941214",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/out-of-the-blue/1565941211?i=1565941214&uo=4"
+    },
+    "discover-apple-216996696": {
+      "title": "Saltwater",
+      "artist": "Chicane",
+      "provider": "apple",
+      "kind": "track",
+      "id": "216996696",
+      "source": "https://music.apple.com/gb/album/saltwater/216996071?i=216996696",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/saltwater/216996071?i=216996696&uo=4"
+    },
+    "discover-apple-67702581": {
+      "title": "9 PM (Till I Come)",
+      "artist": "ATB",
+      "provider": "apple",
+      "kind": "track",
+      "id": "67702581",
+      "source": "https://music.apple.com/gb/album/9-pm-till-i-come/67702633?i=67702581",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/9-pm-till-i-come/67702633?i=67702581&uo=4"
+    },
+    "discover-apple-1463197973": {
+      "title": "For an Angel",
+      "artist": "Paul van Dyk",
+      "provider": "apple",
+      "kind": "track",
+      "id": "1463197973",
+      "source": "https://music.apple.com/gb/album/for-an-angel/1463197954?i=1463197973",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/for-an-angel/1463197954?i=1463197973&uo=4"
+    },
+    "discover-apple-1453181499": {
+      "title": "Airwave",
+      "artist": "Rank 1",
+      "provider": "apple",
+      "kind": "track",
+      "id": "1453181499",
+      "source": "https://music.apple.com/gb/album/airwave/1453181255?i=1453181499",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/airwave/1453181255?i=1453181499&uo=4"
+    },
+    "discover-apple-1794127624": {
+      "title": "Carte Blanche",
+      "artist": "Veracocha",
+      "provider": "apple",
+      "kind": "track",
+      "id": "1794127624",
+      "source": "https://music.apple.com/gb/album/carte-blanche/1794127623?i=1794127624",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/carte-blanche/1794127623?i=1794127624&uo=4"
+    },
+    "discover-apple-1297631568": {
+      "title": "Satellite",
+      "artist": "OceanLab",
+      "provider": "apple",
+      "kind": "track",
+      "id": "1297631568",
+      "source": "https://music.apple.com/gb/album/satellite/1297629818?i=1297631568",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/satellite/1297629818?i=1297631568&uo=4"
+    },
+    "discover-apple-1529629405": {
+      "title": "Café Del Mar (Three 'N One Remix)",
+      "artist": "Energy 52",
+      "provider": "apple",
+      "kind": "track",
+      "id": "1529629405",
+      "source": "https://music.apple.com/gb/album/caf%C3%A9-del-mar-three-n-one-remix/1529629401?i=1529629405",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/caf%C3%A9-del-mar-three-n-one-remix/1529629401?i=1529629405&uo=4"
+    },
+    "discover-apple-324144639": {
+      "title": "1998",
+      "artist": "Binary Finary",
+      "provider": "apple",
+      "kind": "track",
+      "id": "324144639",
+      "source": "https://music.apple.com/gb/album/1998/324144627?i=324144639",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/1998/324144627?i=324144639&uo=4"
     }
   },
   "reviewedArtwork": {
@@ -2764,6 +2964,96 @@
       "source": "https://music.apple.com/gb/album/walls/6825286343?i=6825286635&uo=4",
       "checked": "2026-11-28",
       "evidence": "Previously reviewed exact cover and track identity; editorial selection from https://www.traxsource.com/genre/29/garage"
+    },
+    "discover-apple-1511473430": {
+      "title": "Gouryella",
+      "artist": "Gouryella",
+      "releaseUrl": "https://music.apple.com/gb/album/gouryella/1511473429?i=1511473430",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/40/c6/71/40c67148-04d0-5557-5fed-0c5555bce8fb/8718522300509.png/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/gouryella/1511473429?i=1511473430&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Exact Apple Music track title and artist with artwork from the same catalogue entry."
+    },
+    "discover-apple-1565941214": {
+      "title": "Out of the Blue",
+      "artist": "System F",
+      "releaseUrl": "https://music.apple.com/gb/album/out-of-the-blue/1565941211?i=1565941214",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/d1/f2/6f/d1f26f20-1cb7-8690-9ddf-a9142d59e9d4/8718522341588.png/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/out-of-the-blue/1565941211?i=1565941214&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Exact Apple Music track title and artist with artwork from the same catalogue entry."
+    },
+    "discover-apple-216996696": {
+      "title": "Saltwater",
+      "artist": "Chicane",
+      "releaseUrl": "https://music.apple.com/gb/album/saltwater/216996071?i=216996696",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/e4/ad/09/mzi.czwvhzsu.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/saltwater/216996071?i=216996696&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Exact Apple Music track title and artist with artwork from the same catalogue entry."
+    },
+    "discover-apple-67702581": {
+      "title": "9 PM (Till I Come)",
+      "artist": "ATB",
+      "releaseUrl": "https://music.apple.com/gb/album/9-pm-till-i-come/67702633?i=67702581",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7d/7e/23/7d7e23dc-1c95-35b9-45b5-d4217f32d0e4/cover.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/9-pm-till-i-come/67702633?i=67702581&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Exact Apple Music track title and artist with artwork from the same catalogue entry."
+    },
+    "discover-apple-1463197973": {
+      "title": "For an Angel",
+      "artist": "Paul van Dyk",
+      "releaseUrl": "https://music.apple.com/gb/album/for-an-angel/1463197954?i=1463197973",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/c3/b1/74/c3b1749a-7fd1-5c7a-d806-b83bdcd26b9c/cover.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/for-an-angel/1463197954?i=1463197973&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Exact Apple Music track title and artist with artwork from the same catalogue entry."
+    },
+    "discover-apple-1453181499": {
+      "title": "Airwave",
+      "artist": "Rank 1",
+      "releaseUrl": "https://music.apple.com/gb/album/airwave/1453181255?i=1453181499",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d0/b3/a7/d0b3a75a-551c-5250-f842-5caafc115dcf/8715576184536_cover.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/airwave/1453181255?i=1453181499&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Exact Apple Music track title and artist with artwork from the same catalogue entry."
+    },
+    "discover-apple-1794127624": {
+      "title": "Carte Blanche",
+      "artist": "Veracocha",
+      "releaseUrl": "https://music.apple.com/gb/album/carte-blanche/1794127623?i=1794127624",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/28/b5/90/28b59065-cb75-a72b-41dc-01392228eacd/8718522535390.png/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/carte-blanche/1794127623?i=1794127624&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Exact Apple Music track title and artist with artwork from the same catalogue entry."
+    },
+    "discover-apple-1297631568": {
+      "title": "Satellite",
+      "artist": "OceanLab",
+      "releaseUrl": "https://music.apple.com/gb/album/satellite/1297629818?i=1297631568",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/37/69/c9/3769c9ca-4014-7eed-b82f-6d0d209ace3e/8718522176647.png/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/satellite/1297629818?i=1297631568&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Exact Apple Music track title and artist with artwork from the same catalogue entry."
+    },
+    "discover-apple-1529629405": {
+      "title": "Café Del Mar (Three 'N One Remix)",
+      "artist": "Energy 52",
+      "releaseUrl": "https://music.apple.com/gb/album/caf%C3%A9-del-mar-three-n-one-remix/1529629401?i=1529629405",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d8/8e/52/d88e5217-1d5d-f6da-24d4-81e39487355f/cover.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/caf%C3%A9-del-mar-three-n-one-remix/1529629401?i=1529629405&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Exact Apple Music track title and artist with artwork from the same catalogue entry."
+    },
+    "discover-apple-324144639": {
+      "title": "1998",
+      "artist": "Binary Finary",
+      "releaseUrl": "https://music.apple.com/gb/album/1998/324144627?i=324144639",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/7b/83/a8/mzi.cvyaniaf.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/1998/324144627?i=324144639&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Exact Apple Music track title and artist with artwork from the same catalogue entry."
     }
   },
   "releaseFacts": {
@@ -6115,6 +6405,21 @@
           "discover-apple-1824440663",
           "discover-apple-6825286635"
         ]
+      },
+      "Trance": {
+        "date": "2026-11-28",
+        "ids": [
+          "discover-apple-1511473430",
+          "discover-apple-1565941214",
+          "discover-apple-216996696",
+          "discover-apple-67702581",
+          "discover-apple-1463197973",
+          "discover-apple-1453181499",
+          "discover-apple-1794127624",
+          "discover-apple-1297631568",
+          "discover-apple-1529629405",
+          "discover-apple-324144639"
+        ]
       }
     },
     "recordings": {
@@ -6164,7 +6469,6 @@
   },
   "discoverCoverPriority": [
     "Techno",
-    "Trance",
     "Reggae & Dub"
   ],
   "discoverNativeCovers": {
@@ -6247,6 +6551,26 @@
       "genre": "Trance",
       "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/37/69/c9/3769c9ca-4014-7eed-b82f-6d0d209ace3e/8718522176647.png/400x400bb.jpg",
       "artSource": "https://music.apple.com/gb/album/satellite/1297629818?i=1297631568&uo=4"
+    },
+    "https://music.youtube.com/search?q=Energy%2052%20Caf%C3%A9%20Del%20Mar%20(Three%20'N%20One%20Remix)": {
+      "genre": "Trance",
+      "title": "Café Del Mar (Three 'N One Remix)",
+      "artist": "Energy 52",
+      "originalUrl": "https://music.youtube.com/search?q=Energy%2052%20Caf%C3%A9%20Del%20Mar%20(Three%20'N%20One%20Remix)",
+      "source": "https://music.apple.com/gb/album/caf%C3%A9-del-mar-three-n-one-remix/1529629401?i=1529629405",
+      "checked": "2026-11-28",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d8/8e/52/d88e5217-1d5d-f6da-24d4-81e39487355f/cover.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/caf%C3%A9-del-mar-three-n-one-remix/1529629401?i=1529629405&uo=4"
+    },
+    "https://music.youtube.com/search?q=Binary%20Finary%201998": {
+      "genre": "Trance",
+      "title": "1998",
+      "artist": "Binary Finary",
+      "originalUrl": "https://music.youtube.com/search?q=Binary%20Finary%201998",
+      "source": "https://music.apple.com/gb/album/1998/324144627?i=324144639",
+      "checked": "2026-11-28",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/7b/83/a8/mzi.cvyaniaf.jpg/400x400bb.jpg",
+      "artSource": "https://music.apple.com/gb/album/1998/324144627?i=324144639&uo=4"
     }
   }
 }
