@@ -7,6 +7,12 @@ The GitHub copy is authoritative; downloaded copies may become stale. If GitHub 
 
 ## Latest resume point — 28 November 2026, UK time
 
+### R&B, Soul, and Funk & Disco live at 19:34 UK
+
+- Release `809949e74b106fd9545956a57f027244675ac3bc` went live as Render deployment `dep-dc5inb0u01pc738tc7b0` at 19:34:24 UK. Fifteen of the twenty core genres now have dated Discover 10 editions. The three rooms add thirty externally sourced recording IDs and matching artwork, including thirteen verified November releases. Selection was seeded by UK date and genre, with November releases sampled before catalogue discoveries. Existing permanent recording identities, legacy room picks, and the Discover 10 layout were preserved.
+- Added exact official YouTube sources for Alicia Keys, Charles Bradley, and Donna Summer, alongside verified Apple Music or Bandcamp track identities for all new picks. Python and Node unit checks passed. Render reported 33/33 browser checks with zero page errors. The separate public-build check decoded the actual artwork for all thirty cards at 390px and 1280px and opened one expected Bandcamp and YouTube player per room at each width. Actual provider audio remains unverified.
+- `947e6be` retains eight exact legacy Rock cover references and Oasis “Live Forever” as a reviewed native Apple source. Lookup cursors are 270 and 396. Next populate Rock, Indie & Alternative, Metal, Pop, and Afrobeats from fresh external pools. The existing Daily Dig job remains scheduled for 29 November at 08:00 UK, with no run recorded before that time. Verify its first unattended publish and archive afterward.
+
 ### Breakbeat / Big Beat, Hip-Hop, and Grime live at 19:22 UK
 
 - Release `f5e0722f8a35e3d4421c8afdff6a3c466ae8288b` went live as Render deploy `dep-dc5ihpajnfac73dbbj70` at 19:22:28 UK. Twelve core rooms now have dated Discover 10 editions and eight retain their legacy lists. The thirty selections use thirty matched artwork URLs and exclude exact matches to existing permanent records and legacy room picks. Fifteen tracks have verified November dates on artist or label Bandcamp pages, including nine in Grime. The other fifteen are externally verified catalogue discoveries with no asserted release date. The existing layout and saved IDs were preserved.
