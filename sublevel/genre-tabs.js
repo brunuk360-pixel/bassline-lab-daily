@@ -120,6 +120,16 @@ function decorateGenre(name){
 }
 // The daily feed references permanent catalogue records. Build fresh nodes;
 // never reuse the previous slot's cover, link, details or event handlers.
+// Route random discovery through today's real list, not the frozen original.
+app.addEventListener("click",event=>{
+ const b=event.target.closest?.(".room-actions button");
+ if(!b||!app.dataset.slDiscoverDaily||!/^random$/i.test(b.textContent.trim()))return;
+ const edition=D.discover10?.rooms?.[title()],api=window.SUBLEVELDiscover10;
+ if(!edition||!api)return;
+ const ids=edition.ids;if(!ids.length)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ const id=ids[Math.floor(Math.random()*ids.length)];api.details(id,ids)
+},true);
 function mountDiscover(name,tabs){
  const edition=D.discover10?.rooms?.[name],api=window.SUBLEVELDiscover10;
  const discover=[...tabs.querySelectorAll("button")].find(b=>key(b)==="discover10");
@@ -129,7 +139,7 @@ function mountDiscover(name,tabs){
  const records=edition.ids.map(api.record);
  if(records.length!==10||records.some(r=>!r?.art)){old?.remove();delete app.dataset.slDiscoverDaily;return}
  const signature=name+"|"+edition.date+"|"+edition.ids.join("|");
- if(old?.dataset.signature===signature&&old.previousElementSibling===tabs)return;
+ if(old?.dataset.signature===signature&&old.previousElementSibling===tabs){app.dataset.slDiscoverDaily="true";return}
  old?.remove();
  const panel=make("section","sl-discover-daily");panel.dataset.signature=signature;panel.setAttribute("aria-label",name+" Discover 10");
  panel.append(make("p","sl-discover-date","Editorial discovery · Updated "+edition.date+" · 10 tracks"));
