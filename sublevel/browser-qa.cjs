@@ -209,6 +209,23 @@ const server=http.createServer((req,res)=>{
  finally{await page.evaluate(()=>window.__slDiscovery.discover10.rooms["Drum & Bass"].ids.reverse());await clickTab("top10");await clickTab("discover10")}
  assert.equal(await overflow(),false);await nav("Today")
  });
+ await check("Discover 10 historical edition selector and weekly directory",async()=>{
+ await nav("Today");await nav("Genres");await page.waitForSelector(".sl-weekly-genres");
+ const section=await page.$eval(".sl-weekly-genres",n=>({archive:!!n.querySelector(".sl-discover-archive"),closed:!n.querySelector("details")?.open}));assert.ok(section.archive&&section.closed);
+ const cards=await page.evaluate(()=>[...document.querySelectorAll(".genre.genre-sleeve")].map(n=>({theme:n.dataset.slSleeveTheme,photo:!!n.querySelector(".scene-photo"),animation:[...n.querySelectorAll("*")].map(e=>getComputedStyle(e).animationName).filter(a=>a!=="none")})));
+ assert.ok(cards.length&&cards.every(c=>c.theme),"Native genre sleeve theme applied");console.log("SUBLEVEL_SLEEVE_AUDIT "+JSON.stringify(cards));
+ const populated=await page.evaluate(()=>!!window.__slDiscovery.discover10?.rooms?.["Drum & Bass"]);if(!populated)return;
+ await page.evaluate(()=>{const d=window.__slDiscovery.discover10;window.__qaPriorArchive=d.archive;const e=d.rooms["Drum & Bass"];d.archive={...d.archive,"Drum & Bass":[{date:"2026-01-01",ids:[...e.ids].reverse()}]}});
+ try{
+ await page.evaluate(()=>[...document.querySelectorAll("#app .genre")].find(n=>/drum.*bass/i.test(n.querySelector(".genre-name")?.textContent)).click());
+ await page.waitForSelector(".sl-discover-daily .sl-discover-archive");
+ await clickStable(".sl-discover-daily .sl-discover-archive summary");
+ await page.select(".sl-discover-daily .sl-discover-archive select","2026-01-01");await settle();
+ const audit=await page.evaluate(()=>{const d=window.__slDiscovery,e=d.discover10.archive["Drum & Bass"][0];return {date:document.querySelector(".sl-discover-date")?.textContent,ids:[...document.querySelectorAll(".sl-discover-row")].map(n=>n.dataset.recordId),expected:e.ids,art:[...document.querySelectorAll(".sl-discover-row")].every(n=>n.querySelector(".cover img")?.getAttribute("src")===d.artwork[n.dataset.recordId])}});
+ assert.ok(audit.date.includes("2026-01-01")&&audit.art);assert.deepEqual(audit.ids,audit.expected);
+ const latest=await page.evaluate(()=>window.__slDiscovery.discover10.rooms["Drum & Bass"].date);await page.select(".sl-discover-daily .sl-discover-archive select",latest);await settle();
+ }finally{await page.evaluate(()=>{window.__slDiscovery.discover10.archive=window.__qaPriorArchive;delete window.__qaPriorArchive});await nav("Today")}
+ });
  await check("House, Techno and Garage native chart rooms",async()=>{
  for(const genre of ["House","Techno","UK Garage"]){
   await nav("Today");await nav("Genres");
