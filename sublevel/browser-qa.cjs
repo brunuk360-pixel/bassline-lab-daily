@@ -86,40 +86,6 @@ const server=http.createServer((req,res)=>{
  assert.ok(await page.$(".sl-d-release-hero h1"));assert.equal(await page.evaluate(()=>document.querySelectorAll(".sl-d-release-meta dt").length),3);assert.equal(await page.$eval(".sl-discovery-dialog",d=>d.scrollWidth>d.clientWidth+2),false);
  await page.click(".sl-d-close");await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open);
  });
- await check("Mobile browser Back and Forward across discovery and native navigation",async()=>{
- const tapNamed=async(selector,fragment)=>{const found=await page.evaluate((selector,fragment)=>{const node=[...document.querySelectorAll(selector)].find(n=>n.textContent.trim().toLowerCase().includes(fragment.toLowerCase())&&n.getClientRects().length);if(!node)return false;node.setAttribute("data-qa-history-target","true");return true},selector,fragment);assert.ok(found,"Visible navigation control: "+fragment);await clickStable('[data-qa-history-target="true"]');await page.evaluate(()=>document.querySelectorAll('[data-qa-history-target]').forEach(n=>n.removeAttribute("data-qa-history-target")))};
- await nav("Today");await clickStable(".sl-d-entry");await page.waitForSelector('.sl-discovery-dialog[open][data-room="daily"]');
- await tapNamed(".sl-d-content button","Start listening");
- await page.waitForSelector('.sl-discovery-dialog[open][data-room="listen"]');
- await page.evaluate(()=>history.back());await page.waitForSelector('.sl-discovery-dialog[open][data-room="daily"]');
- await page.evaluate(()=>history.back());await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open&&!document.querySelector("#app").inert);
- assert.ok(await page.$(".night-home"));
- await page.evaluate(()=>history.forward());await page.waitForSelector('.sl-discovery-dialog[open][data-room="daily"]');
- // Closing the discovery screen must unwind its own history, not leave a stale overlay.
- await clickStable(".sl-d-close");await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open&&!document.querySelector("#app").inert);await settle();
- await nav("Explore");await page.waitForSelector(".sl-d-shortcut");
- await tapNamed(".sl-d-shortcut","Artist DNA");
- await page.waitForSelector('.sl-discovery-dialog[open][data-room="artists"]');
- await clickStable(".sl-d-profile-title");await page.waitForSelector('.sl-discovery-dialog[open][data-room="artist"]');
- await page.evaluate(()=>history.back());await page.waitForSelector('.sl-discovery-dialog[open][data-room="artists"]');
- await page.evaluate(()=>history.back());await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open);await settle();
- await nav("Saved");await clickStable(".sl-d-journey-entry .sl-d-primary");await page.waitForSelector('.sl-discovery-dialog[open][data-room="journey"]');
- await tapNamed(".sl-library-tab","Playlists");await page.waitForFunction(()=>[...document.querySelectorAll(".sl-library-tab")].some(b=>b.textContent==="Playlists"&&b.getAttribute("aria-current")==="page"));
- await page.evaluate(()=>history.back());await page.waitForFunction(()=>[...document.querySelectorAll(".sl-library-tab")].some(b=>b.textContent==="Overview"&&b.getAttribute("aria-current")==="page"));
- await page.evaluate(()=>history.back());await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open);await settle();
- await nav("Today");await nav("Genres");await page.waitForSelector("#app .genre");
- await page.evaluate(()=>{const norm=s=>(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");const card=[...document.querySelectorAll("#app .genre")].find(n=>norm(n.querySelector(".genre-name")?.textContent)==="drumbass");if(!card)throw Error("D&B card missing");card.setAttribute("data-qa-history-target","true")});await clickStable('[data-qa-history-target="true"]');await page.evaluate(()=>document.querySelectorAll('[data-qa-history-target]').forEach(n=>n.removeAttribute("data-qa-history-target")));
- await page.waitForSelector("#app .roomhead");await settle();
- await tapNamed("#app .tabs button","Top 10");
- await page.waitForSelector(".sl-chart-inline");await settle();
- await page.evaluate(()=>history.back());await page.waitForFunction(()=>!!document.querySelector("#app .roomhead")&&!document.querySelector(".sl-chart-inline"));await settle();
- await page.evaluate(()=>history.back());await page.waitForFunction(()=>!!document.querySelector("#app .genre")&&!document.querySelector("#app .roomhead"));await settle();
- await page.evaluate(()=>history.back());await page.waitForSelector("#app .night-home");await settle();
- assert.equal(await page.evaluate(()=>document.querySelector(".bottom button.active")?.dataset.navLabel),"Today","Back restores the actual home tab");
- // Same-document legacy entries without a SUBLEVEL route should return to Home.
- await nav("Genres");await page.evaluate(()=>{history.replaceState(null,"");history.pushState({sublevelQATemporary:true},"");history.back()});await page.waitForSelector("#app .night-home");await settle();
- assert.equal(await overflow(),false);
- });
  await check("Discovery room theme and on-screen navigation",async()=>{
  await nav("Today");await clickStable(".sl-d-entry");await page.waitForSelector(".sl-discovery-dialog[open] .sl-d-editorial-head");
  const go=async label=>{assert.ok(await page.evaluate(label=>{const b=[...document.querySelectorAll(".sl-d-screen-nav button")].find(n=>n.textContent.includes(label));if(!b)return false;b.click();return true},label));await settle()};
@@ -427,6 +393,41 @@ const server=http.createServer((req,res)=>{
  await check("Saved library tabs",async()=>{await nav("Saved");await page.waitForSelector(".sl-library-entry");await page.click(".sl-library-entry button");await page.waitForSelector(".sl-library-tabs");assert.equal(await page.evaluate(()=>document.querySelectorAll(".sl-library-tab").length),7);await page.evaluate(()=>[...document.querySelectorAll(".sl-library-tab")].find(b=>b.textContent==="Profile & data").click());assert.ok(await page.$(".sl-library-account"));await page.click(".sl-d-close");await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open&&!document.querySelector("#app").inert);await settle()});
  await check("Unsigned link",async()=>{await nav("Today");await page.waitForSelector(".sl-u-entry");assert.equal(await page.$eval(".sl-u-primary",a=>a.href),"https://sublevel-unsigned-xvpf.onrender.com/")});
  for(const width of [320,360,430,1280])await check(width+"px homepage layout",async()=>{await page.setViewport({width,height:844,isMobile:width<700,hasTouch:width<700,deviceScaleFactor:1});await page.reload({waitUntil:"domcontentloaded"});await page.waitForSelector(".sl-home-index");assert.equal(await overflow(),false)});
+ await check("Mobile browser Back and Forward across discovery and native navigation",async()=>{
+ await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true,deviceScaleFactor:1});await page.goto(origin+"/",{waitUntil:"domcontentloaded"});await page.waitForSelector("#app .night-home");await settle();
+ const tapNamed=async(selector,fragment)=>{const found=await page.evaluate((selector,fragment)=>{const node=[...document.querySelectorAll(selector)].find(n=>n.textContent.trim().toLowerCase().includes(fragment.toLowerCase())&&n.getClientRects().length);if(!node)return false;node.setAttribute("data-qa-history-target","true");return true},selector,fragment);assert.ok(found,"Visible navigation control: "+fragment);await clickStable('[data-qa-history-target="true"]');await page.evaluate(()=>document.querySelectorAll('[data-qa-history-target]').forEach(n=>n.removeAttribute("data-qa-history-target")))};
+ await nav("Today");await clickStable(".sl-d-entry");await page.waitForSelector('.sl-discovery-dialog[open][data-room="daily"]');
+ await tapNamed(".sl-d-content button","Start listening");
+ await page.waitForSelector('.sl-discovery-dialog[open][data-room="listen"]');
+ await page.evaluate(()=>history.back());await page.waitForSelector('.sl-discovery-dialog[open][data-room="daily"]');
+ await page.evaluate(()=>history.back());await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open&&!document.querySelector("#app").inert);
+ assert.ok(await page.$(".night-home"));
+ await page.evaluate(()=>history.forward());await page.waitForSelector('.sl-discovery-dialog[open][data-room="daily"]');
+ // Closing the discovery screen must unwind its own history, not leave a stale overlay.
+ await clickStable(".sl-d-close");await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open&&!document.querySelector("#app").inert);await settle();
+ await nav("Explore");await page.waitForSelector(".sl-d-shortcut");
+ await tapNamed(".sl-d-shortcut","Artist DNA");
+ await page.waitForSelector('.sl-discovery-dialog[open][data-room="artists"]');
+ await clickStable(".sl-d-profile-title");await page.waitForSelector('.sl-discovery-dialog[open][data-room="artist"]');
+ await page.evaluate(()=>history.back());await page.waitForSelector('.sl-discovery-dialog[open][data-room="artists"]');
+ await page.evaluate(()=>history.back());await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open);await settle();
+ await nav("Saved");await clickStable(".sl-d-journey-entry .sl-d-primary");await page.waitForSelector('.sl-discovery-dialog[open][data-room="journey"]');
+ await tapNamed(".sl-library-tab","Playlists");await page.waitForFunction(()=>[...document.querySelectorAll(".sl-library-tab")].some(b=>b.textContent==="Playlists"&&b.getAttribute("aria-current")==="page"));
+ await page.evaluate(()=>history.back());await page.waitForFunction(()=>[...document.querySelectorAll(".sl-library-tab")].some(b=>b.textContent==="Overview"&&b.getAttribute("aria-current")==="page"));
+ await page.evaluate(()=>history.back());await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open);await settle();
+ await nav("Today");await nav("Genres");await page.waitForSelector("#app .genre");
+ await page.evaluate(()=>{const norm=s=>(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");const card=[...document.querySelectorAll("#app .genre")].find(n=>norm(n.querySelector(".genre-name")?.textContent)==="drumbass");if(!card)throw Error("D&B card missing");card.setAttribute("data-qa-history-target","true")});await clickStable('[data-qa-history-target="true"]');await page.evaluate(()=>document.querySelectorAll('[data-qa-history-target]').forEach(n=>n.removeAttribute("data-qa-history-target")));
+ await page.waitForSelector("#app .roomhead");await settle();
+ await tapNamed("#app .tabs button","Top 10");
+ await page.waitForSelector(".sl-chart-inline");await settle();
+ await page.evaluate(()=>history.back());await page.waitForFunction(()=>!!document.querySelector("#app .roomhead")&&!document.querySelector(".sl-chart-inline"));await settle();
+ await page.evaluate(()=>history.back());await page.waitForFunction(()=>!!document.querySelector("#app .genre")&&!document.querySelector("#app .roomhead"));await settle();
+ await page.evaluate(()=>history.back());await page.waitForSelector("#app .night-home");await settle();
+ assert.equal(await page.evaluate(()=>document.querySelector(".bottom button.active")?.dataset.navLabel),"Today","Back restores the actual home tab");
+ // Same-document legacy entries without a SUBLEVEL route should return to Home.
+ await nav("Genres");await page.evaluate(()=>{history.replaceState(null,"");history.pushState({sublevelQATemporary:true},"")});await settle();await page.evaluate(()=>history.back());await page.waitForSelector("#app .night-home");await settle();
+ assert.equal(await overflow(),false);
+ });
  console.log("SUBLEVEL browser QA: "+JSON.stringify(checks)+"; uncaught page errors="+runtimeErrors+"; failures="+failures);
  if(failures||runtimeErrors)process.exitCode=2;
  }catch(e){console.log("SUBLEVEL browser QA unavailable or incomplete: "+e.name);process.exitCode=3}
