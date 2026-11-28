@@ -7,6 +7,13 @@ The GitHub copy is authoritative; downloaded copies may become stale. If GitHub 
 
 ## Latest resume point — 28 November 2026, UK time
 
+### Techno and Reggae & Dub editions live at 18:50 UK
+
+- Release `0353b23f80aab478ced1820d95972b42d7670aa1` went live as Render deploy `dep-dc5i2os9v7es73alm8f0` at 18:50:30 UK. The catalogue now has six dated Discover 10 rooms and 14 legacy rooms. Both new editions have ten exact track IDs and ten distinct matched covers. Plastikman’s “Spastik” fills the Techno slot that needed an exact verified cover and recording.
+- The player has six reviewed YouTube matches for the new Techno edition and two for Reggae & Dub, plus exact Apple alternatives for all twenty selections. The existing YouTube, Spotify, and Apple priority applies. Official sources for the two new Reggae & Dub videos are Universal Music Group for “Night Nurse” and VP Records for “Bam Bam.” Full provider audio remains unverified.
+- Python and Node unit tests passed. All 33 Render browser checks passed with zero uncaught page errors. In an isolated browser using the live HTML and individually fetched artwork, all twenty cards matched and decoded at 390px and 1280px. The first Techno card opened YouTube and the first Reggae & Dub card opened Apple Music at both sizes.
+- Research commit `b3f6739` retains two Dubstep and six Trip-Hop & Downtempo cover matches, plus four exact native Apple matches logged by the release build. Native and chart lookup cursors are 216 and 360. Next finish the Tech House, Dubstep, and Trip-Hop & Downtempo editions with exact sources and stable IDs. The first scheduled Daily Dig result still needs verification after the 29 November 08:00 UK run.
+
 ### Playback preference updated at 18:06 UK
 
 - Default in-site player order is now exact YouTube recording, then Spotify, then Apple Music. Other verified providers remain available, and listeners can switch manually among matched sources. A search URL does not count as a YouTube recording.
