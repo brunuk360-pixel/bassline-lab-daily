@@ -18,9 +18,11 @@ const server=http.createServer((req,res)=>{
  const origin="http://127.0.0.1:"+server.address().port;
  chromium.setGraphicsMode=false;
  browser=await puppeteer.launch({executablePath:await chromium.executablePath(),args:[...chromium.args,"--disable-dev-shm-usage"],headless:true,defaultViewport:{width:390,height:844,isMobile:true,hasTouch:true,deviceScaleFactor:1}});
- const page=await browser.newPage();page.setDefaultTimeout(6000);await page.setRequestInterception(true);
+ let page;let runtimeErrors=0;
+ const makePage=async()=>{const page=await browser.newPage();page.setDefaultTimeout(6000);await page.setRequestInterception(true);
  page.on("request",r=>{const u=r.url();if(u.startsWith(origin+"/")||u.startsWith("data:")||u.startsWith("blob:")||u==="about:blank")r.continue().catch(()=>{});else if(r.resourceType()==="image"&&/^https:\/\/([a-z0-9-]+\.(?:mzstatic\.com|bcbits\.com|shopify\.com)|coverartarchive\.org|i\.scdn\.co|geo-static\.traxsource\.com|www\.beatstats\.com)\//.test(u)){r.respond({status:200,contentType:"image/jpeg",body:fs.readFileSync(path.join(root,"section-art","warehouse.jpg"))}).catch(()=>{})}else r.abort().catch(()=>{})});
- let runtimeErrors=0;page.on("pageerror",()=>runtimeErrors++);
+ page.on("pageerror",()=>runtimeErrors++);return page};
+ page=await makePage();
  await page.goto(origin+"/",{waitUntil:"domcontentloaded",timeout:15000});await page.waitForSelector("#app .night-home");
  const check=async(name,fn)=>{try{await fn();checks.push(name+" PASS")}catch(e){failures++;checks.push(name+" FAIL ("+(e.name==="AssertionError"?"assertion":"navigation/runtime")+")");console.log("QA diagnostic "+name+": "+String(e.message).slice(0,500));if(name.includes("Back and Forward")){const state=await page.evaluate(()=>({history:history.state?.sublevelNavigationV1,nav:document.querySelector(".bottom button.active")?.dataset.navLabel,room:document.querySelector(".roomhead h1")?.textContent,dialog:document.querySelector(".sl-discovery-dialog[open]")?.dataset.room})).catch(()=>null);console.log("SUBLEVEL_BACK_DIAGNOSTIC "+JSON.stringify(state))}}};
  const settle=()=>new Promise(r=>setTimeout(r,220));
@@ -457,6 +459,8 @@ const server=http.createServer((req,res)=>{
  await nav("Today");
  });
  await check("Mobile browser Back and Forward across discovery and native navigation",async()=>{
+ // Start on a fresh tab: prior player iframes and hundreds of route clicks can saturate Chromium session history.
+ await page.close();page=await makePage();
  await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true,deviceScaleFactor:1});await page.goto(origin+"/",{waitUntil:"domcontentloaded"});await page.waitForSelector("#app .night-home");await settle();
  const tapNamed=async(selector,fragment)=>{const found=await page.evaluate((selector,fragment)=>{const node=[...document.querySelectorAll(selector)].find(n=>n.textContent.trim().toLowerCase().includes(fragment.toLowerCase())&&n.getClientRects().length);if(!node)return false;node.setAttribute("data-qa-history-target","true");return true},selector,fragment);assert.ok(found,"Visible navigation control: "+fragment);await clickStable('[data-qa-history-target="true"]');await page.evaluate(()=>document.querySelectorAll('[data-qa-history-target]').forEach(n=>n.removeAttribute("data-qa-history-target")))};
  await nav("Today");await clickStable(".sl-d-entry");await page.waitForSelector('.sl-discovery-dialog[open][data-room="daily"]');
@@ -478,6 +482,8 @@ const server=http.createServer((req,res)=>{
  await tapNamed(".sl-library-tab","Playlists");await page.waitForFunction(()=>[...document.querySelectorAll(".sl-library-tab")].some(b=>b.textContent==="Playlists"&&b.getAttribute("aria-current")==="page"));
  await page.evaluate(()=>history.back());await page.waitForFunction(()=>[...document.querySelectorAll(".sl-library-tab")].some(b=>b.textContent==="Overview"&&b.getAttribute("aria-current")==="page"));
  await page.evaluate(()=>history.back());await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open);await settle();
+ // Also isolate native route history from the preceding overlay scenario, retaining all assertions.
+ await page.close();page=await makePage();await page.goto(origin+"/",{waitUntil:"domcontentloaded",timeout:15000});await page.waitForSelector("#app .night-home");await settle();
  const historyTrace=async label=>{await settle();console.log("SUBLEVEL_HISTORY_STEP "+JSON.stringify(await page.evaluate(label=>({label,length:history.length,state:history.state,nav:document.querySelector(".bottom button.active")?.dataset.navLabel,room:document.querySelector(".roomhead h1")?.textContent,chart:!!document.querySelector(".sl-chart-inline")}),label)))};
  await nav("Today");await historyTrace("home before native navigation");await nav("Genres");await page.waitForSelector("#app .genre");await historyTrace("genre directory");
  await page.evaluate(()=>{const norm=s=>(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");const card=[...document.querySelectorAll("#app .genre")].find(n=>norm(n.querySelector(".genre-name")?.textContent)==="drumbass");if(!card)throw Error("D&B card missing");card.setAttribute("data-qa-history-target","true")});await clickStable('[data-qa-history-target="true"]');await page.evaluate(()=>document.querySelectorAll('[data-qa-history-target]').forEach(n=>n.removeAttribute("data-qa-history-target")));
