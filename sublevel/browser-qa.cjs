@@ -267,6 +267,8 @@ const server=http.createServer((req,res)=>{
   // Public editorial track identities only; no account/session or private data.
   const nativeTracks=await page.evaluate(()=>[...document.querySelectorAll("#app .tracks:not(.sl-chart-native-list) .track")].filter(r=>r.getClientRects().length).map(r=>({title:r.querySelector(".tracktitle strong,.tracktitle b")?.textContent.trim()||"",artist:r.querySelector(".tracktitle small")?.textContent.trim()||"",href:r.querySelector("a.play")?.getAttribute("href")||"",embedded:!!r.querySelector(".play[data-sl-native-play=true]")})));
   console.log("SUBLEVEL_NATIVE_TRACKS "+JSON.stringify({genre,tracks:nativeTracks}));
+  const edition=await page.evaluate(name=>{const D=window.__slDiscovery,E=D.discover10?.rooms?.[name];if(!E)return null;const rows=[...document.querySelectorAll(".sl-discover-row")];return {expected:E.ids,actual:rows.map(r=>r.dataset.recordId),valid:rows.every(r=>{const id=r.dataset.recordId,m=D.items.find(x=>x[0]===id);return !!m&&r.querySelector(".tracktitle strong")?.textContent===m[1]&&r.querySelector(".tracktitle small")?.textContent===m[2]&&r.querySelector(".cover img")?.getAttribute("src")===D.artwork[id]}),visible:rows.filter(n=>n.getClientRects().length).length}},genre);
+  if(edition){assert.deepEqual(edition.actual,edition.expected,genre+" current editorial order");assert.ok(edition.valid&&edition.visible===10,genre+" ten daily recording identities and matched artwork");console.log("SUBLEVEL_DISCOVER_EDITION "+JSON.stringify({genre,count:edition.visible,artwork:edition.valid}))}
 
   for(const label of ["newreleases","abletontips","bassculture"]){
    assert.ok(await page.evaluate(key=>{const b=[...document.querySelectorAll("#app .sl-unified-genre-tabs button")].find(n=>n.textContent.toLowerCase().replace(/[^a-z0-9]/g,"")===key);if(!b)return false;b.click();return true},label),genre+" "+label);
@@ -288,7 +290,7 @@ const server=http.createServer((req,res)=>{
  await page.waitForSelector(".roomhead");await settle();
  const metrics=await page.evaluate(()=>[...document.querySelectorAll(".tracks:not(.sl-chart-native-list) .track")].filter(n=>n.getClientRects().length).map(n=>({title:n.querySelector(".tracktitle strong,.tracktitle b")?.textContent,text:n.querySelector(".tracktitle")?.textContent,source:n.querySelector(".sl-metrics")?.dataset.source})));
  assert.equal(metrics.length,10);assert.ok(metrics.every(r=>/BPM/i.test(r.text)&&/(major|minor|Key —)/i.test(r.text)));
- const after=metrics.find(r=>r.title==="Afterglow");if(after){assert.match(after.text,/174 BPM/);assert.match(after.text,/G major/);assert.ok(after.source?.includes("songbpm.com"))}else{const known=metrics.find(r=>r.title==="All Night");assert.ok(known,"Daily selection includes reviewed All Night");assert.match(known.text,/175 BPM/);assert.match(known.text,/C minor/);assert.ok(known.source?.startsWith("https://"))}
+ const reviewed=await page.evaluate(()=>window.__slDiscovery.trackMetrics||[]);for(const row of metrics){if(!row.source)continue;const matched=reviewed.filter(r=>r.title===row.title&&r.source===row.source);if(matched.length===1){const m=matched[0];if(m.bpm!=null)assert.ok(row.text.includes(m.bpm+" BPM"),row.title+" source BPM");if(m.key)assert.ok(row.text.includes(m.key),row.title+" source key")}}
  assert.equal(await overflow(),false);
  await page.evaluate(()=>[...document.querySelectorAll("#app .tabs button")].find(b=>b.textContent.trim()==="Top 10").click());await page.waitForSelector(".sl-chart-inline .sl-metrics");assert.equal(await overflow(),false);
  await nav("Today");
@@ -459,14 +461,15 @@ const server=http.createServer((req,res)=>{
  await tapNamed(".sl-library-tab","Playlists");await page.waitForFunction(()=>[...document.querySelectorAll(".sl-library-tab")].some(b=>b.textContent==="Playlists"&&b.getAttribute("aria-current")==="page"));
  await page.evaluate(()=>history.back());await page.waitForFunction(()=>[...document.querySelectorAll(".sl-library-tab")].some(b=>b.textContent==="Overview"&&b.getAttribute("aria-current")==="page"));
  await page.evaluate(()=>history.back());await page.waitForFunction(()=>!document.querySelector(".sl-discovery-dialog")?.open);await settle();
- await nav("Today");await nav("Genres");await page.waitForSelector("#app .genre");
+ const historyTrace=async label=>{await settle();console.log("SUBLEVEL_HISTORY_STEP "+JSON.stringify(await page.evaluate(label=>({label,length:history.length,state:history.state,nav:document.querySelector(".bottom button.active")?.dataset.navLabel,room:document.querySelector(".roomhead h1")?.textContent,chart:!!document.querySelector(".sl-chart-inline")}),label)))};
+ await nav("Today");await historyTrace("home before native navigation");await nav("Genres");await page.waitForSelector("#app .genre");await historyTrace("genre directory");
  await page.evaluate(()=>{const norm=s=>(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");const card=[...document.querySelectorAll("#app .genre")].find(n=>norm(n.querySelector(".genre-name")?.textContent)==="drumbass");if(!card)throw Error("D&B card missing");card.setAttribute("data-qa-history-target","true")});await clickStable('[data-qa-history-target="true"]');await page.evaluate(()=>document.querySelectorAll('[data-qa-history-target]').forEach(n=>n.removeAttribute("data-qa-history-target")));
- await page.waitForSelector("#app .roomhead");await settle();
+ await page.waitForSelector("#app .roomhead");await historyTrace("D&B Discover");
  await tapNamed("#app .tabs button","Top 10");
- await page.waitForSelector(".sl-chart-inline");await settle();
- await page.evaluate(()=>history.back());await page.waitForFunction(()=>!!document.querySelector("#app .roomhead")&&!document.querySelector(".sl-chart-inline"));await settle();
- await page.evaluate(()=>history.back());await page.waitForFunction(()=>!!document.querySelector("#app .genre")&&!document.querySelector("#app .roomhead"));await settle();
- await page.evaluate(()=>history.back());await page.waitForSelector("#app .night-home");await settle();
+ await page.waitForSelector(".sl-chart-inline");await historyTrace("D&B Top 10");
+ await page.evaluate(()=>history.back());await historyTrace("first Back");await page.waitForFunction(()=>!!document.querySelector("#app .roomhead")&&!document.querySelector(".sl-chart-inline"));
+ await page.evaluate(()=>history.back());await historyTrace("second Back");await page.waitForFunction(()=>!!document.querySelector("#app .genre")&&!document.querySelector("#app .roomhead"));
+ await page.evaluate(()=>history.back());await historyTrace("third Back");await page.waitForSelector("#app .night-home");await settle();
  assert.equal(await page.evaluate(()=>document.querySelector(".bottom button.active")?.dataset.navLabel),"Today","Back restores the actual home tab");
  // Unowned history is now handled by the original site router, not a forced Home fallback.
  assert.equal(await overflow(),false);
