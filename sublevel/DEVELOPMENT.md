@@ -7,6 +7,12 @@ The GitHub copy is authoritative; downloaded copies may become stale. If GitHub 
 
 ## Latest resume point — 28 November 2026, UK time
 
+### Daily Discover 10 refresh rule
+
+- Every core genre and active guest genre should receive ten new-to-the-room discoveries each UK day. Research a fresh external pool from artist and label release pages, official provider catalogues and specialist listings. Prefer recent releases, distinguish older discoveries from new releases, and use the existing catalogue and archives to check identities and exclude repeats.
+- Sample from the verified pool using the UK date and genre as a seed. All visitors get the same edition on a given day. Publish tracks, genuine matching covers and evidence together through the existing Discover 10 feed. Keep the existing cards and layout, preserve saved IDs and archive the previous edition intact. If a room has fewer than ten verified matches, retain its last verified edition and report the shortfall. Complete rooms can publish independently.
+- Updated the existing SUBLEVEL Daily Dig automation `6b0a02c5a8d88191a565fb632dc108fe` to prioritize this refresh, validate the feed and verify the live room dates, changed recordings and matching covers after deploying. The automation remains enabled at 08:00 Europe/London. Its next scheduled run is 29 November at 08:00 UK. A successful unattended run has yet to be verified.
+
 ### Techno and Reggae & Dub editions live at 18:50 UK
 
 - Release `0353b23f80aab478ced1820d95972b42d7670aa1` went live as Render deploy `dep-dc5i2os9v7es73alm8f0` at 18:50:30 UK. The catalogue now has six dated Discover 10 rooms and 14 legacy rooms. Both new editions have ten exact track IDs and ten distinct matched covers. Plastikman’s “Spastik” fills the Techno slot that needed an exact verified cover and recording.
