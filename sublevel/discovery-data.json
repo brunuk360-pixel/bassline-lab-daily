@@ -2673,6 +2673,14 @@
       "source": "https://www.youtube.com/watch?v=s-ua75beKHk",
       "evidence": "Chris Lake official artist channel, Black Book Records release",
       "checked": "2026-11-28"
+    },
+    {
+      "title": "Exhale",
+      "artist": "Amelie Lens",
+      "originalUrl": "https://music.youtube.com/search?q=Amelie%20Lens%20Exhale",
+      "source": "https://www.youtube.com/watch?v=EcyLmevUUXQ",
+      "evidence": "Lyase Recordings official label upload, 2016 debut EP",
+      "checked": "2026-11-28"
     }
   ],
   "dailyEditorial": {
@@ -5225,6 +5233,26 @@
       "key": "D major",
       "source": "https://www.beatport.com/track/exhale/7586204",
       "note": "Lyase Recordings original mix, 7:25",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "Energy Flash",
+      "artist": "Joey Beltram",
+      "bpm": 123,
+      "key": "A♭ major",
+      "source": "https://www.beatport.com/track/energy-flash/584794",
+      "note": "R&S original mix 5:50; 2023 remaster agrees",
+      "checked": "2026-11-28",
+      "method": "catalogue estimate"
+    },
+    {
+      "title": "The Bells",
+      "artist": "Jeff Mills",
+      "bpm": 138,
+      "key": "A minor",
+      "source": "https://www.beatport.com/track/the-bells/821823",
+      "note": "Purpose Maker original mix 4:52; Axis original listing agrees, not Festival Mix",
       "checked": "2026-11-28",
       "method": "catalogue estimate"
     }
