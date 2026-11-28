@@ -7,6 +7,12 @@ The GitHub copy is authoritative; downloaded copies may become stale. If GitHub 
 
 ## Latest resume point — 28 November 2026, UK time
 
+### All twenty core Discover 10 rooms live at 19:48 UK
+
+- Release `a24a3f97df0443be7b7f406b753cb37073a7de54` went live as Render deployment `dep-dc5itr8u01pc738u1q4g` at 19:48:12 UK. Dated editions for Rock, Indie & Alternative, Metal, Pop, and Afrobeats complete the twenty core rooms. The fifty new picks include twenty-one verified November releases from artist or label Bandcamp pages and Apple track records. The remaining picks are externally sourced catalogue discoveries with no asserted release date. The live manifest contains 200 distinct stable recording IDs, 200 distinct matched artwork URLs and a reviewed provider identity for every card. Existing IDs and the layout were preserved.
+- Added official YouTube matches for Tom Petty, Yeah Yeah Yeahs, Iron Maiden, Ariana Grande, and Burna Boy. Python and Node unit tests passed, and the release reported 33/33 browser checks with zero page errors. A separate isolated check matched and decoded all fifty actual source covers and opened the expected primary and sampled YouTube embed in each newly populated room at 390px and 1280px. One coordinate click on the second player launch timed out in the isolated Chromium run; the same control's click handler and YouTube embed passed on retry. Actual provider audio and physical-device behaviour remain unverified.
+- The next milestone is verifying the scheduled Daily Dig refresh on 29 November at 08:00 UK, including archive preservation when the next editions publish. The automation remains enabled with no completed run recorded before that time. The weekly guest-genre schedule begins Monday 30 November; choose two externally sourced genres with complete dated lists before publishing them. Build research cursors reached native 288 and chart 408 without new reviewed matches in this deployment.
+
 ### R&B, Soul, and Funk & Disco live at 19:34 UK
 
 - Release `809949e74b106fd9545956a57f027244675ac3bc` went live as Render deployment `dep-dc5inb0u01pc738tc7b0` at 19:34:24 UK. Fifteen of the twenty core genres now have dated Discover 10 editions. The three rooms add thirty externally sourced recording IDs and matching artwork, including thirteen verified November releases. Selection was seeded by UK date and genre, with November releases sampled before catalogue discoveries. Existing permanent recording identities, legacy room picks, and the Discover 10 layout were preserved.
