@@ -90,6 +90,13 @@ function wishAlert(){
  // No URL changes, no browser traps; the first entry remains the normal exit.
  const historyKey="sublevelNavigationV1",historySession=Date.now().toString(36)+Math.random().toString(36).slice(2);
  let restoringHistory=false,closingHistory=false;
+ // Count actual pushes rather than history.length: pushing after Back may
+ // discard Forward entries without increasing the length. During replay,
+ // suppress legacy router writes so a restored view cannot create a new entry.
+ const rawPush=history.pushState.bind(history),rawReplace=history.replaceState.bind(history);
+ let nativePushCount=0;
+ history.pushState=function(...args){if(restoringHistory)return;const result=rawPush(...args);nativePushCount++;return result};
+ history.replaceState=function(...args){if(restoringHistory)return;return rawReplace(...args)};
  const navNorm=s=>(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
  const readNative=()=>{
   const nav=document.querySelector(".bottom button.active")?.dataset.navLabel||"Today";
@@ -100,7 +107,7 @@ function wishAlert(){
  };
  const stateEntry=()=>{const s=history.state?.[historyKey];return s?.session===historySession?s:null};
  const saveEntry=(entry,replace=false)=>{
-  try{history[replace?"replaceState":"pushState"]({...history.state,[historyKey]:{session:historySession,...entry}},"");return true}catch{return false}
+  try{(replace?rawReplace:rawPush)({...history.state,[historyKey]:{session:historySession,...entry}},"");return true}catch{return false}
  };
  const sameNative=(a,b)=>a&&b&&a.nav===b.nav&&a.room===b.room&&a.tab===b.tab;
  const nativeEntry=()=>({native:readNative(),depth:0});
@@ -151,11 +158,11 @@ function wishAlert(){
   if(!control)return;
   const before=readNative(),ticket=++nativeTicket;
   if(!stateEntry()?.depth)saveEntry({native:before,depth:0},true);
-  const length=history.length,href=location.href,initial=history.state;
+  const pushes=nativePushCount;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(ticket!==nativeTicket||restoringHistory||closingHistory||dialog?.open)return;
    const after=readNative();if(sameNative(before,after))return;
-   const changed=history.length!==length||location.href!==href||JSON.stringify(history.state)!==JSON.stringify(initial);
+   const changed=nativePushCount!==pushes;
    saveEntry({native:after,depth:0},changed);
   }));
  }
