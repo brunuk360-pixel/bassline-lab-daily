@@ -1734,7 +1734,10 @@
         {
           "rank": 3,
           "artist": "Casey Club",
-          "title": "Mortified"
+          "title": "Mortified",
+          "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/78/b4/83/78b483fe-5964-dc57-a020-85e9ebc78e44/8721639101655.png/400x400bb.jpg",
+          "artSource": "https://music.apple.com/gb/album/mortified/6817833785?i=6817833786&uo=4",
+          "embedUrl": "https://music.apple.com/gb/album/mortified/6817833785?i=6817833786"
         },
         {
           "rank": 4,
@@ -2140,5 +2143,5 @@
       "Broader DJ-play category, not trip-hop-only; sample: 85 DJs and 77 sets."
     ]
   ],
-  "lookupCursor": 264
+  "lookupCursor": 276
 }
