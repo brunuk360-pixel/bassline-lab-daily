@@ -192,6 +192,23 @@ const server=http.createServer((req,res)=>{
  await clickTab("Top 10");await page.waitForSelector(".sl-chart-inline .sl-chart-native-row");assert.equal(await page.evaluate(()=>document.querySelectorAll(".sl-chart-inline").length),1);assert.equal(await overflow(),false);
  await nav("Today");assert.equal(await page.evaluate(()=>document.getElementById("app").hasAttribute("data-sl-chart-mode")),false,"No chart state leaks to home");
  });
+ await check("Dated Discover 10 matches permanent cover identities and rotates without stale artwork",async()=>{
+ const has=await page.evaluate(()=>!!window.__slDiscovery.discover10?.rooms?.["Drum & Bass"]);
+ if(!has){console.log("No populated daily edition; skipping actual rotation audit");return}
+ await nav("Today");await nav("Genres");
+ assert.ok(await page.evaluate(()=>{const card=[...document.querySelectorAll("#app .genre")].find(n=>/drum.*bass/i.test(n.querySelector(".genre-name")?.textContent));if(!card)return false;card.click();return true}));
+ await page.waitForSelector(".sl-discover-daily");
+ const audit=()=>page.evaluate(()=>{const D=window.__slDiscovery,E=D.discover10.rooms["Drum & Bass"];const rows=[...document.querySelectorAll(".sl-discover-row")];return {ids:rows.map(r=>r.dataset.recordId),expected:E.ids,valid:rows.every(r=>{const id=r.dataset.recordId,m=D.items.find(x=>x[0]===id),img=r.querySelector(".cover img");return !!m&&r.querySelector(".tracktitle strong").textContent===m[1]&&r.querySelector(".tracktitle small").textContent===m[2]&&img?.getAttribute("src")===D.artwork[id]}),date:document.querySelector(".sl-discover-date")?.textContent,stamp:E.date,visible:[...document.querySelectorAll("#app .track")].filter(n=>n.getClientRects().length).length}});
+ let a=await audit();assert.deepEqual(a.ids,a.expected);assert.ok(a.valid&&a.date.includes(a.stamp));assert.equal(a.visible,10);
+ const clickTab=async key=>{await page.evaluate(key=>[...document.querySelectorAll("#app .tabs button")].find(b=>b.textContent.toLowerCase().replace(/[^a-z0-9]/g,"")===key).click(),key);await settle()};
+ await clickStable(".sl-discover-row .play[data-sl-native-play=true]");await page.waitForSelector(".sl-player iframe");await clickStable('.sl-player button[aria-label="Stop and close player"]');
+ await clickStable(".sl-discover-row .expandarrow");assert.ok(await page.$(".sl-discover-row .sl-discover-detail:not([hidden])"));
+ // Rotate the actual feed in this isolated browser only, then restore it.
+ await page.evaluate(()=>{window.__slDiscovery.discover10.rooms["Drum & Bass"].ids.reverse()});
+ try{await clickTab("top10");await clickTab("discover10");a=await audit();assert.deepEqual(a.ids,a.expected);assert.ok(a.valid,"Reordered recordings retain their own covers");assert.equal(a.visible,10)}
+ finally{await page.evaluate(()=>window.__slDiscovery.discover10.rooms["Drum & Bass"].ids.reverse());await clickTab("top10");await clickTab("discover10")}
+ assert.equal(await overflow(),false);await nav("Today")
+ });
  await check("House, Techno and Garage native chart rooms",async()=>{
  for(const genre of ["House","Techno","UK Garage"]){
   await nav("Today");await nav("Genres");
@@ -248,7 +265,7 @@ const server=http.createServer((req,res)=>{
   reports.push({genre,labels,banner});
   console.log("SUBLEVEL_GENRE_BANNER "+JSON.stringify({genre,...banner}));
   // Public editorial track identities only; no account/session or private data.
-  const nativeTracks=await page.evaluate(()=>[...document.querySelectorAll("#app .tracks:not(.sl-chart-native-list) .track")].filter(r=>r.getClientRects().length).map(r=>({title:r.querySelector(".tracktitle strong,.tracktitle b")?.textContent.trim()||"",artist:r.querySelector(".tracktitle small")?.textContent.trim()||"",href:r.querySelector("a.play")?.getAttribute("href")||"",embedded:!!r.querySelector("a.play[data-sl-native-play=true]")})));
+  const nativeTracks=await page.evaluate(()=>[...document.querySelectorAll("#app .tracks:not(.sl-chart-native-list) .track")].filter(r=>r.getClientRects().length).map(r=>({title:r.querySelector(".tracktitle strong,.tracktitle b")?.textContent.trim()||"",artist:r.querySelector(".tracktitle small")?.textContent.trim()||"",href:r.querySelector("a.play")?.getAttribute("href")||"",embedded:!!r.querySelector(".play[data-sl-native-play=true]")})));
   console.log("SUBLEVEL_NATIVE_TRACKS "+JSON.stringify({genre,tracks:nativeTracks}));
 
   for(const label of ["newreleases","abletontips","bassculture"]){
@@ -271,7 +288,7 @@ const server=http.createServer((req,res)=>{
  await page.waitForSelector(".roomhead");await settle();
  const metrics=await page.evaluate(()=>[...document.querySelectorAll(".tracks:not(.sl-chart-native-list) .track")].filter(n=>n.getClientRects().length).map(n=>({title:n.querySelector(".tracktitle strong,.tracktitle b")?.textContent,text:n.querySelector(".tracktitle")?.textContent,source:n.querySelector(".sl-metrics")?.dataset.source})));
  assert.equal(metrics.length,10);assert.ok(metrics.every(r=>/BPM/i.test(r.text)&&/(major|minor|Key —)/i.test(r.text)));
- const after=metrics.find(r=>r.title==="Afterglow");assert.match(after.text,/174 BPM/);assert.match(after.text,/G major/);assert.ok(after.source?.includes("songbpm.com"));
+ const after=metrics.find(r=>r.title==="Afterglow");if(after){assert.match(after.text,/174 BPM/);assert.match(after.text,/G major/);assert.ok(after.source?.includes("songbpm.com"))}else{const known=metrics.find(r=>r.title==="All Night");assert.ok(known,"Daily selection includes reviewed All Night");assert.match(known.text,/175 BPM/);assert.match(known.text,/C minor/);assert.ok(known.source?.startsWith("https://"))}
  assert.equal(await overflow(),false);
  await page.evaluate(()=>[...document.querySelectorAll("#app .tabs button")].find(b=>b.textContent.trim()==="Top 10").click());await page.waitForSelector(".sl-chart-inline .sl-metrics");assert.equal(await overflow(),false);
  await nav("Today");
@@ -282,10 +299,10 @@ const server=http.createServer((req,res)=>{
   await nav("Today");await nav("Genres");
   assert.ok(await page.evaluate(name=>{const norm=s=>(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");const card=[...document.querySelectorAll("#app .genre")].find(n=>norm(n.querySelector(".genre-name")?.textContent)===norm(name));if(!card)return false;card.click();return true},genre));
   await page.waitForSelector("#app .roomhead");await settle();
-  const info=await page.evaluate(()=>{const rows=[...document.querySelectorAll("#app .tracks:not(.sl-chart-native-list) .track")].filter(r=>r.getClientRects().length);const marked=rows.filter(r=>r.querySelector("a.play[data-sl-native-play=true]"));return {total:rows.length,embedded:marked.length,first:marked[0]?.querySelector(".tracktitle strong,.tracktitle b")?.textContent.trim(),valid:marked.every(r=>r.querySelector("a.play").href.startsWith("https://"))}});
+  const info=await page.evaluate(()=>{const rows=[...document.querySelectorAll("#app .tracks:not(.sl-chart-native-list) .track")].filter(r=>r.getClientRects().length);const marked=rows.filter(r=>r.querySelector(".play[data-sl-native-play=true]"));return {total:rows.length,embedded:marked.length,first:marked[0]?.querySelector(".tracktitle strong,.tracktitle b")?.textContent.trim(),valid:marked.every(r=>{const b=r.querySelector(".play[data-sl-native-play=true]");return b.tagName==="BUTTON"||b.href.startsWith("https://")})}});
   assert.ok(info.total>0&&info.valid,genre+" native rows");assert.ok(info.embedded>=minimums[genre],genre+" minimum verified playback coverage: "+JSON.stringify(info));coverage.push({genre,...info});
   if(info.embedded){
-   const url=page.url();const selector="#app .tracks:not(.sl-chart-native-list) a.play[data-sl-native-play=true]";
+   const url=page.url();const selector="#app .tracks:not(.sl-chart-native-list) .play[data-sl-native-play=true]";
    await page.waitForSelector(selector,{visible:true});
    const hit=await page.$eval(selector,n=>{n.scrollIntoView({block:"center",inline:"center",behavior:"instant"});const r=n.getBoundingClientRect(),target=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return {title:n.getAttribute("aria-label"),hit:target===n||n.contains(target),target:target?.className?.toString()}});
    console.log("SUBLEVEL_NATIVE_CLICK "+JSON.stringify({genre,...hit}));assert.ok(hit.hit,genre+" native play control not obscured: "+JSON.stringify(hit));
