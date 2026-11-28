@@ -1039,6 +1039,106 @@
       "Discovery track",
       "https://music.apple.com/gb/album/play-all-night-extended-mix/6822891693?i=6822891700",
       "Finish the selection with an extended club mix; listen for the transition points."
+    ],
+    [
+      "discover-apple-6822410222",
+      "Repeaty",
+      "Sammy Virji",
+      "",
+      "UK Garage",
+      "Discovery track",
+      "https://music.apple.com/gb/album/repeaty/6822410220?i=6822410222",
+      "Start with a recent DJ-set favourite."
+    ],
+    [
+      "discover-apple-6809710069",
+      "Turn Up The Music",
+      "Jeremy Sylvester",
+      "",
+      "UK Garage",
+      "Discovery track",
+      "https://music.apple.com/gb/album/turn-up-the-music/6809710067?i=6809710069",
+      "Explore Jeremy Sylvester's garage catalogue."
+    ],
+    [
+      "discover-apple-1491744752",
+      "Flowers (Sunship Remix)",
+      "Sweet Female Attitude",
+      "",
+      "UK Garage",
+      "Discovery track",
+      "https://music.apple.com/gb/album/flowers-sunship-remix/1491744726?i=1491744752",
+      "Revisit a classic UK garage remix alongside newer selections."
+    ],
+    [
+      "discover-apple-6798772424",
+      "Nectar",
+      "Main Phase & TSVI",
+      "",
+      "UK Garage",
+      "Discovery track",
+      "https://music.apple.com/gb/album/nectar/6798772202?i=6798772424",
+      "Explore the collaboration between Main Phase and TSVI."
+    ],
+    [
+      "discover-apple-6828005464",
+      "Into The Heat (TshegoTMM & Vencer Cafe Garage Remix)",
+      "Tracksuit Society",
+      "",
+      "UK Garage",
+      "Discovery track",
+      "https://music.apple.com/gb/album/into-the-heat-tshegotmm-vencer-cafe-garage-remix/6828005461?i=6828005464",
+      "Compare a garage remix with the original release."
+    ],
+    [
+      "discover-apple-1814574286",
+      "Cops & Robbers",
+      "Sammy Virji & Skepta",
+      "",
+      "UK Garage",
+      "Discovery track",
+      "https://music.apple.com/gb/album/cops-robbers/1814574193?i=1814574286",
+      "Connect contemporary UK garage with grime through Skepta's collaboration."
+    ],
+    [
+      "discover-apple-1821038075",
+      "Business",
+      "Fold & Cu.Rve",
+      "",
+      "UK Garage",
+      "Discovery track",
+      "https://music.apple.com/gb/album/business/1821037825?i=1821038075",
+      "A pick from the latest available DJ-play snapshot."
+    ],
+    [
+      "discover-apple-6831409138",
+      "Love Somebody Else (Extended Mix)",
+      "LOSTBOYJAY, Joi Cardwell",
+      "",
+      "UK Garage",
+      "Discovery track",
+      "https://music.apple.com/gb/album/love-somebody-else-extended-mix/6831409135?i=6831409138",
+      "An extended mix from the retailer garage chart."
+    ],
+    [
+      "discover-apple-1824440663",
+      "Back 2 Front",
+      "Lemtom",
+      "",
+      "UK Garage",
+      "Discovery track",
+      "https://music.apple.com/gb/album/back-2-front/1824440620?i=1824440663",
+      "Another recent DJ-set selection to explore."
+    ],
+    [
+      "discover-apple-6825286635",
+      "Walls",
+      "City Soul Project, Roland Nights",
+      "",
+      "UK Garage",
+      "Discovery track",
+      "https://music.apple.com/gb/album/walls/6825286343?i=6825286635",
+      "Discover the City Soul Project and Roland Nights collaboration."
     ]
   ],
   "profiles": [
@@ -2024,6 +2124,106 @@
       "source": "https://music.apple.com/gb/album/play-all-night-extended-mix/6822891693?i=6822891700",
       "checked": "2026-11-28",
       "evidence": "https://music.apple.com/gb/album/play-all-night-extended-mix/6822891693?i=6822891700&uo=4"
+    },
+    "discover-apple-6822410222": {
+      "title": "Repeaty",
+      "artist": "Sammy Virji",
+      "provider": "apple",
+      "kind": "track",
+      "id": "6822410222",
+      "source": "https://music.apple.com/gb/album/repeaty/6822410220?i=6822410222",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/repeaty/6822410220?i=6822410222&uo=4"
+    },
+    "discover-apple-6809710069": {
+      "title": "Turn Up The Music",
+      "artist": "Jeremy Sylvester",
+      "provider": "apple",
+      "kind": "track",
+      "id": "6809710069",
+      "source": "https://music.apple.com/gb/album/turn-up-the-music/6809710067?i=6809710069",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/turn-up-the-music/6809710067?i=6809710069&uo=4"
+    },
+    "discover-apple-1491744752": {
+      "title": "Flowers (Sunship Remix)",
+      "artist": "Sweet Female Attitude",
+      "provider": "apple",
+      "kind": "track",
+      "id": "1491744752",
+      "source": "https://music.apple.com/gb/album/flowers-sunship-remix/1491744726?i=1491744752",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/flowers-sunship-remix/1491744726?i=1491744752&uo=4"
+    },
+    "discover-apple-6798772424": {
+      "title": "Nectar",
+      "artist": "Main Phase & TSVI",
+      "provider": "apple",
+      "kind": "track",
+      "id": "6798772424",
+      "source": "https://music.apple.com/gb/album/nectar/6798772202?i=6798772424",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/nectar/6798772202?i=6798772424&uo=4"
+    },
+    "discover-apple-6828005464": {
+      "title": "Into The Heat (TshegoTMM & Vencer Cafe Garage Remix)",
+      "artist": "Tracksuit Society",
+      "provider": "apple",
+      "kind": "track",
+      "id": "6828005464",
+      "source": "https://music.apple.com/gb/album/into-the-heat-tshegotmm-vencer-cafe-garage-remix/6828005461?i=6828005464",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/into-the-heat-tshegotmm-vencer-cafe-garage-remix/6828005461?i=6828005464&uo=4"
+    },
+    "discover-apple-1814574286": {
+      "title": "Cops & Robbers",
+      "artist": "Sammy Virji & Skepta",
+      "provider": "apple",
+      "kind": "track",
+      "id": "1814574286",
+      "source": "https://music.apple.com/gb/album/cops-robbers/1814574193?i=1814574286",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/cops-robbers/1814574193?i=1814574286&uo=4"
+    },
+    "discover-apple-1821038075": {
+      "title": "Business",
+      "artist": "Fold & Cu.Rve",
+      "provider": "apple",
+      "kind": "track",
+      "id": "1821038075",
+      "source": "https://music.apple.com/gb/album/business/1821037825?i=1821038075",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/business/1821037825?i=1821038075&uo=4"
+    },
+    "discover-apple-6831409138": {
+      "title": "Love Somebody Else (Extended Mix)",
+      "artist": "LOSTBOYJAY, Joi Cardwell",
+      "provider": "apple",
+      "kind": "track",
+      "id": "6831409138",
+      "source": "https://music.apple.com/gb/album/love-somebody-else-extended-mix/6831409135?i=6831409138",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/love-somebody-else-extended-mix/6831409135?i=6831409138&uo=4"
+    },
+    "discover-apple-1824440663": {
+      "title": "Back 2 Front",
+      "artist": "Lemtom",
+      "provider": "apple",
+      "kind": "track",
+      "id": "1824440663",
+      "source": "https://music.apple.com/gb/album/back-2-front/1824440620?i=1824440663",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/back-2-front/1824440620?i=1824440663&uo=4"
+    },
+    "discover-apple-6825286635": {
+      "title": "Walls",
+      "artist": "City Soul Project, Roland Nights",
+      "provider": "apple",
+      "kind": "track",
+      "id": "6825286635",
+      "source": "https://music.apple.com/gb/album/walls/6825286343?i=6825286635",
+      "checked": "2026-11-28",
+      "evidence": "https://music.apple.com/gb/album/walls/6825286343?i=6825286635&uo=4"
     }
   },
   "reviewedArtwork": {
@@ -2474,6 +2674,96 @@
       "source": "https://music.apple.com/gb/album/play-all-night-extended-mix/6822891693?i=6822891700&uo=4",
       "checked": "2026-11-28",
       "evidence": "Previously reviewed exact track catalogue and release artwork from house source."
+    },
+    "discover-apple-6822410222": {
+      "title": "Repeaty",
+      "artist": "Sammy Virji",
+      "releaseUrl": "https://music.apple.com/gb/album/repeaty/6822410220?i=6822410222",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/3f/24/1e3f24a4-ebc1-4b06-d365-0f0dcf09bcc8/18064.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/repeaty/6822410220?i=6822410222&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact cover and track identity; editorial selection from https://playednext.com/classements/uk-garage/2026-s47"
+    },
+    "discover-apple-6809710069": {
+      "title": "Turn Up The Music",
+      "artist": "Jeremy Sylvester",
+      "releaseUrl": "https://music.apple.com/gb/album/turn-up-the-music/6809710067?i=6809710069",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/87/fe/ee/87feee89-4b16-1dc2-6e4a-7a4130491a22/cover.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/turn-up-the-music/6809710067?i=6809710069&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact cover and track identity; editorial selection from https://www.traxsource.com/genre/29/garage"
+    },
+    "discover-apple-1491744752": {
+      "title": "Flowers (Sunship Remix)",
+      "artist": "Sweet Female Attitude",
+      "releaseUrl": "https://music.apple.com/gb/album/flowers-sunship-remix/1491744726?i=1491744752",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b5/24/f7/b524f78e-4a70-52e0-f272-b5223317a767/15UMGIM38378.rgb.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/flowers-sunship-remix/1491744726?i=1491744752&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact cover and track identity; editorial selection from https://playednext.com/classements/uk-garage/2026-s47"
+    },
+    "discover-apple-6798772424": {
+      "title": "Nectar",
+      "artist": "Main Phase & TSVI",
+      "releaseUrl": "https://music.apple.com/gb/album/nectar/6798772202?i=6798772424",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b3/57/5e/b3575e76-799b-e913-28db-65b5c9176cb4/885288040111.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/nectar/6798772202?i=6798772424&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact cover and track identity; editorial selection from https://playednext.com/classements/uk-garage/2026-s47"
+    },
+    "discover-apple-6828005464": {
+      "title": "Into The Heat (TshegoTMM & Vencer Cafe Garage Remix)",
+      "artist": "Tracksuit Society",
+      "releaseUrl": "https://music.apple.com/gb/album/into-the-heat-tshegotmm-vencer-cafe-garage-remix/6828005461?i=6828005464",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a8/d9/3f/a8d93f7d-83c2-09ac-b36c-19667ec815f5/cover.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/into-the-heat-tshegotmm-vencer-cafe-garage-remix/6828005461?i=6828005464&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact cover and track identity; editorial selection from https://www.traxsource.com/genre/29/garage"
+    },
+    "discover-apple-1814574286": {
+      "title": "Cops & Robbers",
+      "artist": "Sammy Virji & Skepta",
+      "releaseUrl": "https://music.apple.com/gb/album/cops-robbers/1814574193?i=1814574286",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/86/00/65/8600654e-2c65-0bf1-879d-f14e226a1d4f/25UMGIM69812.rgb.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/cops-robbers/1814574193?i=1814574286&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact cover and track identity; editorial selection from https://playednext.com/classements/uk-garage/2026-s47"
+    },
+    "discover-apple-1821038075": {
+      "title": "Business",
+      "artist": "Fold & Cu.Rve",
+      "releaseUrl": "https://music.apple.com/gb/album/business/1821037825?i=1821038075",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/42/0f/f3/420ff356-524c-4168-650b-40c6aa56b50f/cover.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/business/1821037825?i=1821038075&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact cover and track identity; editorial selection from https://playednext.com/classements/uk-garage/2026-s47"
+    },
+    "discover-apple-6831409138": {
+      "title": "Love Somebody Else (Extended Mix)",
+      "artist": "LOSTBOYJAY, Joi Cardwell",
+      "releaseUrl": "https://music.apple.com/gb/album/love-somebody-else-extended-mix/6831409135?i=6831409138",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/db/b1/8d/dbb18d26-3c83-82ad-c9b0-438628ce5190/826194725891.png/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/love-somebody-else-extended-mix/6831409135?i=6831409138&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact cover and track identity; editorial selection from https://www.traxsource.com/genre/29/garage"
+    },
+    "discover-apple-1824440663": {
+      "title": "Back 2 Front",
+      "artist": "Lemtom",
+      "releaseUrl": "https://music.apple.com/gb/album/back-2-front/1824440620?i=1824440663",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/24/31/192431ee-b2d9-f36f-cb4c-cbd232adc151/199538174533.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/back-2-front/1824440620?i=1824440663&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact cover and track identity; editorial selection from https://playednext.com/classements/uk-garage/2026-s47"
+    },
+    "discover-apple-6825286635": {
+      "title": "Walls",
+      "artist": "City Soul Project, Roland Nights",
+      "releaseUrl": "https://music.apple.com/gb/album/walls/6825286343?i=6825286635",
+      "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a5/e6/c1/a5e6c17e-8435-75c7-175f-e5f037338b6c/cover.jpg/400x400bb.jpg",
+      "source": "https://music.apple.com/gb/album/walls/6825286343?i=6825286635&uo=4",
+      "checked": "2026-11-28",
+      "evidence": "Previously reviewed exact cover and track identity; editorial selection from https://www.traxsource.com/genre/29/garage"
     }
   },
   "releaseFacts": {
@@ -2779,6 +3069,13 @@
       "source": "https://www.youtube.com/watch?v=NJ74qcCzTWw",
       "checked": "2026-11-28",
       "evidence": "Previously reviewed exact chart video source; https://www.traxsource.com/track/15048845/echoes-of-us-original-mix"
+    },
+    "discover-apple-1491744752": {
+      "title": "Flowers (Sunship Remix)",
+      "artist": "Sweet Female Attitude",
+      "source": "https://www.youtube.com/watch?v=z95GDkzjezY",
+      "evidence": "Exact label-distributed YouTube recording; reviewed 2026-11-28",
+      "checked": "2026-11-28"
     }
   },
   "reviewedNativeEmbeds": [
@@ -5802,6 +6099,21 @@
           "discover-apple-6822806588",
           "discover-apple-6812243583",
           "discover-apple-6822891700"
+        ]
+      },
+      "UK Garage": {
+        "date": "2026-11-28",
+        "ids": [
+          "discover-apple-6822410222",
+          "discover-apple-6809710069",
+          "discover-apple-1491744752",
+          "discover-apple-6798772424",
+          "discover-apple-6828005464",
+          "discover-apple-1814574286",
+          "discover-apple-1821038075",
+          "discover-apple-6831409138",
+          "discover-apple-1824440663",
+          "discover-apple-6825286635"
         ]
       }
     },
