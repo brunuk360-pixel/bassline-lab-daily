@@ -5326,5 +5326,9 @@
       "checked": "2026-11-28",
       "method": "catalogue estimate"
     }
-  ]
+  ],
+  "discover10": {
+    "version": 1,
+    "rooms": {}
+  }
 }
