@@ -433,6 +433,7 @@ const server=http.createServer((req,res)=>{
  await page.evaluate(()=>{const c=window.__slCharts.charts.find(x=>x.id==="dj-ukg"),r=c.rows.find(r=>r.title==="Flowers (Sunship Remix)");window.SUBLEVELPlayer.play({id:"chart:"+c.id+":"+r.title+":"+r.artist,title:r.title,artist:r.artist,url:r.embedUrl,embedUrl:r.embedUrl,alternateEmbedUrl:r.alternateEmbedUrl})});
  await page.waitForSelector(".sl-player iframe");
  assert.match(await page.$eval(".sl-player iframe",n=>n.src),/youtube-nocookie\.com\/embed\/z95GDkzjezY/);
+ assert.equal(await page.$eval(".sl-player iframe",n=>new URL(n.src).searchParams.get("autoplay")),"1");
  const original=page.url();await page.evaluate(()=>[...document.querySelectorAll(".sl-p-provider")].find(b=>b.textContent==="Apple Music").click());
  assert.match(await page.$eval(".sl-player iframe",n=>n.src),/embed\.music\.apple\.com\//);
  assert.equal(page.url(),original);assert.equal(await page.$eval(".sl-p-provider[aria-pressed=true]",n=>n.textContent),"Apple Music");
@@ -455,7 +456,7 @@ const server=http.createServer((req,res)=>{
  assert.deepEqual(await page.evaluate(()=>({url:location.href,length:history.length})),entry,"Browser close action preserves route and history");
  assert.equal(await page.evaluate(()=>window.__qaPlayerFrame===document.querySelector(".sl-player iframe")),true,"Minimizing preserves the same iframe");
  await page.click('.sl-player button[aria-label="Expand player"]');
- await page.click(".sl-p-queue summary");await page.click(".sl-p-options button:nth-child(2)");assert.equal(await page.$eval(".sl-p-options button:nth-child(2)",b=>b.getAttribute("aria-pressed")),"true");await page.click(".sl-p-options button:first-child");await page.click(".sl-p-queue summary");await page.click('.sl-player button[aria-label="Next selection"]');assert.notEqual(await page.$eval(".sl-player iframe",f=>f.src),src);
+ await page.click(".sl-p-queue summary");await page.click(".sl-p-options button:nth-child(2)");assert.equal(await page.$eval(".sl-p-options button:nth-child(2)",b=>b.getAttribute("aria-pressed")),"true");await page.click(".sl-p-options button:first-child");await page.click(".sl-p-queue summary");await page.click('.sl-player button[aria-label="Next selection"]');await page.waitForSelector(".sl-player iframe");assert.notEqual(await page.$eval(".sl-player iframe",f=>f.src),src);
  await page.click('.sl-player button[aria-label="Stop and close player"]');assert.equal(await page.$(".sl-player iframe"),null);
  });
  await check("Persistent player queue editing preserves active iframe",async()=>{

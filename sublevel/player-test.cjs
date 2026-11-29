@@ -2,6 +2,9 @@
 const a=require("node:assert/strict"),P=require("./player.js");
 a.match(P.frame(P.fromURL("https://soundcloud.com/artist/track")).src,/^https:\/\/w\.soundcloud\.com\/player\//);
 a.equal(P.frame(P.fromURL("https://youtu.be/ZYCm2cUjU7Y")).src,"https://www.youtube-nocookie.com/embed/ZYCm2cUjU7Y?playsinline=1");
+a.equal(new URL(P.frame(P.fromURL("https://youtu.be/ZYCm2cUjU7Y"),true).src).searchParams.get("autoplay"),"1");
+a.equal(new URL(P.frame(P.fromURL("https://soundcloud.com/artist/track"),true).src).searchParams.get("auto_play"),"true");
+a.equal(new URL(P.frame(P.fromURL("https://soundcloud.com/artist/track")).src).searchParams.get("auto_play"),"false");
 a.match(P.frame(P.fromURL("https://open.spotify.com/track/2ZWmmrWUgDBcPSLihBMvhg")).src,/^https:\/\/open.spotify.com\/embed\/track\//);
 a.match(P.frame({provider:"bandcamp",kind:"album",id:"12345"}).src,/^https:\/\/bandcamp.com\/EmbeddedPlayer\/album=12345\//);
 for(const url of ["javascript:alert(1)","https://soundcloud.com.evil.test/a/b","https://open.spotify.com/search/test","https://youtube.com/watch?v=bad","https://user@soundcloud.com/a/b","http://soundcloud.com/a/b","https://soundcloud.com:123/a/b"])a.equal(P.fromURL(url),null);
