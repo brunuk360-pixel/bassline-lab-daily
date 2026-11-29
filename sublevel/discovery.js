@@ -146,6 +146,7 @@ function wishAlert(){
   if(stack.length){const p=stack.pop();queue=p.queue||[];position=p.position||0;render(p.mode,p.arg);dialog.scrollTop=p.scroll||0}else dialog.close()
  }
  function closeRooms(dest=null){
+  window.SUBLEVELPlayer?.minimize();
   pendingNav=dest;const depth=stateEntry()?.depth||0;
   if(depth){closingHistory=true;history.go(-depth)}else dialog.close()
  }
@@ -160,6 +161,7 @@ function wishAlert(){
   if(!target||target.closest("a, .sl-player, .sl-metrics"))return;
   const control=target.closest(".bottom button, #app .genre, #app .tabs button");
   if(!control)return;
+  window.SUBLEVELPlayer?.minimize();
   const before=readNative(),ticket=++nativeTicket;
   if(!stateEntry()?.depth)saveEntry({native:before,depth:0},true);
   const pushes=nativePushCount,hash=location.hash;
@@ -177,6 +179,7 @@ function wishAlert(){
   // native/discovery states, before the legacy shell can force its own route.
   if(!entry&&!wasOpen&&!closingHistory)return;
   if(entry)event.stopImmediatePropagation();
+  window.SUBLEVELPlayer?.minimize();
   ++nativeTicket;
   restoringHistory=true;
   try{
@@ -702,7 +705,7 @@ function open(mode="hub"){if(!dialog){dialog=create("dialog","sl-discovery-dialo
  const nav=create("nav","sl-d-screen-nav");nav.setAttribute("aria-label","Discovery navigation");
  const go=name=>closeRooms(name);
  nav.append(button("⌂ Home",()=>go("Today"),"sl-d-nav-button"),button("Explore",()=>show("hub"),"sl-d-nav-button"),button("Library",()=>show("journey"),"sl-d-nav-button"),button("Genres",()=>go("Genres"),"sl-d-nav-button"));
- bar.append(nav);content=create("main","sl-d-content");notice=create("div","sl-d-notice");notice.setAttribute("role","status");dialog.append(bar,content,notice);document.body.append(dialog);dialog.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();goBack()}});dialog.addEventListener("close",()=>{app.inert=false;document.querySelector(".bottom")?.removeAttribute("inert");document.body.classList.remove("sl-discovery-lock");stack=[];current=null;const dest=pendingNav;pendingNav=null;if(dest){const target=Array.from(document.querySelectorAll(".bottom button")).find(b=>b.dataset.navLabel===dest);if(target){target.click();window.scrollTo(0,0);target.focus();return}}lastFocus?.focus?.({preventScroll:true})})}
+ bar.append(nav);content=create("main","sl-d-content");notice=create("div","sl-d-notice");notice.setAttribute("role","status");dialog.append(bar,content,notice);document.body.append(dialog);dialog.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();if(!window.SUBLEVELPlayer?.minimize())goBack()}});dialog.addEventListener("close",()=>{app.inert=false;document.querySelector(".bottom")?.removeAttribute("inert");document.body.classList.remove("sl-discovery-lock");stack=[];current=null;const dest=pendingNav;pendingNav=null;if(dest){const target=Array.from(document.querySelectorAll(".bottom button")).find(b=>b.dataset.navLabel===dest);if(target){target.click();window.scrollTo(0,0);target.focus();return}}lastFocus?.focus?.({preventScroll:true})})}
  if(!dialog.open){lastFocus=document.activeElement;stack=[];current=null;document.body.classList.add("sl-discovery-lock");try{dialog.show();app.inert=true;document.querySelector(".bottom")?.setAttribute("inert","");back.focus()}catch{document.body.classList.remove("sl-discovery-lock");return}}show(mode)}
 function mount(){const home=app.querySelector(".night-home"),explore=app.querySelector(".xgrid");if(home&&!home.querySelector(".sl-d-entry")){const b=button("",()=>open("daily"),"sl-d-entry");const picks=daily(),photo=create("img","sl-d-dig-image");photo.alt="";photo.decoding="async";photo.src="section-art/daily-dig.jpg";photo.dataset.artKind="scene";photo.addEventListener("error",()=>{if(!photo.dataset.fallback){photo.dataset.fallback="true";photo.src="section-art/warehouse.jpg"}else photo.hidden=true});const copy=create("span","sl-d-dig-copy");copy.append(create("span","sl-d-kicker","SUBLEVEL / DAILY DISCOVERY"),create("strong",null,"The Daily Dig"),create("small",null,picks.length+" records · "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Europe/London"})),create("span","sl-d-dig-cta","Explore today’s selection →"));b.append(photo,copy);const lead=home.querySelector(".stream-listen");if(lead)lead.after(b);else home.append(b)}
  if(home&&!home.querySelector(".sl-d-playable-entry")&&window.SUBLEVELPlayer){const count=records.filter(r=>window.SUBLEVELPlayer.available(r)).length;if(count){const b=button("Listen here · "+count+" releases →",()=>open("playable"),"sl-d-button sl-d-playable-entry");const dailyEntry=home.querySelector(".sl-d-entry");if(dailyEntry)dailyEntry.after(b);else home.append(b)}}

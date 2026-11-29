@@ -73,7 +73,7 @@ function choices(r){
 }
 function source(r){return choices(r)[0]||null}
 function available(r){return !!frame(source(r))}
-let items=[],index=-1,panel,host,title,meta,previous,next,original,queueList,queueDetails,notice,compactButton,playableButton,providerButtons,providerLink,activeID=null,activeProvider=null,playableOnly=false,compact=false;
+let items=[],index=-1,panel,host,title,meta,previous,next,original,queueList,queueDetails,notice,compactButton,playableButton,providerButtons,providerLink,activeID=null,activeProvider=null,playableOnly=false,compact=false,closeWatcher;
 const key="sublevel.player.queue.v1";
 function persist(){try{localStorage.setItem(key,JSON.stringify({items,index,playableOnly,compact}))}catch{}}
 try{const saved=JSON.parse(localStorage.getItem(key)||"null");items=clean(saved?.items).map(r=>byId(r.id)||r);index=items.length?Math.max(0,Math.min(items.length-1,Number.isInteger(saved?.index)?saved.index:0)):-1;playableOnly=saved?.playableOnly===true||saved?.skipExternal===true;compact=saved?.compact===true}catch{}
@@ -85,7 +85,7 @@ function build(){
  previous=button("‹",()=>step(-1));previous.setAttribute("aria-label","Previous selection");
  next=button("›",()=>step(1));next.setAttribute("aria-label","Next selection");
  const close=button("×",stop);close.setAttribute("aria-label","Stop and close player");
- compactButton=button("−",()=>{compact=!compact;applyCompact();persist()});head.append(copy,previous,next,compactButton,close);
+ compactButton=button("−",()=>setCompact(!compact));head.append(copy,previous,next,compactButton,close);
  host=make("div","sl-p-frame");notice=make("p","sl-p-notice");notice.setAttribute("role","status");
  original=make("a","sl-p-link","Open original release ↗");original.target="_blank";original.rel="noopener noreferrer";
  queueDetails=make("details","sl-p-queue");queueDetails.open=false;playableButton=button("Skip external-only: off",()=>{playableOnly=!playableOnly;refreshControls();persist()});const options=make("div","sl-p-options");const shuffle=button("Shuffle upcoming",()=>{for(let i=items.length-1;i>index+1;i--){const j=index+1+Math.floor(Math.random()*(i-index));[items[i],items[j]]=[items[j],items[i]]}redrawQueue();refreshControls();persist()});options.append(shuffle,playableButton);queueDetails.append(make("summary",null,"Listening queue"),options,queueList=make("div","sl-p-list"));
@@ -93,7 +93,29 @@ function build(){
  providerButtons=make("div","sl-p-providers");providerButtons.setAttribute("aria-label","Available music players");providerLink=make("a","sl-p-link sl-p-provider-link");providerLink.target="_blank";providerLink.rel="noopener noreferrer";providerLink.hidden=true;const links=make("div","sl-p-links");links.append(original,providerLink);panel.append(head,host,providerButtons,notice,links,queueDetails);doc.body.append(panel);applyCompact();
  if(typeof ResizeObserver==="function")new ResizeObserver(()=>doc.documentElement.style.setProperty("--sl-player-space",panel.hidden?"0px":Math.ceil(panel.getBoundingClientRect().height)+"px")).observe(panel)
 }
-function applyCompact(){panel.classList.toggle("sl-p-compact",compact);compactButton.textContent=compact?"+":"−";compactButton.setAttribute("aria-expanded",String(!compact));compactButton.setAttribute("aria-label",compact?"Expand player details":"Compact player details");if(compact)queueDetails.open=false}
+function syncCloseWatcher(){
+ if(panel.hidden||compact){closeWatcher?.destroy();closeWatcher=null;return}
+ if(closeWatcher||typeof root.CloseWatcher!=="function")return;
+ closeWatcher=new root.CloseWatcher();
+ closeWatcher.addEventListener("close",minimize,{once:true})
+}
+function applyCompact(){
+ const restoreFocus=compact&&panel.contains(doc.activeElement)&&!compactButton.parentElement.contains(doc.activeElement);
+ panel.classList.toggle("sl-p-compact",compact);
+ compactButton.textContent=compact?"+":"−";
+ compactButton.setAttribute("aria-expanded",String(!compact));
+ compactButton.setAttribute("aria-label",compact?"Expand player":"Minimize player");
+ // Keep the provider mounted and sized so playback and queue survive.
+ host.inert=compact;host.setAttribute("aria-hidden",String(compact));
+ if(compact)queueDetails.open=false;
+ if(restoreFocus)compactButton.focus({preventScroll:true});
+ syncCloseWatcher()
+}
+function setCompact(value){compact=value;applyCompact();persist()}
+function minimize(){
+ if(!panel||panel.hidden||compact)return false;
+ setCompact(true);return true
+}
 
 
 function queueEdit(id,op){
@@ -136,17 +158,17 @@ function renderProvider(r,e){
 }
 function select(i){
  if(i<0||i>=items.length)return;build();index=i;const r=items[i];panel.hidden=false;doc.body.classList.add("sl-player-open");
- title.textContent=r.title;
+ title.textContent=r.title;applyCompact();
  if(activeID!==r.id||!host.firstElementChild)renderProvider(r,source(r));
  refreshQueue();persist()
 }
-function play(r,list=[r]){if(!r)return;if(queueDetails)queueDetails.open=false;items=clean(list);if(!items.some(x=>x.id===r.id))items=clean([r,...items]);select(items.findIndex(x=>x.id===r.id))}
+function play(r,list=[r]){if(!r)return;compact=false;if(queueDetails)queueDetails.open=false;items=clean(list);if(!items.some(x=>x.id===r.id))items=clean([r,...items]);select(items.findIndex(x=>x.id===r.id))}
 function step(d){const i=adjacent(d);if(i>=0)select(i)}
-function stop(){if(!panel)return;queueDetails.open=false;host.replaceChildren();activeID=null;activeProvider=null;panel.hidden=true;doc.body.classList.remove("sl-player-open");doc.documentElement.style.setProperty("--sl-player-space","0px")}
-function resume(){if(index>=0)select(index)}
+function stop(){if(!panel)return;queueDetails.open=false;host.replaceChildren();activeID=null;activeProvider=null;panel.hidden=true;syncCloseWatcher();doc.body.classList.remove("sl-player-open");doc.documentElement.style.setProperty("--sl-player-space","0px")}
+function resume(){if(index>=0){compact=false;select(index)}}
 function action(r,list){if(available(r))return button("▶ Play here",()=>play(r,list),"sl-d-button sl-p-launch");const a=make("a","sl-d-button sl-p-source","Open release ↗");a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";return a}
 function addNext(r){if(!r)return;const current=items[index];if(current?.id===r.id)return;items=clean(items.filter(x=>x.id!==r.id));index=current?items.findIndex(x=>x.id===current.id):-1;items.splice(index+1,0,r);if(index<0)index=0;items=clean(items);if(panel&&!panel.hidden)refreshQueue();persist()}
-root.SUBLEVELPlayer=Object.freeze({play,action,available,resume,stop,addNext,hasSession:()=>index>=0,updateQueue(list,id){if(!panel||panel.hidden||!items.some(r=>r.id===id)||items.some(r=>r.id.startsWith("chart:")))return;const updated=clean(list);if(!updated.length)return;const current=items[index]?.id;items=updated;index=items.findIndex(r=>r.id===current);if(index<0){stop();index=0}else{refreshControls();meta.textContent=items[index].artist+" · "+(index+1)+"/"+items.length;redrawQueue();refreshControls()}persist()}});
+root.SUBLEVELPlayer=Object.freeze({play,action,available,resume,stop,minimize,addNext,hasSession:()=>index>=0,updateQueue(list,id){if(!panel||panel.hidden||!items.some(r=>r.id===id)||items.some(r=>r.id.startsWith("chart:")))return;const updated=clean(list);if(!updated.length)return;const current=items[index]?.id;items=updated;index=items.findIndex(r=>r.id===current);if(index<0){stop();index=0}else{refreshControls();meta.textContent=items[index].artist+" · "+(index+1)+"/"+items.length;redrawQueue();refreshControls()}persist()}});
 // Integrate the original magazine's native track rows without replacing
 // their artwork, saving, details, or original source URLs.
 const identityText=v=>(v||"").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
