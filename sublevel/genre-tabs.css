@@ -130,11 +130,11 @@ html body #app .sl-genre-release-list .sl-release-week>.sl-catalogue-card:last-c
 
 /* Keep every genre tab in view on narrow screens. */
 @media(max-width:600px){
- html body #app .sl-unified-genre-tabs{
+ html body #app:has(.roomhead) .tabs.sl-unified-genre-tabs{
   display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
   grid-auto-flow:row!important;grid-auto-columns:auto!important;gap:0 6px!important;overflow:visible!important;
  }
- html body #app .sl-unified-genre-tabs button{
+ html body #app:has(.roomhead) .tabs.sl-unified-genre-tabs button{
   width:100%;min-width:0!important;padding-inline:4px!important;white-space:normal!important;overflow-wrap:normal;
  }
 }

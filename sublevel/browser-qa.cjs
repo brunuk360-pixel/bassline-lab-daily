@@ -383,8 +383,10 @@ const server=http.createServer((req,res)=>{
  await nav("Today");await nav("Genres");
  assert.ok(await page.evaluate(()=>{const card=[...document.querySelectorAll("#app .genre")].find(n=>n.querySelector(".genre-name")?.textContent.trim().toLowerCase()==="metal");if(!card)return false;card.click();return true}));
  await page.waitForSelector("#app .roomhead");await settle();
+ const original=await page.$(".sl-discover-original");
+ if(original){await original.click();await settle()}
  const sel="#app .tracks:not(.sl-chart-native-list) a.play:not([data-sl-native-play=true])";
- if(await page.$(sel)){const url=page.url();await clickStable(sel);await page.waitForSelector(".sl-player:not([hidden])");assert.equal(page.url(),url);assert.equal(await page.$(".sl-player iframe"),null);assert.match(await page.$eval(".sl-p-notice",n=>n.textContent),/No verified in-site source/);assert.match(await page.$eval(".sl-p-links a",n=>n.href),/^https:\/\/music\.youtube\.com\/search/);await clickStable('.sl-player button[aria-label="Stop and close player"]')}
+ if(await page.$$eval(sel,links=>links.some(link=>link.getClientRects().length))){const url=page.url();await clickStable(sel);await page.waitForSelector(".sl-player:not([hidden])");assert.equal(page.url(),url);assert.equal(await page.$(".sl-player iframe"),null);assert.match(await page.$eval(".sl-p-notice",n=>n.textContent),/No verified in-site source/);assert.match(await page.$eval(".sl-p-links a",n=>n.href),/^https:\/\/music\.youtube\.com\/search/);await clickStable('.sl-player button[aria-label="Stop and close player"]')}
  await nav("Today")
  });
  await check("YouTube and Apple provider switching stays inside SUBLEVEL",async()=>{
