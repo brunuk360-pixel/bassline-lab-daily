@@ -8,6 +8,12 @@ The GitHub copy is authoritative; downloaded copies may become stale. If GitHub 
 
 ## Latest resume point — 29 November 2026, UK time
 
+### Player minimization and mobile Back — 29 November
+
+- The open player registers for browser close requests. On supported Android browsers the system Back action minimizes it to one control bar and keeps the current provider iframe and queue mounted. The next Back action resumes the normal navigation flow. The player also minimizes when users leave a discovery view or navigate between native site routes. The minus and plus buttons offer in-player minimization and reopening.
+- Preserved the queue, selected recording, history, native controls and original design. Minimizing hides the provider controls from focus without removing or reloading the embed. Reopening the player restores the same frame, and Stop still unloads it. The minimized bar clears bottom navigation on short phone landscape screens. Prioritize checking the physical Android Back gesture and provider audio during a device check.
+- Revision `643602d` went live on Render at 15:42 UK in deployment `dep-dc64ci5m1kes738se040`. All 33 browser checks passed with zero page errors. Confirmed the public build preserves the iframe and queue through minimization, route Back, reopening and Stop at phone and desktop widths. Verified bottom-navigation clearance on the public site at 740×390px. Android hardware Back and provider audio were outside these checks.
+
 ### First dated Discover 10 rollover — 29 November
 
 - Drum & Bass advanced to the 29 November edition with ten new catalogue recordings and ten exact sleeve images from artist or label release pages. Four picks were released in the last seven days. Each recording has a verified release date, collection, duration and source. Three exact Spotify identities and seven official Bandcamp track identities were recorded. The 28 November Drum & Bass edition is in the archive with its exact original ID order. The other 19 rooms retain their prior editions.
