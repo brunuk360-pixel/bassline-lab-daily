@@ -8,6 +8,13 @@ The GitHub copy is authoritative; downloaded copies may become stale. If GitHub 
 
 ## Latest resume point — 29 November 2026, UK time
 
+### First dated Discover 10 rollover — 29 November
+
+- Drum & Bass advanced to the 29 November edition with ten new catalogue recordings and ten exact sleeve images from artist or label release pages. Four picks were released in the last seven days. Each recording has a verified release date, collection, duration and source. Three exact Spotify identities and seven official Bandcamp track identities were recorded. The 28 November Drum & Bass edition is in the archive with its exact original ID order. The other 19 rooms retain their prior editions.
+- Verified the data transition against every published chart. All 200 current Discover selections remain distinct, and the previous catalogue records, artwork, player identities, track information and archived data were preserved. Scoped the deployed change to discovery-data.json.
+- Updated the existing Daily Dig task to prioritize complete Discover 10 rooms before general editorial and chart research. It starts with the oldest editions and gives Drum & Bass priority when dates are equal, publishes a verified batch independently of incomplete rooms, and checks the public archives after deploying. The next run remains 30 November at 08:00 UK. The first unattended publication still needs verification.
+- Revision `afc01e5` went live on Render deployment `dep-dc640pc9v7es73ckphl0` at 15:15 UK. All 33 Render browser checks passed with zero uncaught page errors. On the live site at 390px and 1280px, verified all ten images decoded, the Bandcamp and Spotify frames opened, and the archive restored all ten original recordings in order. Audio playback and handset testing were outside these checks.
+
 ### Genre layout and mobile navigation — 29 November
 
 - Use Discover 10 and Top 10 as the visual references for room track lists. New releases, guest and archive editions, and listening references now use the same artwork slot, track typography, playback and queue controls, and expanded dossier. Keep weekly release groups and verified chart rankings intact. The revised mobile tab rail keeps the labels on one compact line and scrolls horizontally when needed. The track details arrows remain visible on small screens. The design still uses the handover's charcoal, teal, wordmark, artwork and navigation.
