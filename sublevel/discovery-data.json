@@ -11689,38 +11689,46 @@
     }
   ],
   "trackMetrics": [
-  {
-    "title": "The Alchemist (Original Mix)",
-    "artist": "Jamie Van Goulden",
-    "bpm": 172,
-    "key": "F minor",
-    "note": "Retailer-listed tempo and key",
-    "source": "https://www.traxsource.com/track/14453898/the-alchemist-original-mix"
-  },
-  {
-    "title": "That Thing",
-    "artist": "Unknown Artist",
-    "bpm": 87,
-    "key": "G minor",
-    "note": "Retailer-listed tempo and key",
-    "source": "https://www.traxsource.com/track/13746399/that-thing"
-  },
-  {
-    "title": "BACK 2 LIFE (Extended Mix)",
-    "artist": "Sigma, Soul II Soul, Capo Lee, Zimma, Liv Campbell",
-    "bpm": 98,
-    "key": "D minor",
-    "note": "Retailer-listed tempo and key",
-    "source": "https://www.beatport.com/track/t/29130923?currency=AUD"
-  },
-  {
-    "title": "Brown Paper Bag",
-    "artist": "Roni Size, Reprazent",
-    "bpm": 85,
-    "key": "E minor",
-    "note": "Retailer-listed tempo and key",
-    "source": "https://www.traxsource.com/track/13652303/brown-paper-bag"
-  },
+    {
+      "title": "The Alchemist (Original Mix)",
+      "artist": "Jamie Van Goulden",
+      "bpm": 172,
+      "key": "F minor",
+      "note": "Retailer-listed tempo and key",
+      "source": "https://www.traxsource.com/track/14453898/the-alchemist-original-mix",
+      "method": "catalogue estimate",
+      "checked": "2026-11-29"
+    },
+    {
+      "title": "That Thing",
+      "artist": "Unknown Artist",
+      "bpm": 87,
+      "key": "G minor",
+      "note": "Retailer-listed tempo and key",
+      "source": "https://www.traxsource.com/track/13746399/that-thing",
+      "method": "catalogue estimate",
+      "checked": "2026-11-29"
+    },
+    {
+      "title": "BACK 2 LIFE (Extended Mix)",
+      "artist": "Sigma, Soul II Soul, Capo Lee, Zimma, Liv Campbell",
+      "bpm": 98,
+      "key": "D minor",
+      "note": "Retailer-listed tempo and key",
+      "source": "https://www.beatport.com/track/t/29130923?currency=AUD",
+      "method": "catalogue estimate",
+      "checked": "2026-11-29"
+    },
+    {
+      "title": "Brown Paper Bag",
+      "artist": "Roni Size, Reprazent",
+      "bpm": 85,
+      "key": "E minor",
+      "note": "Retailer-listed tempo and key",
+      "source": "https://www.traxsource.com/track/13652303/brown-paper-bag",
+      "method": "catalogue estimate",
+      "checked": "2026-11-29"
+    },
     {
       "title": "No Problem",
       "artist": "Chase & Status",
