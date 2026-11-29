@@ -3079,6 +3079,106 @@
       "Discovery track",
       "https://music.apple.com/gb/album/bound-4-da-reload-casualty/1793129587?i=1793130101",
       "Compare the balance of drums and melody with the opener."
+    ],
+    [
+      "discover-bandcamp-1457265623",
+      "The Medium",
+      "OLLYVER",
+      "2026-11-29",
+      "Drum & Bass",
+      "Discovery track",
+      "https://omnimusic.bandcamp.com/track/the-medium",
+      "From Otira EP, released 2026-11-29."
+    ],
+    [
+      "discover-bandcamp-2306501899",
+      "Light Up The Darkness",
+      "Eusebeia",
+      "2026-11-27",
+      "Drum & Bass",
+      "Discovery track",
+      "https://westernlore.bandcamp.com/track/light-up-the-darkness",
+      "From New Dawn, released 2026-11-27."
+    ],
+    [
+      "discover-bandcamp-3672412642",
+      "Senses (Original Mix)",
+      "Lucinate",
+      "2026-11-25",
+      "Drum & Bass",
+      "Discovery track",
+      "https://freedrumandbassrecords.bandcamp.com/track/senses-original-mix",
+      "Artist or label catalogue release dated 2026-11-25."
+    ],
+    [
+      "discover-bandcamp-444142569",
+      "Enter The Dance (Jungle Mix)",
+      "Basic Rhythm",
+      "2026-11-27",
+      "Drum & Bass",
+      "Discovery track",
+      "https://basicrhythm.bandcamp.com/track/enter-the-dance-jungle-mix",
+      "From Enter The Dance EP, released 2026-11-27."
+    ],
+    [
+      "discover-bandcamp-205864694",
+      "The Heat",
+      "Radicall & RIFFZ",
+      "2026-11-06",
+      "Drum & Bass",
+      "Discovery track",
+      "https://radicall.bandcamp.com/track/the-heat",
+      "From Stratospheric EP, released 2026-11-06."
+    ],
+    [
+      "discover-bandcamp-2973659711",
+      "Conmigo",
+      "Duoscience",
+      "2026-11-19",
+      "Drum & Bass",
+      "Discovery track",
+      "https://moceanrecords.bandcamp.com/track/conmigo",
+      "From The Fall / Conmigo, released 2026-11-19."
+    ],
+    [
+      "discover-bandcamp-2277379843",
+      "Rendition",
+      "Zero T",
+      "2026-11-19",
+      "Drum & Bass",
+      "Discovery track",
+      "https://zerot.bandcamp.com/track/rendition",
+      "From Dialects EP, released 2026-11-19."
+    ],
+    [
+      "discover-bandcamp-1561314543",
+      "Haunted By You",
+      "Weynorx",
+      "2026-11-13",
+      "Drum & Bass",
+      "Discovery track",
+      "https://fokuzrecordings.bandcamp.com/track/haunted-by-you",
+      "From Breeze EP, released 2026-11-13."
+    ],
+    [
+      "discover-bandcamp-2197215443",
+      "Arachnicide",
+      "Release",
+      "2026-11-06",
+      "Drum & Bass",
+      "Discovery track",
+      "https://dsci4.bandcamp.com/track/arachnicide",
+      "From Terminal Gravity EP, released 2026-11-06."
+    ],
+    [
+      "discover-bandcamp-1870495614",
+      "Dubplate Wars VIP",
+      "Bizzy B",
+      "2026-11-12",
+      "Drum & Bass",
+      "Discovery track",
+      "https://thebizzyb.bandcamp.com/track/dubplate-wars-vip",
+      "From Obsessions E.P., released 2026-11-12."
     ]
   ],
   "profiles": [
@@ -6104,6 +6204,106 @@
       "source": "https://music.apple.com/gb/album/bound-4-da-reload-casualty/1793129587?i=1793130101",
       "checked": "2026-11-28",
       "evidence": "https://music.apple.com/gb/album/bound-4-da-reload-casualty/1793129587?i=1793130101&uo=4"
+    },
+    "discover-bandcamp-1457265623": {
+      "title": "The Medium",
+      "artist": "OLLYVER",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "1457265623",
+      "source": "https://omnimusic.bandcamp.com/track/the-medium",
+      "checked": "2026-11-29",
+      "evidence": "https://omnimusic.bandcamp.com/track/the-medium"
+    },
+    "discover-bandcamp-2306501899": {
+      "title": "Light Up The Darkness",
+      "artist": "Eusebeia",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "2306501899",
+      "source": "https://westernlore.bandcamp.com/track/light-up-the-darkness",
+      "checked": "2026-11-29",
+      "evidence": "https://westernlore.bandcamp.com/track/light-up-the-darkness"
+    },
+    "discover-bandcamp-3672412642": {
+      "title": "Senses (Original Mix)",
+      "artist": "Lucinate",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "3672412642",
+      "source": "https://freedrumandbassrecords.bandcamp.com/track/senses-original-mix",
+      "checked": "2026-11-29",
+      "evidence": "https://freedrumandbassrecords.bandcamp.com/track/senses-original-mix"
+    },
+    "discover-bandcamp-444142569": {
+      "title": "Enter The Dance (Jungle Mix)",
+      "artist": "Basic Rhythm",
+      "provider": "spotify",
+      "kind": "track",
+      "id": "5eGrmSsO6ggusCVECIPB38",
+      "source": "https://open.spotify.com/track/5eGrmSsO6ggusCVECIPB38",
+      "checked": "2026-11-29",
+      "evidence": "https://drumandbassuk.com/artist/basic-rhythm/enter-the-dance-67780"
+    },
+    "discover-bandcamp-205864694": {
+      "title": "The Heat",
+      "artist": "Radicall & RIFFZ",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "205864694",
+      "source": "https://radicall.bandcamp.com/track/the-heat",
+      "checked": "2026-11-29",
+      "evidence": "https://radicall.bandcamp.com/track/the-heat"
+    },
+    "discover-bandcamp-2973659711": {
+      "title": "Conmigo",
+      "artist": "Duoscience",
+      "provider": "spotify",
+      "kind": "track",
+      "id": "0SSvofto0zhBkCADTaLbiB",
+      "source": "https://open.spotify.com/track/0SSvofto0zhBkCADTaLbiB",
+      "checked": "2026-11-29",
+      "evidence": "https://drumandbassuk.com/artist/duoscience/the-fall-conmigo-67564"
+    },
+    "discover-bandcamp-2277379843": {
+      "title": "Rendition",
+      "artist": "Zero T",
+      "provider": "spotify",
+      "kind": "track",
+      "id": "3zt6alzIdYjckH2IGCupCS",
+      "source": "https://open.spotify.com/track/3zt6alzIdYjckH2IGCupCS",
+      "checked": "2026-11-29",
+      "evidence": "https://drumandbassuk.com/artist/zero-t/dialects-67662"
+    },
+    "discover-bandcamp-1561314543": {
+      "title": "Haunted By You",
+      "artist": "Weynorx",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "1561314543",
+      "source": "https://fokuzrecordings.bandcamp.com/track/haunted-by-you",
+      "checked": "2026-11-29",
+      "evidence": "https://fokuzrecordings.bandcamp.com/track/haunted-by-you"
+    },
+    "discover-bandcamp-2197215443": {
+      "title": "Arachnicide",
+      "artist": "Release",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "2197215443",
+      "source": "https://dsci4.bandcamp.com/track/arachnicide",
+      "checked": "2026-11-29",
+      "evidence": "https://dsci4.bandcamp.com/track/arachnicide"
+    },
+    "discover-bandcamp-1870495614": {
+      "title": "Dubplate Wars VIP",
+      "artist": "Bizzy B",
+      "provider": "bandcamp",
+      "kind": "track",
+      "id": "1870495614",
+      "source": "https://thebizzyb.bandcamp.com/track/dubplate-wars-vip",
+      "checked": "2026-11-29",
+      "evidence": "https://thebizzyb.bandcamp.com/track/dubplate-wars-vip"
     }
   },
   "reviewedArtwork": {
@@ -8390,6 +8590,96 @@
       "source": "https://music.apple.com/gb/album/bound-4-da-reload-casualty/1793129587?i=1793130101&uo=4",
       "checked": "2026-11-28",
       "evidence": "https://music.apple.com/gb/album/bound-4-da-reload-casualty/1793129587?i=1793130101&uo=4"
+    },
+    "discover-bandcamp-1457265623": {
+      "title": "The Medium",
+      "artist": "OLLYVER",
+      "releaseUrl": "https://omnimusic.bandcamp.com/track/the-medium",
+      "art": "https://f4.bcbits.com/img/a4062734951_5.jpg",
+      "source": "https://omnimusic.bandcamp.com/track/the-medium",
+      "checked": "2026-11-29",
+      "evidence": "Exact Bandcamp track page Open Graph release artwork."
+    },
+    "discover-bandcamp-2306501899": {
+      "title": "Light Up The Darkness",
+      "artist": "Eusebeia",
+      "releaseUrl": "https://westernlore.bandcamp.com/track/light-up-the-darkness",
+      "art": "https://f4.bcbits.com/img/a0087434575_5.jpg",
+      "source": "https://westernlore.bandcamp.com/track/light-up-the-darkness",
+      "checked": "2026-11-29",
+      "evidence": "Exact Bandcamp track page Open Graph release artwork."
+    },
+    "discover-bandcamp-3672412642": {
+      "title": "Senses (Original Mix)",
+      "artist": "Lucinate",
+      "releaseUrl": "https://freedrumandbassrecords.bandcamp.com/track/senses-original-mix",
+      "art": "https://f4.bcbits.com/img/a2978238611_5.jpg",
+      "source": "https://freedrumandbassrecords.bandcamp.com/track/senses-original-mix",
+      "checked": "2026-11-29",
+      "evidence": "Exact Bandcamp track page Open Graph release artwork."
+    },
+    "discover-bandcamp-444142569": {
+      "title": "Enter The Dance (Jungle Mix)",
+      "artist": "Basic Rhythm",
+      "releaseUrl": "https://basicrhythm.bandcamp.com/track/enter-the-dance-jungle-mix",
+      "art": "https://f4.bcbits.com/img/a1604810413_5.jpg",
+      "source": "https://basicrhythm.bandcamp.com/track/enter-the-dance-jungle-mix",
+      "checked": "2026-11-29",
+      "evidence": "Exact Bandcamp track page Open Graph release artwork."
+    },
+    "discover-bandcamp-205864694": {
+      "title": "The Heat",
+      "artist": "Radicall & RIFFZ",
+      "releaseUrl": "https://radicall.bandcamp.com/track/the-heat",
+      "art": "https://f4.bcbits.com/img/a0365793017_5.jpg",
+      "source": "https://radicall.bandcamp.com/track/the-heat",
+      "checked": "2026-11-29",
+      "evidence": "Exact Bandcamp track page Open Graph release artwork."
+    },
+    "discover-bandcamp-2973659711": {
+      "title": "Conmigo",
+      "artist": "Duoscience",
+      "releaseUrl": "https://moceanrecords.bandcamp.com/track/conmigo",
+      "art": "https://f4.bcbits.com/img/a1772933814_5.jpg",
+      "source": "https://moceanrecords.bandcamp.com/track/conmigo",
+      "checked": "2026-11-29",
+      "evidence": "Exact Bandcamp track page Open Graph release artwork."
+    },
+    "discover-bandcamp-2277379843": {
+      "title": "Rendition",
+      "artist": "Zero T",
+      "releaseUrl": "https://zerot.bandcamp.com/track/rendition",
+      "art": "https://f4.bcbits.com/img/a1887912807_5.jpg",
+      "source": "https://zerot.bandcamp.com/track/rendition",
+      "checked": "2026-11-29",
+      "evidence": "Exact Bandcamp track page Open Graph release artwork."
+    },
+    "discover-bandcamp-1561314543": {
+      "title": "Haunted By You",
+      "artist": "Weynorx",
+      "releaseUrl": "https://fokuzrecordings.bandcamp.com/track/haunted-by-you",
+      "art": "https://f4.bcbits.com/img/a2975742878_5.jpg",
+      "source": "https://fokuzrecordings.bandcamp.com/track/haunted-by-you",
+      "checked": "2026-11-29",
+      "evidence": "Exact Bandcamp track page Open Graph release artwork."
+    },
+    "discover-bandcamp-2197215443": {
+      "title": "Arachnicide",
+      "artist": "Release",
+      "releaseUrl": "https://dsci4.bandcamp.com/track/arachnicide",
+      "art": "https://f4.bcbits.com/img/a2316031116_5.jpg",
+      "source": "https://dsci4.bandcamp.com/track/arachnicide",
+      "checked": "2026-11-29",
+      "evidence": "Exact Bandcamp track page Open Graph release artwork."
+    },
+    "discover-bandcamp-1870495614": {
+      "title": "Dubplate Wars VIP",
+      "artist": "Bizzy B",
+      "releaseUrl": "https://thebizzyb.bandcamp.com/track/dubplate-wars-vip",
+      "art": "https://f4.bcbits.com/img/a3342163120_5.jpg",
+      "source": "https://thebizzyb.bandcamp.com/track/dubplate-wars-vip",
+      "checked": "2026-11-29",
+      "evidence": "Exact Bandcamp track page Open Graph release artwork."
     }
   },
   "releaseFacts": {
@@ -12004,18 +12294,18 @@
     "version": 1,
     "rooms": {
       "Drum & Bass": {
-        "date": "2026-11-28",
+        "date": "2026-11-29",
         "ids": [
-          "discover-bandcamp-555250326",
-          "allnight",
-          "discover-bandcamp-3070844086",
-          "together",
-          "discover-bandcamp-185412027",
-          "gold",
-          "ultra",
-          "discover-bandcamp-2897258779",
-          "memory",
-          "apex"
+          "discover-bandcamp-1457265623",
+          "discover-bandcamp-2306501899",
+          "discover-bandcamp-3672412642",
+          "discover-bandcamp-444142569",
+          "discover-bandcamp-205864694",
+          "discover-bandcamp-2973659711",
+          "discover-bandcamp-2277379843",
+          "discover-bandcamp-1561314543",
+          "discover-bandcamp-2197215443",
+          "discover-bandcamp-1870495614"
         ]
       },
       "House": {
@@ -12347,6 +12637,25 @@
         "genre": "Drum & Bass",
         "kind": "track"
       }
+    },
+    "archive": {
+      "Drum & Bass": [
+        {
+          "date": "2026-11-28",
+          "ids": [
+            "discover-bandcamp-555250326",
+            "allnight",
+            "discover-bandcamp-3070844086",
+            "together",
+            "discover-bandcamp-185412027",
+            "gold",
+            "ultra",
+            "discover-bandcamp-2897258779",
+            "memory",
+            "apex"
+          ]
+        }
+      ]
     }
   },
   "discoverCoverPriority": [],
@@ -14546,6 +14855,76 @@
       "artist": "2Smart",
       "source": "https://gushcollective.bandcamp.com/track/sensiflex",
       "duration": "6:05"
+    },
+    "discover-bandcamp-1457265623": {
+      "title": "The Medium",
+      "artist": "OLLYVER",
+      "source": "https://omnimusic.bandcamp.com/track/the-medium",
+      "collection": "Otira EP",
+      "duration": "4:43"
+    },
+    "discover-bandcamp-2306501899": {
+      "title": "Light Up The Darkness",
+      "artist": "Eusebeia",
+      "source": "https://westernlore.bandcamp.com/track/light-up-the-darkness",
+      "collection": "New Dawn",
+      "duration": "6:50"
+    },
+    "discover-bandcamp-3672412642": {
+      "title": "Senses (Original Mix)",
+      "artist": "Lucinate",
+      "source": "https://freedrumandbassrecords.bandcamp.com/track/senses-original-mix",
+      "collection": "Senses (Original Mix)",
+      "duration": "4:01"
+    },
+    "discover-bandcamp-444142569": {
+      "title": "Enter The Dance (Jungle Mix)",
+      "artist": "Basic Rhythm",
+      "source": "https://basicrhythm.bandcamp.com/track/enter-the-dance-jungle-mix",
+      "collection": "Enter The Dance EP",
+      "duration": "3:47"
+    },
+    "discover-bandcamp-205864694": {
+      "title": "The Heat",
+      "artist": "Radicall & RIFFZ",
+      "source": "https://radicall.bandcamp.com/track/the-heat",
+      "collection": "Stratospheric EP",
+      "duration": "5:16"
+    },
+    "discover-bandcamp-2973659711": {
+      "title": "Conmigo",
+      "artist": "Duoscience",
+      "source": "https://moceanrecords.bandcamp.com/track/conmigo",
+      "collection": "The Fall / Conmigo",
+      "duration": "4:11"
+    },
+    "discover-bandcamp-2277379843": {
+      "title": "Rendition",
+      "artist": "Zero T",
+      "source": "https://zerot.bandcamp.com/track/rendition",
+      "collection": "Dialects EP",
+      "duration": "4:08"
+    },
+    "discover-bandcamp-1561314543": {
+      "title": "Haunted By You",
+      "artist": "Weynorx",
+      "source": "https://fokuzrecordings.bandcamp.com/track/haunted-by-you",
+      "collection": "Breeze EP",
+      "duration": "4:34"
+    },
+    "discover-bandcamp-2197215443": {
+      "title": "Arachnicide",
+      "artist": "Release",
+      "source": "https://dsci4.bandcamp.com/track/arachnicide",
+      "collection": "Terminal Gravity EP",
+      "duration": "4:24"
+    },
+    "discover-bandcamp-1870495614": {
+      "title": "Dubplate Wars VIP",
+      "artist": "Bizzy B",
+      "source": "https://thebizzyb.bandcamp.com/track/dubplate-wars-vip",
+      "collection": "Obsessions E.P.",
+      "duration": "6:09"
     }
   },
   "chartTrackDetails": {
