@@ -331,7 +331,8 @@ const server=http.createServer((req,res)=>{
    if(state.added)assert.ok(state.section===label&&state.text>60,genre+" supplemental content "+label);
    if(label==="newreleases"){
     const releaseRows=await page.$$eval(".sl-genre-release-list .sl-catalogue-card",rows=>rows.every(row=>
-     !!row.querySelector(".trackline > .cover")&&!!row.querySelector(".trackline > .play")&&!!row.querySelector(".trackline .sl-track-date")
+     !!row.querySelector(".trackline > .cover")&&!!row.querySelector(".trackline > .play")&&!!row.querySelector(".trackline .sl-track-date")&&
+     getComputedStyle(row.querySelector(".trackline .expandarrow")).display!=="none"
     ));
     assert.ok(releaseRows,genre+" native release cards");
     assert.equal(await page.$(".sl-chart-inline"),null,genre+" clears Top 10 before showing releases");
