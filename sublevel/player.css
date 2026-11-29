@@ -14,6 +14,7 @@ dialog.sl-discovery-dialog{z-index:2147483000!important}
 /* Minimize to the control bar while keeping the provider frame mounted. */
 .sl-p-compact .sl-p-notice,.sl-p-compact .sl-p-queue,.sl-p-compact .sl-p-link{display:none}
 .sl-p-compact{padding-block:5px}
+@media(max-width:799px) and (max-height:550px){body:not(.sl-discovery-lock) .sl-player.sl-p-compact{bottom:calc(72px + env(safe-area-inset-bottom))}}
 .sl-p-compact .sl-p-frame{position:absolute;inset:0 12px auto;margin:0;clip-path:inset(50%);pointer-events:none}
 .sl-p-compact .sl-p-kicker{display:none}
 .sl-p-compact .sl-p-copy strong,.sl-p-compact .sl-p-copy small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
