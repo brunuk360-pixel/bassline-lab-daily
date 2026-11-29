@@ -10,10 +10,6 @@ html body #app[data-sl-genre-extra] .sl-unified-genre-tabs ~ :not(.sl-genre-extr
 .sl-genre-kicker{font-size:10px;color:#236c62;font-weight:700;letter-spacing:.1em}
 .sl-genre-extra h3{font-size:19px;margin:18px 0 8px}.sl-genre-extra p{font-size:14px;line-height:1.65;margin:8px 0}
 .sl-genre-extra .sl-genre-muted{font-size:12px;color:#b5c5c0}
-.sl-genre-release{display:flex;align-items:center;gap:10px;min-height:68px;padding:10px 2px;border-bottom:1px solid #b5cbc32a}
-.sl-genre-release img{width:45px;height:45px;flex:0 0 45px;object-fit:contain;border-radius:2px}
-.sl-genre-release>div{flex:1;min-width:0}.sl-genre-release strong,.sl-genre-release small{display:block;overflow-wrap:anywhere}.sl-genre-release strong{font-size:15px}.sl-genre-release small{font-size:12px;color:#b5c5c0}
-.sl-genre-release .sl-d-button{font-size:11px;min-height:44px;max-width:100px}
 .sl-genre-source,.sl-genre-back{display:inline-flex;align-items:center;min-height:44px;color:#a0decf;font-size:13px}
 .sl-genre-back{margin-top:14px;padding:8px 12px;background:#142321;border:1px solid #79c9b755;cursor:pointer}
 
@@ -96,8 +92,6 @@ html body #app[data-sl-original-tracks] .sl-discover-daily > :is(.sl-discover-li
 .sl-weekly-genres h2{font-size:22px;margin:6px 0 10px}
 .sl-weekly-shelf{display:flex;flex-wrap:wrap;gap:8px}
 .sl-weekly-genre{padding:10px 14px;min-height:44px;background:#142321;color:#dbe6df;border:1px solid #79c9b755}
-.sl-weekly-results .sl-genre-release>div{min-width:0}
-.sl-weekly-results .sl-genre-release .play{min-width:44px;min-height:44px}
 .sl-weekly-results h3{margin:18px 0 8px}
 
 /* Editorial sleeves: same charcoal and muted scene treatment as the room
@@ -120,8 +114,6 @@ html body #app .genre-sleeve[data-sl-sleeve-theme] .sleeve-kicker{color:var(--sl
 html body #app .genre-sleeve[data-sl-sleeve-theme] :is(.vinyl,.vinyl-disc,.record-disc,.sleeve-vinyl){filter:saturate(.65) brightness(.86)!important}
 @media(prefers-reduced-motion:reduce){#app .genre-sleeve[data-sl-sleeve-theme] *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
-.sl-genre-release-dossier{grid-column:1/-1;min-width:0}
-.sl-genre-release-dossier summary{color:var(--sl-teal,#79c9b7);cursor:pointer;min-height:44px;align-content:center}
 
 /* Release metadata uses the same reading face and spacing in each genre tab. */
 .sl-track-date{display:block;color:var(--sl-muted,#b5c5c0);font-family:var(--crate-reading);font-size:12px;line-height:1.45}
@@ -130,11 +122,19 @@ html body #app .genre-sleeve[data-sl-sleeve-theme] :is(.vinyl,.vinyl-disc,.recor
 #app .sl-track-overview .sl-track-detail-title+p{margin:0;color:var(--sl-muted)}
 #app .sl-track-overview .sl-d-actions{display:flex;flex-wrap:wrap;gap:8px}
 #app .sl-track-overview .sl-genre-source{min-width:0;white-space:normal}
-#app .sl-genre-release:has(>.sl-genre-release-dossier){
- display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;
+/* Keep release and archive cards on the same track grid as the genre room. */
+html body #app .sl-catalogue-card .tracktitle{min-width:0;overflow-wrap:anywhere}
+html body #app .sl-genre-release-list .sl-catalogue-card{margin:0}
+html body #app .sl-genre-release-list .sl-release-week>summary{color:var(--sl-ink);font-family:var(--crate-reading)}
+html body #app .sl-genre-release-list .sl-release-week>.sl-catalogue-card:last-child{border-bottom:0}
+
+/* Keep every genre tab in view on narrow screens. */
+@media(max-width:600px){
+ html body #app .sl-unified-genre-tabs{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;grid-auto-columns:auto!important;gap:0 6px!important;overflow:visible!important;
+ }
+ html body #app .sl-unified-genre-tabs button{
+  width:100%;min-width:0!important;padding-inline:4px!important;white-space:normal!important;overflow-wrap:normal;
+ }
 }
-#app .sl-genre-release:has(>img):has(>.sl-genre-release-dossier){
- grid-template-columns:45px minmax(0,1fr) auto;
-}
-#app .sl-genre-release-dossier[open]{padding-bottom:10px}
-#app .sl-genre-release-dossier[open]>summary{margin-bottom:8px}

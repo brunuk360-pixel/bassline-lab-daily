@@ -85,6 +85,7 @@ html body #app .weekly-page .weekly-cover p{font-size:clamp(10px,2.75vw,13px)!im
 html body #app .weekly-page .weekly-cover small{font-size:clamp(8px,2.1vw,10px)!important;letter-spacing:.045em!important;line-height:1.3!important;font-weight:600!important}
 html body #app .weekly-index{padding:10px 0 14px!important;margin:0!important}
 html body #app .weekly-story{padding-top:18px!important}
+html body #app .weekly-story .weekly-art{width:100%;max-width:100%}
 html body .bottom button.active :is(span,svg){color:var(--sl-teal)!important;filter:none!important}
 html body .bottom button.active::before{background:var(--sl-teal)!important}
 @media(min-width:800px){

@@ -295,6 +295,7 @@ const server=http.createServer((req,res)=>{
   const labels=await page.evaluate(()=>[...document.querySelectorAll("#app .sl-unified-genre-tabs button")].map(b=>({label:b.textContent.trim(),added:b.dataset.slGenreExtraTab||""})));
   const keys=labels.map(b=>b.label.toLowerCase().replace(/[^a-z0-9]/g,""));
   assert.deepEqual(keys.filter(k=>expected.includes(k)),expected,genre+" same ordered core tabs");
+  assert.ok(await page.$eval(".sl-unified-genre-tabs",tabs=>tabs.scrollWidth<=tabs.clientWidth+2),genre+" all tabs fit");
   await page.waitForFunction(()=>{const i=document.querySelector(".roomhead .sl-genre-scene");return i?.complete&&i.naturalWidth>0});
   const scene=await page.$eval(".roomhead .sl-genre-scene",i=>({origin:i.dataset.sceneOrigin,src:i.getAttribute("src")?.slice(0,180),width:i.getBoundingClientRect().width,height:i.getBoundingClientRect().height,naturalWidth:i.naturalWidth,visible:getComputedStyle(i).visibility!=="hidden"&&getComputedStyle(i).display!=="none",credited:i.dataset.sceneOrigin==="original"||!!i.parentElement.querySelector(".sl-genre-banner-credit:not([hidden])")}));
   assert.ok(scene.visible&&scene.credited&&scene.width>=100&&scene.height>=100,genre+" decoded scene photograph and credit");
@@ -319,12 +320,22 @@ const server=http.createServer((req,res)=>{
   const edition=await page.evaluate(name=>{const D=window.__slDiscovery,E=D.discover10?.rooms?.[name];if(!E)return null;const rows=[...document.querySelectorAll(".sl-discover-row")];return {expected:E.ids,actual:rows.map(r=>r.dataset.recordId),valid:rows.every(r=>{const id=r.dataset.recordId,m=D.items.find(x=>x[0]===id);return !!m&&r.querySelector(".tracktitle strong")?.textContent===m[1]&&r.querySelector(".tracktitle small")?.textContent===m[2]&&r.querySelector(".cover img")?.getAttribute("src")===D.artwork[id]}),visible:rows.filter(n=>n.getClientRects().length).length}},genre);
   if(edition){assert.deepEqual(edition.actual,edition.expected,genre+" current editorial order");assert.ok(edition.valid&&edition.visible===10,genre+" ten daily recording identities and matched artwork");console.log("SUBLEVEL_DISCOVER_EDITION "+JSON.stringify({genre,count:edition.visible,artwork:edition.valid}))}
 
+  await page.evaluate(()=>[...document.querySelectorAll(".sl-unified-genre-tabs button")].find(b=>b.textContent.trim()==="Top 10")?.click());
+  await page.waitForSelector(".sl-chart-inline .sl-chart-native-row",{visible:true});
+  assert.equal(await page.$$eval(".sl-chart-inline .sl-chart-native-row",rows=>rows.length),10,genre+" ranked rows");
   for(const label of ["newreleases","abletontips","bassculture"]){
    assert.ok(await page.evaluate(key=>{const b=[...document.querySelectorAll("#app .sl-unified-genre-tabs button")].find(n=>n.textContent.toLowerCase().replace(/[^a-z0-9]/g,"")===key);if(!b)return false;b.click();return true},label),genre+" "+label);
    await settle();
    const state=await page.evaluate(key=>{const b=[...document.querySelectorAll("#app .sl-unified-genre-tabs button")].find(n=>n.textContent.toLowerCase().replace(/[^a-z0-9]/g,"")===key);const extra=document.querySelector(".sl-genre-extra");return {active:!!b&&b.matches(".active,.on,.selected,.current,[aria-selected=true],[aria-pressed=true]"),added:!!b?.dataset.slGenreExtraTab,section:extra?.dataset.section,text:extra?.innerText.length||0}},label);
    assert.ok(state.active,genre+" selected "+label);
    if(state.added)assert.ok(state.section===label&&state.text>60,genre+" supplemental content "+label);
+   if(label==="newreleases"){
+    const releaseRows=await page.$$eval(".sl-genre-release-list .sl-catalogue-card",rows=>rows.every(row=>
+     !!row.querySelector(".trackline > .cover")&&!!row.querySelector(".trackline > .play")&&!!row.querySelector(".trackline .sl-track-date")
+    ));
+    assert.ok(releaseRows,genre+" native release cards");
+    assert.equal(await page.$(".sl-chart-inline"),null,genre+" clears Top 10 before showing releases");
+   }
    assert.equal(await overflow(),false,genre+" "+label+" mobile overflow");
   }
   await page.evaluate(()=>[...document.querySelectorAll("#app .sl-unified-genre-tabs button")].find(b=>b.textContent.toLowerCase().replace(/[^a-z0-9]/g,"")==="discover10").click());await settle();

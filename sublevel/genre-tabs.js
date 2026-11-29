@@ -31,6 +31,53 @@ const notes={
 };
 const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
 const button=(txt,fn,cls)=>{const b=make("button",cls,txt);b.type="button";b.addEventListener("click",fn);return b};
+let detailId=0;
+// Use the genre room's native track structure for editorial and catalogue records.
+function catalogueCard(r,records,rank,discover=false){
+ const api=window.SUBLEVELDiscover10,player=window.SUBLEVELPlayer;
+ const row=make("article","track sl-catalogue-card"+(discover?" sl-discover-row":""));row.dataset.recordId=r.id;
+ const line=make("div","trackline");
+ if(rank)line.append(make("span","sl-chart-native-rank",String(rank).padStart(2,"0")));
+ const cover=make("div","cover sl-chart-native-cover");
+ const missing=()=>cover.classList.add("sl-chart-cover-unavailable");
+ if(r.art){
+  const img=make("img");img.src=r.art;img.alt="";img.loading="lazy";
+  img.addEventListener("error",()=>{img.remove();missing()},{once:true});cover.append(img)
+ }else missing();
+ const copy=make("div","tracktitle");
+ copy.append(make("strong",null,r.title),make("small",null,r.artist));
+ window.SUBLEVELMetrics?.append(copy,r.title,r.artist,{date:r.date,album:!discover&&/\/album\//.test(r.url)});
+ let play;
+ if(player?.available(r)||discover){
+  play=button("▶",()=>player?.play(r,records),"play sl-discover-play");
+  if(player?.available(r))play.dataset.slNativePlay="true";
+  play.setAttribute("aria-label",(play.dataset.slNativePlay?"Play ":"Find playback for ")+r.title+(play.dataset.slNativePlay?" here":""))
+ }else{
+  play=make("a","play","↗");play.href=r.url;play.target="_blank";play.rel="noopener noreferrer";
+  play.setAttribute("aria-label","Open release for "+r.title)
+ }
+ const queue=button("+",()=>{
+  player?.addNext(r);queue.textContent="✓";queue.setAttribute("aria-label","Queued: "+r.title)
+ },"iconbtn");
+ queue.setAttribute("aria-label","Queue next: "+r.title);
+ const detail=make("div","sl-discover-detail");detail.id="sl-catalogue-detail-"+(++detailId);detail.hidden=true;
+ const expand=button("⌄",()=>{
+  detail.hidden=!detail.hidden;
+  expand.setAttribute("aria-expanded",String(!detail.hidden));
+  expand.textContent=detail.hidden?"⌄":"⌃";
+  if(detail.hidden||detail.childElementCount)return;
+  const dossier=api.dossier(r.id);if(dossier)detail.append(dossier);
+  const actions=make("div","sl-d-actions");
+  actions.append(button("Listening room",()=>api.details(r.id,records.map(record=>record.id)),"sl-d-button"));
+  const save=api.save(r.id);if(save)actions.append(save);
+  detail.append(actions)
+ },"iconbtn expandarrow");
+ expand.setAttribute("aria-controls",detail.id);
+ expand.setAttribute("aria-expanded","false");
+ expand.setAttribute("aria-label","Track details for "+r.title);
+ line.append(cover,copy,play,queue,expand);row.append(line,detail);
+ return row
+}
 let extra=null,previous=[],room="",tabBar=null;
 const title=()=>app.querySelector(".roomhead .roomcopy h1")?.textContent.trim()||app.querySelector(".roomhead h1")?.textContent.trim()||"";
 function clear(){
@@ -56,18 +103,20 @@ function show(b,id,name,tabs){
  }else if(id==="newreleases"){
   const re=new RegExp(info[2],"i"),matches=D.items.filter(r=>r[3]&&(["New release","Reissue","Remix","Remix album"].includes(r[5])&&re.test(r[4])||r[5]==="Discovery track"&&r[4]===name)).sort((a,b)=>b[3].localeCompare(a[3]));
   panel.append(make("p","sl-genre-muted","Four weeks of source-dated releases. Open a week to browse its records."));
-  const records=matches.map(([id,title,artist,date,genre,tag,url])=>({id,title,artist,date,genre,url,art:D.artwork?.[id]||""}));
-  const rowFor=(r,list)=>{const row=make("article","sl-genre-release");if(r.art){const img=make("img");img.src=r.art;img.alt=r.title+" release artwork";img.loading="lazy";img.addEventListener("error",()=>img.remove(),{once:true});row.append(img)}const text=make("div");text.append(make("strong",null,r.title),make("small",null,r.artist));window.SUBLEVELMetrics?.append(text,r.title,r.artist,{date:r.date,album:/\/album\//.test(r.url)});row.append(text);if(window.SUBLEVELPlayer)row.append(window.SUBLEVELPlayer.action(r,list));
-   const details=make("details","sl-genre-release-dossier");details.append(make("summary",null,"Track details"));
-   details.addEventListener("toggle",()=>{if(details.open&&details.childElementCount===1){
-    const dossier=window.SUBLEVELDiscover10?.dossier(r.id);if(dossier)details.append(dossier)
-   }});
-   row.append(details);return row};
+  const api=window.SUBLEVELDiscover10;
+  const records=matches.map(([id])=>api.record(id)).filter(Boolean);
+  panel.classList.add("sl-genre-release-list");
+  const rowFor=(r,list)=>catalogueCard(r,list);
   if(window.SUBLEVELReleaseWeeks)panel.append(window.SUBLEVELReleaseWeeks(records,rowFor,false,true));else records.forEach(r=>panel.append(rowFor(r,records)));
  }
  if(id!=="newreleases"){
-  const re=new RegExp(info[2],"i"),picks=D.items.filter(r=>re.test(r[4])&&D.artwork?.[r[0]]).slice(0,2).map(([id,title,artist,date,genre,tag,url])=>({id,title,artist,url,art:D.artwork[id]}));
-  if(picks.length){panel.append(make("h3",null,"Listening reference"));for(const r of picks){const row=make("article","sl-genre-release"),img=make("img");img.src=r.art;img.alt=r.title+" release artwork";img.addEventListener("error",()=>img.remove(),{once:true});const text=make("div");text.append(make("strong",null,r.title),make("small",null,r.artist));row.append(img,text);if(window.SUBLEVELPlayer)row.append(window.SUBLEVELPlayer.action(r,picks));panel.append(row)}}
+  const re=new RegExp(info[2],"i"),api=window.SUBLEVELDiscover10;
+  const picks=D.items.filter(r=>re.test(r[4])&&D.artwork?.[r[0]]).slice(0,2).map(([id])=>api.record(id)).filter(Boolean);
+  if(picks.length){
+   const list=make("div","tracks");
+   for(const r of picks)list.append(catalogueCard(r,picks));
+   panel.append(make("h3",null,"Listening reference"),list)
+  }
  }
  panel.append(button("← Back to Discover 10",()=>{const d=[...tabs.querySelectorAll("button")].find(n=>key(n)==="discover10");if(d)d.click()},"sl-genre-back"));
  tabs.after(panel);extra=panel;
@@ -158,11 +207,9 @@ function weeklyDirectory(){
   if(!edition)return;
   const records=edition.ids.map(api.record).filter(Boolean);
   results.append(make("h3",null,name+" · "+edition.date),make("p","sl-discover-date","Editorial Discover 10"));
-  records.forEach((r,i)=>{
-   const row=make("article","sl-genre-release"),img=make("img");img.src=r.art;img.alt=r.title+" artwork";img.loading="lazy";img.addEventListener("error",()=>img.remove(),{once:true});
-   const text=make("div");text.append(make("strong",null,String(i+1).padStart(2,"0")+" / "+r.title),make("small",null,r.artist));window.SUBLEVELMetrics?.append(text,r.title,r.artist);
-   row.append(img,text,button("▶",()=>window.SUBLEVELPlayer?.play(r,records),"play"),button("Details",()=>api.details(r.id,edition.ids),"sl-d-button"));results.append(row)
-  })
+  const list=make("div","tracks");
+  records.forEach((r,i)=>list.append(catalogueCard(r,records,i+1)));
+  results.append(list)
  }
  for(const name of active){const e=editionChoices(name)[0];if(e)shelf.append(button(name+" ↗",()=>showGenre(name,e.date),"sl-weekly-genre"))}
  if(!shelf.children.length)shelf.append(make("p","sl-discover-date","New guest genres will appear after a verified weekly edition is published."));
@@ -209,34 +256,7 @@ function mountDiscover(name,tabs){
  }
  panel.append(view);
  const list=make("div","tracks sl-discover-list");
- for(const [i,r] of records.entries()){
-  const row=make("article","track sl-discover-row");row.dataset.recordId=r.id;
-  const line=make("div","trackline"),rank=make("span","sl-chart-native-rank",String(i+1).padStart(2,"0"));
-  const cover=make("div","cover sl-chart-native-cover"),img=make("img");img.src=r.art;img.alt=r.title+" artwork";img.loading="lazy";img.decoding="async";
-  img.addEventListener("error",()=>{img.remove();cover.classList.add("sl-chart-cover-unavailable");cover.setAttribute("aria-label","Artwork unavailable")},{once:true});cover.append(img);
-  const copy=make("div","tracktitle");copy.append(make("strong",null,r.title),make("small",null,r.artist));window.SUBLEVELMetrics?.append(copy,r.title,r.artist,{date:r.date});
-  const playable=window.SUBLEVELPlayer?.available(r);
-  const play=button("▶",()=>window.SUBLEVELPlayer?.play(r,records),"play sl-discover-play");if(playable)play.dataset.slNativePlay="true";play.setAttribute("aria-label",(playable?"Play ":"Find playback for ")+r.title+(playable?" here":""));
-  const queue=button("+",()=>{window.SUBLEVELPlayer?.addNext(r);queue.textContent="✓"},"iconbtn");queue.setAttribute("aria-label","Queue "+r.title);
-  const detail=make("div","sl-discover-detail");detail.hidden=true;
-  const openDetails=()=>{
-   detail.hidden=!detail.hidden;
-   expand.setAttribute("aria-expanded",String(!detail.hidden));
-   expand.textContent=detail.hidden?"⌄":"⌃";
-   if(detail.hidden||detail.childElementCount)return;
-   const dossier=api.dossier(r.id);if(dossier)detail.append(dossier);
-   const links=make("div","sl-d-actions");
-   links.prepend(button("Listening room",()=>api.details(r.id,edition.ids),"sl-d-button"));
-   const save=api.save(r.id);if(save)links.append(save);
-   detail.append(links)
-  };
-  const expand=button("⌄",openDetails,"iconbtn expandarrow");
-  detail.id="sl-discover-detail-"+i;
-  expand.setAttribute("aria-controls",detail.id);
-  expand.setAttribute("aria-expanded","false");
-  expand.setAttribute("aria-label","Details for "+r.title);
-  line.append(rank,cover,copy,play,queue,expand);row.append(line,detail);list.append(row)
- }
+ records.forEach((r,i)=>list.append(catalogueCard(r,records,i+1,true)));
  panel.append(list);
  const history=make("details","sl-discover-archive");history.append(make("summary",null,"Previous Discover 10 editions"));
  const dates=editionChoices(name);
