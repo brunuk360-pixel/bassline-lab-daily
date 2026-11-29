@@ -8,6 +8,13 @@ The GitHub copy is authoritative; downloaded copies may become stale. If GitHub 
 
 ## Latest resume point — 29 November 2026, UK time
 
+### One-tap playback requests — 29 November
+
+- Explicit track Play, provider selection and queue movement request playback immediately through the selected official embed. YouTube gets its inline autoplay option, SoundCloud gets its widget autoplay option, and Spotify uses its official iFrame API once ready. The regular Spotify embed remains available if its API cannot load. A rapid track or provider change invalidates the previous pending request, and Stop removes the active controller.
+- Opening or expanding an existing player preserves the provider frame and queue. Passive session reopening does not request autoplay. Bandcamp does not offer auto-start in its embed, and Apple Music keeps its native preview/access controls. Browser or provider restrictions can still require a tap inside the embed.
+- Checked the playback requests and frame continuity at 390px and 1280px. Exercised Spotify’s official SDK creating the expected track frame and the fallback embed with the provider scripts blocked. Audio on a physical phone remains unverified.
+- Revision `821cd5e` went live at 15:59 UK in Render deployment `dep-dc64le7f3r2c738uat3g`. All 34 browser checks passed with zero page errors.
+
 ### Weekly featured genre rotation — 29 November
 
 - Starting with the 30 November UK edition, the Genres page features Drum & Bass and two verified core rooms drawn using the London week as the seed. The same lineup stays in place for the week. The first draw is Drum & Bass, Funk & Disco and Tech House. The next simulated week drew Drum & Bass, R&B and Grime. The feature reuses the original genre links and styling.
