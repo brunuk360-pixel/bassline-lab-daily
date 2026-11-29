@@ -128,14 +128,15 @@ html body #app .sl-genre-release-list .sl-catalogue-card{margin:0}
 html body #app .sl-genre-release-list .sl-release-week>summary{color:var(--sl-ink);font-family:var(--crate-reading)}
 html body #app .sl-genre-release-list .sl-release-week>.sl-catalogue-card:last-child{border-bottom:0}
 
-/* Keep every genre tab in view on narrow screens. */
+/* Compact single-line navigation, with a local swipe area on narrow screens. */
 @media(max-width:600px){
  html body #app:has(.roomhead) .tabs.sl-unified-genre-tabs{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  grid-auto-flow:row!important;grid-auto-columns:auto!important;gap:0 6px!important;overflow:visible!important;
+  display:flex!important;flex-flow:row nowrap!important;gap:0!important;
+  overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;
  }
  html body #app:has(.roomhead) .tabs.sl-unified-genre-tabs button{
-  width:100%;min-width:0!important;padding-inline:4px!important;white-space:normal!important;overflow-wrap:normal;
+  flex:1 0 auto!important;width:auto!important;min-width:0!important;
+  font-size:11px!important;padding-inline:6px!important;white-space:nowrap!important;
  }
 }
 

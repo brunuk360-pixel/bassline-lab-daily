@@ -295,7 +295,13 @@ const server=http.createServer((req,res)=>{
   const labels=await page.evaluate(()=>[...document.querySelectorAll("#app .sl-unified-genre-tabs button")].map(b=>({label:b.textContent.trim(),added:b.dataset.slGenreExtraTab||""})));
   const keys=labels.map(b=>b.label.toLowerCase().replace(/[^a-z0-9]/g,""));
   assert.deepEqual(keys.filter(k=>expected.includes(k)),expected,genre+" same ordered core tabs");
-  assert.ok(await page.$eval(".sl-unified-genre-tabs",tabs=>tabs.scrollWidth<=tabs.clientWidth+2),genre+" all tabs fit");
+  const singleLine=await page.$eval(".sl-unified-genre-tabs",tabs=>{
+   const buttons=[...tabs.querySelectorAll("button")];
+   const top=buttons[0].getBoundingClientRect().top;
+   return buttons.every(button=>Math.abs(button.getBoundingClientRect().top-top)<1)
+    &&(tabs.scrollWidth<=tabs.clientWidth+2||getComputedStyle(tabs).overflowX==="auto");
+  });
+  assert.ok(singleLine,genre+" single-line, scrollable tabs");
   await page.waitForFunction(()=>{const i=document.querySelector(".roomhead .sl-genre-scene");return i?.complete&&i.naturalWidth>0});
   const scene=await page.$eval(".roomhead .sl-genre-scene",i=>({origin:i.dataset.sceneOrigin,src:i.getAttribute("src")?.slice(0,180),width:i.getBoundingClientRect().width,height:i.getBoundingClientRect().height,naturalWidth:i.naturalWidth,visible:getComputedStyle(i).visibility!=="hidden"&&getComputedStyle(i).display!=="none",credited:i.dataset.sceneOrigin==="original"||!!i.parentElement.querySelector(".sl-genre-banner-credit:not([hidden])")}));
   assert.ok(scene.visible&&scene.credited&&scene.width>=100&&scene.height>=100,genre+" decoded scene photograph and credit");
