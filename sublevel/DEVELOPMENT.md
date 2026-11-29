@@ -8,6 +8,13 @@ The GitHub copy is authoritative; downloaded copies may become stale. If GitHub 
 
 ## Latest resume point — 29 November 2026, UK time
 
+### Genre layout and mobile navigation — 29 November
+
+- Use Discover 10 and Top 10 as the visual references for room track lists. New releases, guest and archive editions, and listening references now use the same artwork slot, track typography, playback and queue controls, and expanded dossier. Keep weekly release groups and verified chart rankings intact. The revised mobile tab rail keeps the labels on one compact line and scrolls horizontally when needed. The track details arrows remain visible on small screens. The design still uses the handover's charcoal, teal, wordmark, artwork and navigation.
+- Source-dated, style-tagged releases now appear in the D&B subgenre release panels when their original release list is empty. The original D&B calendar and upcoming controls remain in the subgenre panels. Subgenres without a verified chart use the original empty state. Narrow Magazine artwork now fits the article column at 320px.
+- No catalogue, chart, playback identity or Discover edition data changed. Keep daily content rotation separate from layout work.
+- Release `07c47be` went live in Render deployment `dep-dc63s797lnhs73du60q0` at 15:06 UK. All 33 Render browser checks passed with zero uncaught page errors. Local checks covered the six main routes and twenty rooms at 320, 390, 601, 768 and 1280px. The 320px check also covered the 18 D&B subgenre pages and the edition archive. Physical phones and provider audio remain outside these browser checks.
+
 ### Expanded track details and handover audit — 29 November
 
 - Discover 10, Top 10 and genre releases now show the verified release date or year above BPM and key. Expanded panels use the shared reading font and show the available credits, label, edition, duration, tracklist, listening notes, research and source links. New release details open across the card width. Ten Drum & Bass chart recordings have reviewed release dates, durations and source links. Brown Paper Bag uses the date of the listed remix catalogue edition. Four recordings gained retailer-listed BPM and key. Missing facts stay blank in the expanded panel. Chart facts use the exact ranked source URL, title and artist, and daily publication validates that they are preserved.
