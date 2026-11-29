@@ -241,6 +241,28 @@ const server=http.createServer((req,res)=>{
  finally{await page.evaluate(()=>window.__slDiscovery.discover10.rooms["Drum & Bass"].ids.reverse());await clickTab("top10");await clickTab("discover10")}
  assert.equal(await overflow(),false);await nav("Today")
  });
+ await check("Weekly featured genres keep Drum & Bass and preserve the directory",async()=>{
+ const preview=await makePage();
+ try{
+  await preview.evaluateOnNewDocument(()=>{
+   const BrowserDate=Date,fixed=BrowserDate.parse("2026-11-30T12:00:00Z");
+   window.Date=class extends BrowserDate{
+    constructor(...args){super(...(args.length?args:[fixed]))}
+    static now(){return fixed}
+   };
+  });
+  await preview.goto(origin+"/",{waitUntil:"domcontentloaded"});await preview.waitForSelector(".night-home");
+  await preview.$eval('.bottom [data-nav-label="Genres"]',b=>b.click());
+  await preview.waitForSelector(".sl-featured-genres");
+  const lineup=await preview.$$eval(".sl-featured-genres [data-genre]",bs=>bs.map(b=>b.dataset.genre));
+  assert.equal(lineup[0],"Drum & Bass");assert.equal(new Set(lineup).size,3);
+  assert.equal(await preview.$$eval(".genre",cards=>cards.length),20);
+  await preview.$eval(".sl-featured-genres .sl-genre-back",b=>b.click());
+  assert.ok(await preview.$(".sl-weekly-genres .sl-discover-archive[open]"));
+  await preview.$eval('.sl-featured-genres [data-genre="Drum & Bass"]',b=>b.click());
+  await preview.waitForSelector(".sl-discover-list");
+ }finally{await preview.close()}
+ });
  await check("Discover 10 historical edition selector and weekly directory",async()=>{
  await nav("Today");await nav("Genres");await page.waitForSelector(".sl-weekly-genres");
  const section=await page.$eval(".sl-weekly-genres",n=>({archive:!!n.querySelector(".sl-discover-archive"),closed:!n.querySelector("details")?.open}));assert.ok(section.archive&&section.closed);

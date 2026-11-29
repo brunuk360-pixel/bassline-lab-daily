@@ -187,19 +187,39 @@ app.addEventListener("click",event=>{
 const editionChoices=name=>[D.discover10?.rooms?.[name],...(D.discover10?.archive?.[name]||[])].filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date));
 const archiveSelection=new Map();
 function chooseEdition(name){const choices=editionChoices(name);return choices.find(e=>e.date===archiveSelection.get(name))||choices[0]}
+const featuredStart="2026-11-30",residentGenre="Drum & Bass";
+function londonWeek(){
+ const day=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ const monday=new Date(day+"T00:00:00Z");
+ monday.setUTCDate(monday.getUTCDate()-((monday.getUTCDay()+6)%7));
+ return monday.toISOString().slice(0,10)
+}
+function featuredGenres(feed,week){
+ // A date seed gives every visitor the same draw throughout the edition.
+ const score=name=>{
+  let hash=2166136261;
+  for(const character of week+"|"+name)hash=Math.imul(hash^character.codePointAt(0),16777619);
+  hash=Math.imul(hash^(hash>>>16),0x45d9f3b);
+  return (hash^(hash>>>16))>>>0
+ };
+ const native=new Set(D.nativeCatalogue.map(r=>r.genre));
+ const candidates=[...native].filter(name=>name!==residentGenre&&feed.rooms?.[name]?.ids?.length===10);
+ candidates.sort((a,b)=>score(a)-score(b)||a.localeCompare(b));
+ return [residentGenre,...candidates.slice(0,2)]
+}
 function weeklyDirectory(){
  const feed=D.discover10,api=window.SUBLEVELDiscover10;
  // The native directory can use different wrappers across legacy layouts.
  // Mount as a full-width sibling after its cards, not inside a guessed wrapper.
- const onDirectory=document.querySelector(".bottom button.active")?.dataset.navLabel==="Genres"&&!app.querySelector(".roomhead")&&!!app.querySelector(".genre");
- if(!feed||!api||!onDirectory){app.querySelector(".sl-weekly-genres")?.remove();return}
- const host=app;
- if(host.querySelector(".sl-weekly-genres"))return;
+ const onDirectory=document.querySelector(".bottom button.active")?.dataset.navLabel==="Genres"&&!app.querySelector(".roomhead")&&!!app.querySelector(".genre,.filters");
+ if(!feed||!api||!onDirectory){app.querySelector(".sl-weekly-genres")?.remove();app.querySelector(".sl-featured-genres")?.remove();return}
+ const host=app,week=londonWeek();
+ const existing=host.querySelector(".sl-weekly-genres");
+ if(existing?.dataset.week===week)return;
+ existing?.remove();host.querySelector(".sl-featured-genres")?.remove();
  const weeks=Object.keys(feed.weeks||{}).sort().reverse();
- const section=make("section","sl-weekly-genres");
- section.append(make("span","sl-genre-kicker","SUBLEVEL / WEEKLY DISCOVERY"),make("h2",null,"Guest genres"));
- const latest=weeks[0],active=latest?feed.weeks[latest]:[];
- if(latest)section.append(make("p","sl-discover-date","Week commencing "+latest));
+ const section=make("section","sl-weekly-genres");section.dataset.week=week;
+ const active=feed.weeks?.[week]||[];
  const shelf=make("div","sl-weekly-shelf"),results=make("div","sl-weekly-results");
  function showGenre(name,date){
   const edition=editionChoices(name).find(e=>e.date===date);
@@ -212,7 +232,7 @@ function weeklyDirectory(){
   results.append(list)
  }
  for(const name of active){const e=editionChoices(name)[0];if(e)shelf.append(button(name+" ↗",()=>showGenre(name,e.date),"sl-weekly-genre"))}
- if(!shelf.children.length)shelf.append(make("p","sl-discover-date","New guest genres will appear after a verified weekly edition is published."));
+ if(shelf.childElementCount)section.append(make("h2",null,"Guest genres"),shelf);
  const history=make("details","sl-discover-archive");history.append(make("summary",null,"Previous genre editions"));
  const genres=[...new Set([...Object.keys(feed.rooms||{}),...Object.keys(feed.archive||{}),...weeks.flatMap(w=>feed.weeks[w])])].filter(n=>editionChoices(n).length).sort();
  const label=make("label",null,"Genre"),genre=make("select"),dateLabel=make("label",null,"Edition date"),date=make("select");
@@ -221,7 +241,29 @@ function weeklyDirectory(){
  const refresh=()=>{date.replaceChildren();for(const e of editionChoices(genre.value)){const opt=make("option",null,e.date);opt.value=e.date;date.append(opt)}};
  genre.addEventListener("change",refresh);refresh();label.append(genre);dateLabel.append(date);
  const view=button("View edition",()=>showGenre(genre.value,date.value),"sl-genre-back");view.disabled=!genres.length;
- history.append(label,dateLabel,view);section.append(shelf,history,results);const credit=make("a","sl-genre-source","Scene photography credits ↗");credit.href="photo-credits.html";credit.target="_blank";credit.rel="noopener noreferrer";section.append(credit);host.append(section)
+ history.append(label,dateLabel,view);section.append(history,results);
+ if(week>=featuredStart){
+  const featured=make("section","sl-featured-genres");
+  featured.setAttribute("aria-label","Featured genres");
+  const lineup=make("div","sl-weekly-shelf");
+  const openGenre=name=>{
+   const card=()=>[...host.querySelectorAll(".genre")].find(n=>norm(n.querySelector(".genre-name")?.textContent)===norm(name));
+   if(card()){card().click();return}
+   [...host.querySelectorAll(".filters button")].find(n=>n.textContent.trim()==="All")?.click();
+   requestAnimationFrame(()=>card()?.click())
+  };
+  for(const name of featuredGenres(feed,week)){
+   const tile=button(name,()=>openGenre(name),"sl-weekly-genre");tile.dataset.genre=name;lineup.append(tile)
+  }
+  const archiveLink=button("Previous genre editions",()=>{
+   history.open=true;history.querySelector("summary").focus({preventScroll:true});history.scrollIntoView({block:"start"})
+  },"sl-genre-back");
+  featured.append(make("h2",null,"Featured genres"),lineup,archiveLink);
+  const firstCard=host.querySelector(".genre");
+  const grid=firstCard?.parentElement;
+  if(grid&&grid!==host)grid.before(featured);else if(firstCard)firstCard.before(featured);else host.prepend(featured)
+ }
+ const credit=make("a","sl-genre-source","Scene photography credits ↗");credit.href="photo-credits.html";credit.target="_blank";credit.rel="noopener noreferrer";section.append(credit);host.append(section)
 }
 function clearDiscover(){
  app.querySelector(".sl-discover-daily")?.remove();
