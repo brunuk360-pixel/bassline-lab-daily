@@ -7,10 +7,11 @@ const find=(title,artist)=>{const rows=(D.trackMetrics||[]).filter(r=>identity(r
 const chip=(text,cls,source)=>{const n=document.createElement(source?"a":"span");n.className="sl-metric "+cls;n.textContent=text;if(source){n.href=source;n.target="_blank";n.rel="noopener noreferrer";n.title="Catalogue estimate — open source";n.addEventListener("click",e=>e.stopPropagation())}return n};
 function append(host,title,artist,{bpm=false,key=false,album=false,date="",dateLabel="Release date"}={}){
  if(!host)return;
- if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&!host.querySelector(".sl-track-date")){
-  const time=document.createElement("time");
+ const fullDate=/^\d{4}-\d{2}-\d{2}$/.test(date);
+ if((fullDate||/^\d{4}$/.test(date))&&!host.querySelector(".sl-track-date")){
+  const time=document.createElement(fullDate?"time":"span");
   time.className="sl-track-date";
-  time.dateTime=date;
+  if(fullDate)time.dateTime=date;
   time.textContent=date;
   time.setAttribute("aria-label",dateLabel+" "+date);
   time.title=dateLabel;

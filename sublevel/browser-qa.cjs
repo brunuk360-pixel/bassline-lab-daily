@@ -212,6 +212,13 @@ const server=http.createServer((req,res)=>{
  const audit=()=>page.evaluate(()=>{const D=window.__slDiscovery,E=D.discover10.rooms["Drum & Bass"];const rows=[...document.querySelectorAll(".sl-discover-row")];return {ids:rows.map(r=>r.dataset.recordId),expected:E.ids,valid:rows.every(r=>{const id=r.dataset.recordId,m=D.items.find(x=>x[0]===id),img=r.querySelector(".cover img");return !!m&&r.querySelector(".tracktitle strong").textContent===m[1]&&r.querySelector(".tracktitle small").textContent===m[2]&&img?.getAttribute("src")===D.artwork[id]}),date:document.querySelector(".sl-discover-date")?.textContent,stamp:E.date,visible:[...document.querySelectorAll("#app .track")].filter(n=>n.getClientRects().length).length}});
  let a=await audit();assert.deepEqual(a.ids,a.expected);assert.ok(a.valid&&a.date.includes(a.stamp));assert.equal(a.visible,10);
  const clickTab=async key=>{await page.evaluate(key=>[...document.querySelectorAll("#app .tabs button")].find(b=>b.textContent.toLowerCase().replace(/[^a-z0-9]/g,"")===key).click(),key);await settle()};
+ const datesMatch=await page.$$eval(".sl-discover-row",rows=>rows.every(row=>{
+  const date=window.SUBLEVELDiscover10.record(row.dataset.recordId).date;
+  const rendered=row.querySelector(".sl-track-date");
+  const expected=/^\d{4}(?:-\d{2}-\d{2})?$/.test(date)?date:"";
+  return (rendered?.textContent||"")===expected&&(!rendered||rendered.nextElementSibling?.classList.contains("sl-metrics"));
+ }));
+ assert.ok(datesMatch,"Verified release years and dates appear above BPM and key");
  await clickStable(".sl-discover-row .play[data-sl-native-play=true]");await page.waitForSelector(".sl-player iframe");await clickStable('.sl-player button[aria-label="Stop and close player"]');
  await clickStable(".sl-discover-row .expandarrow");assert.ok(await page.$(".sl-discover-row .sl-discover-detail:not([hidden])"));
  assert.ok(await page.$(".sl-discover-row .sl-discover-detail:not([hidden]) .sl-track-overview .sl-d-release-meta"));
