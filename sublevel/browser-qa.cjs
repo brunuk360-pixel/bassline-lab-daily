@@ -442,6 +442,10 @@ const server=http.createServer((req,res)=>{
  });
  await check("Source-reviewed release tracklist in listening room",async()=>{
  await nav("Today");await page.waitForSelector(".sl-d-entry");await clickStable(".sl-d-entry");await page.waitForSelector(".sl-discovery-dialog[open]");
+ await page.evaluate(()=>[...document.querySelectorAll(".sl-d-daily-link")].find(b=>b.textContent.includes("Browse new release archive")).click());
+ await page.waitForSelector('.sl-discovery-dialog[data-room="dailyarchive"] .sl-d-search');
+ await page.type(".sl-d-catalogue .sl-d-search","Bindweed");
+ await page.evaluate(()=>[...document.querySelectorAll(".sl-d-results .sl-release-week")].forEach(group=>{group.open=true}));
  const launched=await page.evaluate(()=>{const row=Array.from(document.querySelectorAll(".sl-d-record")).find(r=>r.querySelector("h3")?.textContent==="Bindweed (Limonata Mix)");const b=row?.querySelector(".sl-d-daily-detail")||Array.from(row?.querySelectorAll("button")||[]).find(x=>x.textContent.includes("Listen / details"));if(!b)return false;b.click();return true});assert.ok(launched,"Expected curated Dusky release");
  await page.waitForSelector(".sl-d-release-tracks");
  const actual=await page.evaluate(()=>Array.from(document.querySelectorAll(".sl-d-release-tracks li"),r=>[r.querySelector("strong").textContent,r.querySelector("time").textContent]));const expected=await page.evaluate(()=>window.__slDiscovery.releaseFacts["dusky-bindweed"].tracks);assert.deepEqual(actual,expected);

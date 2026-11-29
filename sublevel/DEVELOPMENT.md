@@ -1,12 +1,20 @@
 # SUBLEVEL — development handover and living roadmap
-Last verified: 28 November 2026, UK time. This file is the project handover, not a claim that all listed features are complete.
+Last verified: 29 November 2026, UK time. This file is the project handover, not a claim that all listed features are complete.
 
 ## Start a new chat here
 Read [AGENTS.md](AGENTS.md) for the standing product and preservation checks.
 Ask ChatGPT: "Resume SUBLEVEL development. Read sublevel/DEVELOPMENT.md in brunuk360-pixel/bassline-lab-daily on GitHub main. Verify the current live deployment, review the next unfinished task, and continue the agreed roadmap. Update the handover after each development pass."
 The GitHub copy is authoritative; downloaded copies may become stale. If GitHub is not connected in a new chat, connect it and Render before changing the project. Do not rebuild from scratch.
 
-## Latest resume point — 28 November 2026, UK time
+## Latest resume point — 29 November 2026, UK time
+
+### Expanded track details and handover audit — 29 November
+
+- Discover 10, Top 10 and genre releases now show the verified release date or year above BPM and key. Expanded panels use the shared reading font and show the available credits, label, edition, duration, tracklist, listening notes, research and source links. New release details open across the card width. Ten Drum & Bass chart recordings have reviewed release dates, durations and source links. Brown Paper Bag uses the date of the listed remix catalogue edition. Four recordings gained retailer-listed BPM and key. Missing facts stay blank in the expanded panel. Chart facts use the exact ranked source URL, title and artist, and daily publication validates that they are preserved.
+- Compared the handover's pinned revision `8e4bc5f` with the current source. All 114 original catalogue records, 200 original room entries and 30 recordings in the three handover Discover selections remain in the catalogue or original lists. The original credits, release tracklists, research, artist profiles, sample connections, verified player links and artwork references were preserved. The three same-date editorial selections were revised earlier to remove chart overlaps. The original list and dossier UI remain accessible from each genre. The shared charcoal canvas matches the handover. The pure-black experiment was deliberately reverted before this pass.
+- Focused Chromium checks expanded all 200 Discover cards at 320, 390, 430 and 1280px and verified that dates, sources and typography survived expansion without document overflow. Tested the original Drum & Bass dossier, chart details and New releases at phone and desktop widths. Confirmed Space Grotesk loaded on all six main routes, with a shared charcoal body. Physical handsets and actual provider audio are outside these checks.
+- Release `2d8e343` went live as Render deployment `dep-dc60ukmi0phs73fegv40` at 11:45:30 UK. Render passed 32 of 33 browser checks with zero uncaught page errors. The remaining check searched the date-dependent Daily Dig for the Dusky release. Verified the exact 12-track listing from the release archive on the public build and updated that check to use the archive at any date. The public homepage served the new release and focused public-build checks passed at 320, 390 and 1280px.
+- The scheduled 29 November Daily Dig run researched ten release candidates and published zero rooms. The site still serves all 20 editions dated 28 November. The next scheduled run is 30 November at 08:00 UK. Keep the present editions until a verified rollover can publish complete rooms and preserve the previous editions in the archive.
 
 ### Reversed true-black background change — 28 November
 
