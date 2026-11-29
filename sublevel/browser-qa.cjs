@@ -342,6 +342,17 @@ const server=http.createServer((req,res)=>{
   await page.evaluate(()=>[...document.querySelectorAll("#app .sl-unified-genre-tabs button")].find(b=>b.textContent.toLowerCase().replace(/[^a-z0-9]/g,"")==="discover10").click());await settle();
   assert.equal(await page.$(".sl-genre-extra"),null,genre+" restores native discovery");
  }
+ await nav("Genres");
+ await page.evaluate(()=>[...document.querySelectorAll(".genre")].find(card=>/drum.*bass/i.test(card.querySelector(".genre-name")?.textContent)).click());
+ await page.waitForSelector(".room-actions button");
+ await page.evaluate(()=>[...document.querySelectorAll(".room-actions button")].find(b=>b.textContent.includes("Subgenres")).click());
+ await page.waitForFunction(()=>[...document.querySelectorAll("#app button")].some(b=>b.textContent.startsWith("Liquid")));
+ await page.evaluate(()=>[...document.querySelectorAll("#app button")].find(b=>b.textContent.startsWith("Liquid")).click());
+ await page.waitForSelector(".style-page .sl-unified-genre-tabs");
+ await page.evaluate(()=>[...document.querySelectorAll(".style-page .release-tabs button")].find(b=>b.textContent.trim()==="New releases").click());
+ await page.waitForSelector(".style-page .sl-genre-release-list .sl-catalogue-card");
+ assert.ok(await page.$$eval(".style-page button",buttons=>buttons.some(b=>b.textContent.includes("Full D&B calendar"))));
+ assert.equal(await overflow(),false,"Liquid release panel fits");
  console.log("SUBLEVEL all genre tab audit: "+JSON.stringify(reports));
  await nav("Today");
  });

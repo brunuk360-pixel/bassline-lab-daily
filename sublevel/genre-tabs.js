@@ -121,7 +121,7 @@ function show(b,id,name,tabs){
  panel.append(button("← Back to Discover 10",()=>{const d=[...tabs.querySelectorAll("button")].find(n=>key(n)==="discover10");if(d)d.click()},"sl-genre-back"));
  tabs.after(panel);extra=panel;
 }
-app.addEventListener("click",e=>{const b=e.target.closest?.(".tabs button");if(!b||b.closest(".tabs")!==tabBar)return;if(key(b)==="newreleases"&&!b.dataset.slGenreExtraTab){e.preventDefault();e.stopImmediatePropagation();show(b,"newreleases",title(),b.closest(".tabs"));return}if(!b.dataset.slGenreExtraTab)clear()},true);
+app.addEventListener("click",e=>{const b=e.target.closest?.(".tabs button");if(!b||b.closest(".tabs")!==tabBar)return;if(key(b)==="newreleases"&&!b.dataset.slGenreExtraTab&&notes[norm(title())]){e.preventDefault();e.stopImmediatePropagation();show(b,"newreleases",title(),b.closest(".tabs"));return}if(!b.dataset.slGenreExtraTab)clear()},true);
 const genrePalettes={"drumbass":["#112c2a","#c6ed75"],"ukgarage":["#38203e","#dda2ef"],"house":["#3b3022","#f0c68c"],"techhouse":["#302f23","#79c9b7"],"techno":["#252b3a","#9eb7fa"],"trance":["#30263e","#bca5ff"],"dubstep":["#392a22","#ffb277"],"breakbeatbigbeat":["#342c20","#e8cc81"],"hiphop":["#3a2a24","#edb28a"],"grime":["#25352b","#b9da91"],"rb":["#392538","#efa8cd"],"soul":["#3d2e25","#eac18c"],"funkdisco":["#402d35","#ffb0c9"],"rock":["#382b28","#efaa94"],"indiealternative":["#2c3430","#b7d2a9"],"metal":["#362526","#f5a5a0"],"pop":["#392c42","#e8bafa"],"afrobeats":["#3d3220","#f2cd76"],"reggaedub":["#253627","#e4d28b"],"triphopdowntempo":["#29313b","#a9c8de"]};
 // Keep original credited scene assets where discoverable; a local licensed
 // editorial photograph is a visible fallback, never substituted as record art.
@@ -283,6 +283,20 @@ function styleGenreCards(){
   }
  }
 }
+function mountStyleReleases(name,tabs){
+ const style=tabs.closest(".style-page");
+ const header=[...style?.querySelectorAll(".style-feature > h2")||[]].find(h=>h.textContent==="New releases");
+ const placeholder=header?.nextElementSibling;
+ if(!placeholder?.matches("p")||style.querySelector(".sl-genre-release-list"))return;
+ const key=norm(name),api=window.SUBLEVELDiscover10;
+ const records=D.items.filter(([, , ,date,genre,tag])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&["New release","Reissue","Remix","Remix album","Discovery track"].includes(tag)&&
+  genre.split("/").some(part=>norm(part).replace(/(?:drumandbass|drumbass|db)$/,"")===key)
+ ).map(([id])=>api.record(id)).filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date));
+ if(!records.length)return;
+ const weeks=window.SUBLEVELReleaseWeeks(records,(r,list)=>catalogueCard(r,list),false,true);
+ weeks.classList.add("sl-genre-release-list");
+ placeholder.replaceWith(weeks)
+}
 function mount(){
  styleGenreCards();weeklyDirectory();
  const name=title(),tabs=app.querySelector(".roomhead")&&app.querySelector(".tabs");
@@ -299,7 +313,7 @@ function mount(){
  // Same five core tab order, without deleting extra native sections.
  let previous=null;
  for(const [id] of standard){const b=all.find(n=>key(n)===id);if(!b)continue;if(previous&&previous.nextElementSibling!==b)previous.after(b);previous=b}
- tabs.classList.add("sl-unified-genre-tabs");mountDiscover(name,tabs)
+ tabs.classList.add("sl-unified-genre-tabs");mountDiscover(name,tabs);mountStyleReleases(name,tabs)
 }
 let pending=false;const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;mount()})}};
 new MutationObserver(schedule).observe(app,{childList:true,subtree:true});schedule();

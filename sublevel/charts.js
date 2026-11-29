@@ -200,6 +200,8 @@ function mount(){
  // captured above and survive native DOM rebuilds without duplicating panels.
  if(chartSelected===null)chartSelected=selected(top)&&!buttons.some(b=>b!==top&&selected(b));
  if(!chartSelected){clearRoomChart();return}
+ const source=sourceFor(name);
+ if(!source&&tabs.closest(".style-page")){clearRoomChart();return}
  app.dataset.slChartMode="top";
  const previous=app.querySelector(".sl-chart-room");
  if(previous?.dataset.chartGenre===name&&previous.previousElementSibling===tabs)return;
