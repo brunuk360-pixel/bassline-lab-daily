@@ -8,6 +8,13 @@ The GitHub copy is authoritative; downloaded copies may become stale. If GitHub 
 
 ## Latest resume point — 29 November 2026, UK time
 
+### Weekly featured genre rotation — 29 November
+
+- Starting with the 30 November UK edition, the Genres page features Drum & Bass and two verified core rooms drawn using the London week as the seed. The same lineup stays in place for the week. The first draw is Drum & Bass, Funk & Disco and Tech House. The next simulated week drew Drum & Bass, R&B and Grime. The feature reuses the original genre links and styling.
+- The permanent directory still contains all twenty core genres. Previous genre editions has a shortcut beside the featured lineup. Its genre and date selectors still open old Discover editions and retired guest rooms. Guest genres appear in the current shelf only for their published week.
+- The Daily Dig task now draws weekly guests at random from eligible verified complete editions and preserves older genres in the archive. The existing 08:00 UK schedule remains. The featured lineup does not mark unchanged track lists as newly published.
+- Revision `7eb5ae3` went live at 15:50 UK in Render deployment `dep-dc64h815efls73ag1590`. All 34 browser checks passed. The next week was previewed using a simulated London date at phone and desktop widths. The archive shortcut and native room entry were exercised with the 28 November Drum & Bass recording order intact.
+
 ### Player minimization and mobile Back — 29 November
 
 - The open player registers for browser close requests. On supported Android browsers the system Back action minimizes it to one control bar and keeps the current provider iframe and queue mounted. The next Back action resumes the normal navigation flow. The player also minimizes when users leave a discovery view or navigate between native site routes. The minus and plus buttons offer in-player minimization and reopening.
