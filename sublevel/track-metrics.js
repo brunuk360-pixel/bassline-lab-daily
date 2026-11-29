@@ -5,8 +5,18 @@ const D=window.__slDiscovery||{},app=document.getElementById("app");if(!app)retu
 const identity=s=>String(s||"").normalize("NFC").trim().toLowerCase().replace(/\s+/g," ");
 const find=(title,artist)=>{const rows=(D.trackMetrics||[]).filter(r=>identity(r.title)===identity(title)&&identity(r.artist)===identity(artist));return rows.length===1?rows[0]:null};
 const chip=(text,cls,source)=>{const n=document.createElement(source?"a":"span");n.className="sl-metric "+cls;n.textContent=text;if(source){n.href=source;n.target="_blank";n.rel="noopener noreferrer";n.title="Catalogue estimate — open source";n.addEventListener("click",e=>e.stopPropagation())}return n};
-function append(host,title,artist,{bpm=false,key=false,album=false}={}){
- if(!host||host.querySelector(".sl-metrics")||album)return;
+function append(host,title,artist,{bpm=false,key=false,album=false,date="",dateLabel="Release date"}={}){
+ if(!host)return;
+ if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&!host.querySelector(".sl-track-date")){
+  const time=document.createElement("time");
+  time.className="sl-track-date";
+  time.dateTime=date;
+  time.textContent=date;
+  time.setAttribute("aria-label",dateLabel+" "+date);
+  time.title=dateLabel;
+  host.append(time)
+ }
+ if(host.querySelector(".sl-metrics")||album)return;
  const m=find(title,artist),wrap=document.createElement("span");wrap.className="sl-metrics";
  if(!bpm)wrap.append(chip(m?.bpm?m.bpm+" BPM":"BPM —","sl-metric-bpm"+(!m?.bpm?" sl-metric-pending":""),null));
  if(!key)wrap.append(chip(m?.key||"Key —","sl-metric-key"+(!m?.key?" sl-metric-pending":""),null));

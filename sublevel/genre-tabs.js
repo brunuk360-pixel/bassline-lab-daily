@@ -57,7 +57,7 @@ function show(b,id,name,tabs){
   const re=new RegExp(info[2],"i"),matches=D.items.filter(r=>r[3]&&(["New release","Reissue","Remix","Remix album"].includes(r[5])&&re.test(r[4])||r[5]==="Discovery track"&&r[4]===name)).sort((a,b)=>b[3].localeCompare(a[3]));
   panel.append(make("p","sl-genre-muted","Four weeks of source-dated releases. Open a week to browse its records."));
   const records=matches.map(([id,title,artist,date,genre,tag,url])=>({id,title,artist,date,genre,url,art:D.artwork?.[id]||""}));
-  const rowFor=(r,list)=>{const row=make("article","sl-genre-release");if(r.art){const img=make("img");img.src=r.art;img.alt=r.title+" release artwork";img.loading="lazy";img.addEventListener("error",()=>img.remove(),{once:true});row.append(img)}const text=make("div");text.append(make("strong",null,r.title),make("small",null,r.artist+" · "+r.date));window.SUBLEVELMetrics?.append(text,r.title,r.artist,{album:/\/album\//.test(r.url)});row.append(text);if(window.SUBLEVELPlayer)row.append(window.SUBLEVELPlayer.action(r,list));
+  const rowFor=(r,list)=>{const row=make("article","sl-genre-release");if(r.art){const img=make("img");img.src=r.art;img.alt=r.title+" release artwork";img.loading="lazy";img.addEventListener("error",()=>img.remove(),{once:true});row.append(img)}const text=make("div");text.append(make("strong",null,r.title),make("small",null,r.artist));window.SUBLEVELMetrics?.append(text,r.title,r.artist,{date:r.date,album:/\/album\//.test(r.url)});row.append(text);if(window.SUBLEVELPlayer)row.append(window.SUBLEVELPlayer.action(r,list));
    const details=make("details","sl-genre-release-dossier");details.append(make("summary",null,"Track details"));
    details.addEventListener("toggle",()=>{if(details.open&&details.childElementCount===1){
     const dossier=window.SUBLEVELDiscover10?.dossier(r.id);if(dossier)details.append(dossier)
@@ -214,7 +214,7 @@ function mountDiscover(name,tabs){
   const line=make("div","trackline"),rank=make("span","sl-chart-native-rank",String(i+1).padStart(2,"0"));
   const cover=make("div","cover sl-chart-native-cover"),img=make("img");img.src=r.art;img.alt=r.title+" artwork";img.loading="lazy";img.decoding="async";
   img.addEventListener("error",()=>{img.remove();cover.classList.add("sl-chart-cover-unavailable");cover.setAttribute("aria-label","Artwork unavailable")},{once:true});cover.append(img);
-  const copy=make("div","tracktitle");copy.append(make("strong",null,r.title),make("small",null,r.artist));window.SUBLEVELMetrics?.append(copy,r.title,r.artist);
+  const copy=make("div","tracktitle");copy.append(make("strong",null,r.title),make("small",null,r.artist));window.SUBLEVELMetrics?.append(copy,r.title,r.artist,{date:r.date});
   const playable=window.SUBLEVELPlayer?.available(r);
   const play=button("▶",()=>window.SUBLEVELPlayer?.play(r,records),"play sl-discover-play");if(playable)play.dataset.slNativePlay="true";play.setAttribute("aria-label",(playable?"Play ":"Find playback for ")+r.title+(playable?" here":""));
   const queue=button("+",()=>{window.SUBLEVELPlayer?.addNext(r);queue.textContent="✓"},"iconbtn");queue.setAttribute("aria-label","Queue "+r.title);
@@ -226,10 +226,6 @@ function mountDiscover(name,tabs){
    if(detail.hidden||detail.childElementCount)return;
    const dossier=api.dossier(r.id);if(dossier)detail.append(dossier);
    const links=make("div","sl-d-actions");
-   for(const [label,url] of [["Release source ↗",r.url],["Artwork source ↗",r.artSource]]){
-    if(!url)continue;
-    const source=make("a","sl-genre-source",label);source.href=url;source.target="_blank";source.rel="noopener noreferrer";links.append(source)
-   }
    links.prepend(button("Listening room",()=>api.details(r.id,edition.ids),"sl-d-button"));
    const save=api.save(r.id);if(save)links.append(save);
    detail.append(links)

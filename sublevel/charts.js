@@ -17,11 +17,15 @@ function nativeShell(sample,tag,classes=""){
  const el=make(sample&&safeTags.includes(sample.tagName)?sample.tagName.toLowerCase():tag,sample?.className||classes);
  return el
 }
+function appendMetrics(copy,r){
+ const facts=window.__slDiscovery?.chartTrackDetails?.[r.url];
+ const date=facts?.title===r.title&&facts.artist===r.artist?facts.date:"";
+ window.SUBLEVELMetrics?.append(copy,r.title,r.artist,{date,dateLabel:facts?.dateLabel});
+}
 function appendTrackDossier(details,r,chart){
- const meta=make("p","sl-chart-meta","Rank "+r.rank+" · "+chart.source);
- details.append(meta);
- const dossier=window.SUBLEVELDiscover10?.recordingDossier(r.title,r.artist);
+ const dossier=window.SUBLEVELDiscover10?.recordingDossier(r,chart);
  if(dossier)details.append(dossier);
+ else details.append(make("p","sl-chart-meta","Rank "+r.rank+" · "+chart.source));
 }
 function nativeChartRows(chart,template){
  const original=template?.querySelector(".track"),sample=original?.querySelector(".trackline"),sampleTitle=sample?.querySelector(".tracktitle"),sampleCover=sample?.querySelector(".cover");
@@ -39,7 +43,7 @@ function nativeChartRows(chart,template){
   if(r.art){const img=make("img");img.src=r.art;img.alt="";img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>{img.remove();cover.classList.add("sl-chart-cover-unavailable")},{once:true});cover.append(img)}else cover.classList.add("sl-chart-cover-unavailable");
   const copy=nativeShell(sampleTitle,"div","tracktitle");copy.classList.add("tracktitle");
   const title=nativeShell(sampleTitle.querySelector("strong,b"),"strong");title.textContent=r.title;title.classList.add("sl-chart-native-title");
-  const artist=nativeShell(sampleTitle.querySelector("small"),"small");artist.textContent=r.artist;copy.append(title,artist);window.SUBLEVELMetrics?.append(copy,r.title,r.artist);
+  const artist=nativeShell(sampleTitle.querySelector("small"),"small");artist.textContent=r.artist;copy.append(title,artist);appendMetrics(copy,r);
   const track=tracks[r.rank-1],playable=window.SUBLEVELPlayer?.available(track);
   const details=make("div","sl-chart-native-detail");details.hidden=true;
   const expand=action(sampleExpand?.className||"iconbtn expandarrow","Expand "+r.title,"⌄",()=>toggle());
@@ -75,7 +79,7 @@ function chartPanel(genre,template=null){
  const list=make("ol","sl-chart-list");const tracks=chart.rows.map(r=>({id:"chart:"+chart.id+":"+r.title+":"+r.artist,title:r.title,artist:r.artist,url:r.url||r.embedUrl||"https://music.youtube.com/search?q="+encodeURIComponent(r.artist+" "+r.title),embedUrl:r.embedUrl,alternateEmbedUrl:r.alternateEmbedUrl,embedSpec:r.embedSpec}));for(const r of chart.rows){
  const row=make("li","sl-chart-row");row.append(make("span","sl-chart-rank",String(r.rank).padStart(2,"0")));
  if(r.art){const img=make("img","sl-chart-cover");img.src=r.art;img.alt="";img.loading="lazy";img.addEventListener("error",()=>img.remove(),{once:true});row.append(img)}
- const copy=make("div","sl-chart-copy");copy.append(make("strong",null,r.title),make("small",null,r.artist));window.SUBLEVELMetrics?.append(copy,r.title,r.artist);row.append(copy,link(r.url||r.embedUrl?"Listen / release ↗":"Find music ↗",r.url||r.embedUrl||"https://music.youtube.com/search?q="+encodeURIComponent(r.artist+" "+r.title)));const track=tracks[r.rank-1];if(window.SUBLEVELPlayer?.available(track)){const play=make("button","sl-chart-link sl-chart-play","▶ Play here");play.type="button";play.addEventListener("click",()=>window.SUBLEVELPlayer.play(track,tracks));row.append(play)}
+ const copy=make("div","sl-chart-copy");copy.append(make("strong",null,r.title),make("small",null,r.artist));appendMetrics(copy,r);row.append(copy,link(r.url||r.embedUrl?"Listen / release ↗":"Find music ↗",r.url||r.embedUrl||"https://music.youtube.com/search?q="+encodeURIComponent(r.artist+" "+r.title)));const track=tracks[r.rank-1];if(window.SUBLEVELPlayer?.available(track)){const play=make("button","sl-chart-link sl-chart-play","▶ Play here");play.type="button";play.addEventListener("click",()=>window.SUBLEVELPlayer.play(track,tracks));row.append(play)}
  const details=make("details","sl-chart-row-dossier");
  details.append(make("summary",null,"Track details"));
  details.addEventListener("toggle",()=>{if(details.open&&!details.dataset.dossier){appendTrackDossier(details,r,chart);details.dataset.dossier="true"}});

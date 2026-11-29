@@ -141,7 +141,7 @@ def validate_daily_transition(previous, candidate):
     for key, row in previous_rows.items():
         assert next_rows.get(key) == row, f"Permanent recording changed: {key}"
     for field in ("reviewedArtwork", "reviewedEmbeds", "reviewedVideos",
-                  "releaseFacts", "dailyEditorial", "trackDetails", "research"):
+                  "releaseFacts", "dailyEditorial", "trackDetails", "chartTrackDetails", "research"):
         entries = candidate.get(field, {})
         for key, value in previous.get(field, {}).items():
             assert entries.get(key) == value, f"Published {field} changed: {key}"

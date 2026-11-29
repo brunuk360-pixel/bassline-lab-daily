@@ -184,7 +184,16 @@ const server=http.createServer((req,res)=>{
  const chartStyle=await styleOf();console.log("SUBLEVEL native Top 10 card style: "+JSON.stringify(chartStyle));
  for(const field of ["row","line","cover","title","artist"])assert.deepEqual(chartStyle[field],discoverStyle[field],"Native style parity: "+field);
  const controlCounts=await page.evaluate(()=>Array.from(document.querySelectorAll(".sl-chart-native-row"),r=>r.querySelectorAll(".trackline > .play,.trackline > .iconbtn").length));assert.ok(controlCounts.every(n=>n===3),"Three native-style track actions per ranked card");
- await page.click(".sl-chart-native-row .tracktitle");assert.equal(await page.$eval(".sl-chart-native-row .sl-chart-native-expand",n=>n.getAttribute("aria-expanded")),"true");assert.ok(await page.$(".sl-chart-native-detail:not([hidden]) a[href^='https://']"));assert.match(await page.$eval(".sl-chart-native-detail:not([hidden]) .sl-chart-meta",n=>n.textContent),/^Rank 1/);
+ await page.click(".sl-chart-native-row .tracktitle");assert.equal(await page.$eval(".sl-chart-native-row .sl-chart-native-expand",n=>n.getAttribute("aria-expanded")),"true");assert.ok(await page.$(".sl-chart-native-detail:not([hidden]) a[href^='https://']"));const dossier=await page.$eval(".sl-chart-native-detail:not([hidden]) .sl-track-overview",n=>Object.fromEntries([...n.querySelectorAll("dt")].map(dt=>[dt.textContent,dt.nextElementSibling.textContent])));
+ assert.equal(dossier["Chart position"],"1");
+ const dates=await page.$$eval(".sl-chart-inline .sl-chart-native-row",rows=>rows.map(row=>{
+  const fact=Object.values(window.__slDiscovery.chartTrackDetails||{}).find(f=>f.title===row.querySelector(".sl-chart-native-title").textContent&&f.artist===row.querySelector(".tracktitle small").textContent);
+  const date=row.querySelector(".sl-track-date");
+  return {expected:fact?.date,actual:date?.dateTime,ordered:!date||date.nextElementSibling?.classList.contains("sl-metrics")};
+ }));
+ for(const {expected,actual,ordered} of dates){assert.equal(actual,expected);assert.ok(ordered)}
+ if(dates[0].expected){assert.equal(dossier["Release date"]||dossier["Edition date"],dates[0].expected);assert.ok(dossier.Duration)}
+ assert.equal(await overflow(),false);
  await page.click(".sl-chart-native-row .sl-chart-native-expand");assert.equal(await page.$eval(".sl-chart-native-row .sl-chart-native-expand",n=>n.getAttribute("aria-expanded")),"false");
  const playable=await page.evaluate(()=>Array.from(document.querySelectorAll(".sl-chart-native-row button.sl-chart-native-play")).map(x=>x.getAttribute("aria-label")));assert.ok(playable.length>=3,"Three or more verified D&B chart player identities");
  await page.click(".sl-chart-native-row button.sl-chart-native-play");await page.waitForSelector(".sl-player iframe");assert.ok(await page.$(".sl-player iframe"));await page.click('.sl-player button[aria-label="Stop and close player"]');

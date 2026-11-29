@@ -306,15 +306,20 @@ function permanentTrackFacts(r){
  if(facts?.title!==r.title||facts.artist!==r.artist||facts.source!==r.url)return [];
  return [["Catalogue release",facts.collection],["Catalogue date",facts.catalogueDate],["Duration",facts.duration]].filter(([,value])=>value)
 }
-function inlineTrackDetails(r){
+function inlineTrackDetails(r,chart){
  const panel=create("div","sl-track-overview");
+ const facts=D.releaseFacts?.[r.id];
+ const verified=facts?.title===r.title&&facts.artist===r.artist&&facts.source===r.url?facts:null;
+ const label=verified?.label||labelsData.find(([, ,ids])=>ids.includes(r.id))?.[0];
+ panel.append(create("h3","sl-track-detail-title",r.title),create("p","sl-d-muted",r.artist));
  const grid=create("dl","sl-d-release-meta");
- for(const [key,value] of [["Genre",r.genre],["Release date",r.date],...permanentTrackFacts(r)]){
+ for(const [key,value] of [["Genre",r.genre],[r.dateLabel||"Release date",r.date],["Release",r.collection],["Label",r.label||label],["Duration",r.duration],["Chart position",chart?.rank],["Chart source",chart?.source],...permanentTrackFacts(r)]){
   if(!value)continue;
   const field=create("div");field.append(create("dt",null,key),create("dd",null,value));grid.append(field)
  }
  panel.append(grid);
- window.SUBLEVELMetrics?.append(panel,r.title,r.artist);
+ if(window.SUBLEVELMetrics?.find(r.title,r.artist))window.SUBLEVELMetrics.append(panel,r.title,r.artist);
+ if(verified?.credits&&!verified.tracks?.length)panel.append(create("p","sl-d-muted",verified.credits));
  if(D.dailyEditorial?.[r.id]||D.profiles.some(p=>p[3].includes(r.id)))panel.append(dailyStory(r));
  else if(r.note){const notes=create("section","sl-d-release-editorial");notes.append(create("h3",null,"Listening notes"),create("p",null,r.note));panel.append(notes)}
  const details=releaseTracklist(r);if(details)panel.append(details);
@@ -322,6 +327,15 @@ function inlineTrackDetails(r){
  if(connections.some(c=>c.from===r.id||c.to===r.id)){
   panel.append(create("h3",null,"Sample & remix connections"),connectionPanel(r.id,"All",(id,list)=>{open("hub");startListening(id,list)}))
  }
+ const sources=create("div","sl-d-actions");
+ const refs=new Map();
+ if(r.factsSource)refs.set(r.factsSource,"Release metadata ↗");
+ if(r.url&&!refs.has(r.url))refs.set(r.url,"Release source ↗");
+ if(chart?.recordUrl&&!refs.has(chart.recordUrl))refs.set(chart.recordUrl,"Ranked recording ↗");
+ if(chart?.url)refs.set(chart.url,"Published chart ↗");
+ if(r.artSource&&!refs.has(r.artSource))refs.set(r.artSource,"Artwork source ↗");
+ for(const [url,name] of refs)sources.append(link(name,url,"sl-genre-source"));
+ if(sources.childElementCount)panel.append(sources);
  return panel
 }
 function dailyShelf(list){
@@ -400,10 +414,16 @@ window.SUBLEVELReleaseWeeks=releaseWeeks;
   record:id=>byId(id),
   save:id=>byId(id)?saveButton(id):null,
   dossier:id=>byId(id)?inlineTrackDetails(byId(id)):null,
-  recordingDossier:(title,artist)=>{
-   const exact=value=>value.trim().toLowerCase().replace(/\s+/g," ");
-   const matches=records.filter(r=>exact(r.title)===exact(title)&&exact(r.artist)===exact(artist));
-   return matches.length===1?inlineTrackDetails(matches[0]):window.SUBLEVELResearch?.panel(title,artist,false)
+  recordingDossier:(row,chart)=>{
+   const exact=value=>String(value||"").normalize("NFC").trim().toLowerCase().replace(/\s+/g," ");
+   const matches=records.filter(r=>exact(r.title)===exact(row.title)&&exact(r.artist)===exact(row.artist));
+   const match=matches.length===1?matches[0]:null;
+   const facts=D.chartTrackDetails?.[row.url];
+   const verified=facts?.title===row.title&&facts.artist===row.artist?facts:null;
+   return inlineTrackDetails({...match,title:match?.title||row.title,artist:match?.artist||row.artist,genre:match?.genre||chart.genre,
+    url:match?.url||row.url||row.embedUrl,artSource:match?.artSource||row.artSource,collection:verified?.collection,
+    date:verified?.date||match?.date,dateLabel:verified?.dateLabel,label:verified?.label,duration:verified?.duration,factsSource:verified?.source},
+    {rank:row.rank,source:chart.source,url:chart.url,recordUrl:row.url})
   },
   details:(id,ids)=>{if(!byId(id))return;open("hub");startListening(id,ids.map(byId).filter(Boolean))}
  });

@@ -122,3 +122,19 @@ html body #app .genre-sleeve[data-sl-sleeve-theme] :is(.vinyl,.vinyl-disc,.recor
 
 .sl-genre-release-dossier{grid-column:1/-1;min-width:0}
 .sl-genre-release-dossier summary{color:var(--sl-teal,#79c9b7);cursor:pointer;min-height:44px;align-content:center}
+
+/* Release metadata uses the same reading face and spacing in each genre tab. */
+.sl-track-date{display:block;color:var(--sl-muted,#b5c5c0);font-family:var(--crate-reading);font-size:12px;line-height:1.45}
+#app .sl-track-overview{min-width:0;width:100%;overflow-wrap:anywhere;font-family:var(--crate-reading)}
+#app .sl-track-overview .sl-track-detail-title{margin:0 0 3px;font-size:18px;line-height:1.2}
+#app .sl-track-overview .sl-track-detail-title+p{margin:0;color:var(--sl-muted)}
+#app .sl-track-overview .sl-d-actions{display:flex;flex-wrap:wrap;gap:8px}
+#app .sl-track-overview .sl-genre-source{min-width:0;white-space:normal}
+#app .sl-genre-release:has(>.sl-genre-release-dossier){
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;
+}
+#app .sl-genre-release:has(>img):has(>.sl-genre-release-dossier){
+ grid-template-columns:45px minmax(0,1fr) auto;
+}
+#app .sl-genre-release-dossier[open]{padding-bottom:10px}
+#app .sl-genre-release-dossier[open]>summary{margin-bottom:8px}

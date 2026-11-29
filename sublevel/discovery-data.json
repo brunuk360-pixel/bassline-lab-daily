@@ -11689,6 +11689,38 @@
     }
   ],
   "trackMetrics": [
+  {
+    "title": "The Alchemist (Original Mix)",
+    "artist": "Jamie Van Goulden",
+    "bpm": 172,
+    "key": "F minor",
+    "note": "Retailer-listed tempo and key",
+    "source": "https://www.traxsource.com/track/14453898/the-alchemist-original-mix"
+  },
+  {
+    "title": "That Thing",
+    "artist": "Unknown Artist",
+    "bpm": 87,
+    "key": "G minor",
+    "note": "Retailer-listed tempo and key",
+    "source": "https://www.traxsource.com/track/13746399/that-thing"
+  },
+  {
+    "title": "BACK 2 LIFE (Extended Mix)",
+    "artist": "Sigma, Soul II Soul, Capo Lee, Zimma, Liv Campbell",
+    "bpm": 98,
+    "key": "D minor",
+    "note": "Retailer-listed tempo and key",
+    "source": "https://www.beatport.com/track/t/29130923?currency=AUD"
+  },
+  {
+    "title": "Brown Paper Bag",
+    "artist": "Roni Size, Reprazent",
+    "bpm": 85,
+    "key": "E minor",
+    "note": "Retailer-listed tempo and key",
+    "source": "https://www.traxsource.com/track/13652303/brown-paper-bag"
+  },
     {
       "title": "No Problem",
       "artist": "Chase & Status",
@@ -14506,6 +14538,98 @@
       "artist": "2Smart",
       "source": "https://gushcollective.bandcamp.com/track/sensiflex",
       "duration": "6:05"
+    }
+  },
+  "chartTrackDetails": {
+    "https://www.traxsource.com/track/12433088/elastic-soul-original-mix": {
+      "title": "Elastic Soul (Original Mix)",
+      "artist": "Alix Perez",
+      "date": "2024-07-26",
+      "collection": "Elastic Soul — Single",
+      "duration": "4:50",
+      "source": "https://www.traxsource.com/track/12433088/elastic-soul-original-mix",
+      "label": "1985 Music"
+    },
+    "https://www.traxsource.com/track/12796032/smokescreen": {
+      "title": "Smokescreen",
+      "artist": "Zero T",
+      "date": "2024-11-01",
+      "collection": "Seventeen",
+      "duration": "5:02",
+      "source": "https://www.traxsource.com/track/12796032/smokescreen",
+      "label": "Integral Records"
+    },
+    "https://www.traxsource.com/track/14453898/the-alchemist-original-mix": {
+      "title": "The Alchemist (Original Mix)",
+      "artist": "Jamie Van Goulden",
+      "date": "2026-03-26",
+      "collection": "Keep Off the Grass EP",
+      "duration": "4:24",
+      "source": "https://www.traxsource.com/track/14453898/the-alchemist-original-mix",
+      "label": "Jazz In Da House"
+    },
+    "https://www.traxsource.com/track/13746399/that-thing": {
+      "title": "That Thing",
+      "artist": "Unknown Artist",
+      "date": "2025-07-11",
+      "collection": "Archives Volume 1",
+      "duration": "6:10",
+      "source": "https://www.traxsource.com/track/13746399/that-thing",
+      "label": "King Of The Bootz"
+    },
+    "https://www.traxsource.com/track/15102058/energy-napes-remix": {
+      "title": "Energy (Napes Remix)",
+      "artist": "Flava D, Stush, Napes",
+      "date": "2026-10-07",
+      "collection": "Energy (Napes Remix)",
+      "duration": "3:48",
+      "source": "https://drumandbassuk.com/artist/flava-d/energy-napes-remix-66296",
+      "label": "Drum&BassArena"
+    },
+    "https://www.traxsource.com/track/13657951/happy-feelings-original-mix": {
+      "title": "Happy Feelings (Original Mix)",
+      "artist": "Soultec",
+      "date": "2025-07-17",
+      "collection": "Happy Feelings / Situations",
+      "duration": "5:11",
+      "source": "https://soultecmusic.bandcamp.com/track/happy-feelings",
+      "label": "soulTec Music"
+    },
+    "https://www.traxsource.com/track/15048845/echoes-of-us-original-mix": {
+      "title": "Echoes Of Us (Original Mix)",
+      "artist": "Technimatic",
+      "date": "2026-10-16",
+      "collection": "Echoes of Us",
+      "duration": "4:09",
+      "source": "https://drumandbassuk.com/artist/technimatic/echoes-of-us-66527",
+      "label": "Technimatic Music"
+    },
+    "https://www.traxsource.com/track/14773474/imminent": {
+      "title": "Imminent",
+      "artist": "Blade (Dnb)",
+      "date": "2026-07-08",
+      "collection": "Imminent",
+      "duration": "5:13",
+      "source": "https://music.apple.com/gb/album/imminent/6778479863?i=6778479864"
+    },
+    "https://www.traxsource.com/track/14741001/back-2-life-extended-mix": {
+      "title": "BACK 2 LIFE (Extended Mix)",
+      "artist": "Sigma, Soul II Soul, Capo Lee, Zimma, Liv Campbell",
+      "date": "2026-06-19",
+      "collection": "BACK 2 LIFE",
+      "duration": "4:01",
+      "source": "https://www.beatport.com/track/t/29130923?currency=AUD",
+      "label": "Day Ones"
+    },
+    "https://www.traxsource.com/track/13652303/brown-paper-bag": {
+      "title": "Brown Paper Bag",
+      "artist": "Roni Size, Reprazent",
+      "date": "2025-06-27",
+      "collection": "Brown Paper Bag (Remixes)",
+      "duration": "9:03",
+      "source": "https://www.traxsource.com/track/13652303/brown-paper-bag",
+      "label": "[PIAS] Recordings Catalogue",
+      "dateLabel": "Edition date"
     }
   }
 }
