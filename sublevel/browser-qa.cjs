@@ -24,6 +24,11 @@ const server=http.createServer((req,res)=>{
  page.on("pageerror",()=>runtimeErrors++);return page};
  page=await makePage();
  await page.goto(origin+"/",{waitUntil:"domcontentloaded",timeout:15000});await page.waitForSelector("#app .night-home");
+ const audit=await page.evaluate(()=>window.SUBLEVELPlayer.auditVideos());
+ console.log("YouTube coverage",audit.total-audit.missing.length,"of",audit.total);
+ for(let i=0;i<audit.missing.length;i+=10)console.log("YouTube links needed",JSON.stringify(audit.missing.slice(i,i+10)));
+ assert.equal(audit.errors.length,0,"YouTube must be the first player when available");
+
  const check=async(name,fn)=>{try{await fn();checks.push(name+" PASS")}catch(e){failures++;checks.push(name+" FAIL ("+(e.name==="AssertionError"?"assertion":"navigation/runtime")+")");console.log("QA diagnostic "+name+": "+String(e.message).slice(0,500));if(name.includes("Back and Forward")){const state=await page.evaluate(()=>({history:history.state?.sublevelNavigationV1,nav:document.querySelector(".bottom button.active")?.dataset.navLabel,room:document.querySelector(".roomhead h1")?.textContent,dialog:document.querySelector(".sl-discovery-dialog[open]")?.dataset.room})).catch(()=>null);console.log("SUBLEVEL_BACK_DIAGNOSTIC "+JSON.stringify(state))}}};
  const settle=()=>new Promise(r=>setTimeout(r,220));
  const clickStable=async selector=>{
