@@ -64,12 +64,31 @@ function choices(r){
  const entries=playerChoices({...r,url:direct?.kind==="album"||direct?.kind==="playlist"?"":r.url},embeds[r.id]);
  if(video?.provider==="youtube"&&frame(video))return [video,...entries.filter(e=>frame(e).src!==frame(video).src)];
  if(entries.some(e=>e.provider==="youtube"))return entries;
- // Reuse only unambiguous, exact title/artist video identities from the reviewed
- // native and chart catalogues. Never promote a search URL or another mix.
- const exact=m=>m.title===r.title&&m.artist===r.artist;
- const candidates=[...(data?.reviewedNativeEmbeds||[]).filter(exact).map(m=>fromURL(m.source)),...(root.__slCharts?.charts||[]).flatMap(c=>c.rows.filter(exact).flatMap(m=>[fromURL(m.embedUrl),fromURL(m.alternateEmbedUrl),fromURL(m.url)]))].filter(e=>e?.provider==="youtube"&&frame(e));
- const unique=new Map(candidates.map(e=>[e.id,e]));
- return unique.size===1?[...unique.values(),...entries]:entries
+ return catalogueChoices(r,entries)
+}
+let videoIndex, indexedCharts;
+function catalogueChoices(r,entries){
+ const key=m=>JSON.stringify([m.artist,m.title].map(x=>String(x||"").normalize("NFC").trim().replace(/\s+/g," ").toLowerCase()));
+ if(!r.artist||!r.title)return entries;
+ if(!videoIndex||indexedCharts!==root.__slCharts){
+  videoIndex=new Map();indexedCharts=root.__slCharts;
+  function add(m,e){
+   if(e?.provider!=="youtube"||!frame(e))return;
+   const k=key(m);
+   if(!videoIndex.has(k))videoIndex.set(k,new Map());
+   videoIndex.get(k).set(e.id,e);
+  }
+  for(const m of records){
+   add(m,embeds[m.id]);add(m,fromURL(m.url));
+   const v=data?.reviewedVideos?.[m.id];
+   if(v&&key(v)===key(m))add(m,fromURL(v.source));
+  }
+  for(const m of data?.reviewedNativeEmbeds||[])add(m,fromURL(m.source));
+  for(const c of indexedCharts?.charts||[])for(const m of c.rows)
+   for(const url of [m.embedUrl,m.alternateEmbedUrl,m.url])add(m,fromURL(url));
+ }
+ const videos=videoIndex.get(key(r));
+ return videos?.size===1?[...videos.values(),...entries]:entries
 }
 function source(r){return choices(r)[0]||null}
 function available(r){return !!frame(source(r))}
