@@ -44,7 +44,7 @@ function editQueue(list,currentIndex,target,operation){
 }
 const providerPriority={youtube:0,spotify:1,apple:2};
 function playerChoices(r,reviewed){
- const choices=[reviewed,fromURL(r?.embedUrl),fromURL(r?.alternateEmbedUrl),r?.embedSpec?.provider==="bandcamp"&&/^https:\/\/[a-z0-9-]+\.bandcamp\.com\/track\/[\w.-]+\/?$/.test(r.embedSpec.source)&&r.embedSpec.kind==="track"?r.embedSpec:null,fromURL(r?.url)].filter(e=>e&&frame(e));
+ const choices=[fromURL(r?.youtubeUrl),reviewed,fromURL(r?.embedUrl),fromURL(r?.alternateEmbedUrl),r?.embedSpec?.provider==="bandcamp"&&/^https:\/\/[a-z0-9-]+\.bandcamp\.com\/track\/[\w.-]+\/?$/.test(r.embedSpec.source)&&r.embedSpec.kind==="track"?r.embedSpec:null,fromURL(r?.url)].filter(e=>e&&frame(e));
  const used=new Set();
  // Keep the original order within each provider rank.
  const unique=choices.filter(e=>{const k=frame(e).src;if(used.has(k))return false;used.add(k);return true});
@@ -85,7 +85,7 @@ function catalogueChoices(r,entries){
   }
   for(const m of data?.reviewedNativeEmbeds||[])add(m,fromURL(m.source));
   for(const c of indexedCharts?.charts||[])for(const m of c.rows)
-   for(const url of [m.embedUrl,m.alternateEmbedUrl,m.url])add(m,fromURL(url));
+   for(const url of [m.youtubeUrl,m.embedUrl,m.alternateEmbedUrl,m.url])add(m.playTitle?{...m,title:m.playTitle}:m,fromURL(url));
  }
  const videos=videoIndex.get(key(r));
  return videos?.size===1?[...videos.values(),...entries]:entries
@@ -232,9 +232,22 @@ function play(r,list=[r]){if(!r)return;compact=false;if(queueDetails)queueDetail
 function step(d){const i=adjacent(d);if(i>=0)select(i,true)}
 function stop(){if(!panel)return;queueDetails.open=false;clearProvider();activeID=null;activeProvider=null;panel.hidden=true;syncCloseWatcher();doc.body.classList.remove("sl-player-open");doc.documentElement.style.setProperty("--sl-player-space","0px")}
 function resume(){if(index>=0){compact=false;select(index)}}
-function action(r,list){if(available(r))return button("▶ Play here",()=>play(r,list),"sl-d-button sl-p-launch");const a=make("a","sl-d-button sl-p-source","Open release ↗");a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";return a}
+function action(r,list){return button("▶ Play here",()=>play(r,list),"sl-d-button sl-p-launch")}
 function addNext(r){if(!r)return;const current=items[index];if(current?.id===r.id)return;items=clean(items.filter(x=>x.id!==r.id));index=current?items.findIndex(x=>x.id===current.id):-1;items.splice(index+1,0,r);if(index<0)index=0;items=clean(items);if(panel&&!panel.hidden)refreshQueue();persist()}
-root.SUBLEVELPlayer=Object.freeze({play,action,available,resume,stop,minimize,addNext,hasSession:()=>index>=0,updateQueue(list,id){if(!panel||panel.hidden||!items.some(r=>r.id===id)||items.some(r=>r.id.startsWith("chart:")))return;const updated=clean(list);if(!updated.length)return;const current=items[index]?.id;items=updated;index=items.findIndex(r=>r.id===current);if(index<0){stop();index=0}else{refreshControls();meta.textContent=items[index].artist+" · "+(index+1)+"/"+items.length;redrawQueue();refreshControls()}persist()}});
+function auditVideos(){
+ videoIndex=null;
+ const tracks=[...records,...(data?.reviewedNativeEmbeds||[]).map(m=>({...m,embedUrl:m.source})),...(root.__slCharts?.charts||[]).flatMap(c=>c.rows.map(m=>({...m,title:m.playTitle||m.title,id:"chart:"+c.id+":"+m.rank})))];
+ const missing=[],errors=[];
+ for(const track of tracks){
+  const options=choices(track);
+  if(options[0]?.provider==="youtube")continue;
+  const row=[track.id,track.artist,track.title];
+  missing.push(row);
+  if(options.some(e=>e.provider==="youtube"))errors.push(row);
+ }
+ return {total:tracks.length,missing,errors}
+}
+root.SUBLEVELPlayer=Object.freeze({auditVideos,play,action,available,resume,stop,minimize,addNext,hasSession:()=>index>=0,updateQueue(list,id){if(!panel||panel.hidden||!items.some(r=>r.id===id)||items.some(r=>r.id.startsWith("chart:")))return;const updated=clean(list);if(!updated.length)return;const current=items[index]?.id;items=updated;index=items.findIndex(r=>r.id===current);if(index<0){stop();index=0}else{refreshControls();meta.textContent=items[index].artist+" · "+(index+1)+"/"+items.length;redrawQueue();refreshControls()}persist()}});
 // Integrate the original magazine's native track rows without replacing
 // their artwork, saving, details, or original source URLs.
 const identityText=v=>(v||"").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
