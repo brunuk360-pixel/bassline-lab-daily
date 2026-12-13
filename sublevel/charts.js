@@ -1,6 +1,44 @@
 (()=>{
 "use strict";
 const app=document.getElementById("app"),feed=window.__slCharts;if(!app||!feed)return;
+// Match the retailer release, never its position in a rotating chart.
+const chartVideos=new Map([
+  [
+    "https://www.traxsource.com/track/12796032/smokescreen",
+    "VGKgxjt7W5U"
+  ],
+  [
+    "https://www.traxsource.com/track/14453898/the-alchemist-original-mix",
+    "JyDGzvIhvdU"
+  ],
+  [
+    "https://www.traxsource.com/track/13746399/that-thing",
+    "NhhXSiCAa3g"
+  ],
+  [
+    "https://www.traxsource.com/track/13657951/happy-feelings-original-mix",
+    "nLMU0YYJsZI"
+  ],
+  [
+    "https://www.traxsource.com/track/14773474/imminent",
+    "nqZ-X_KoXRQ"
+  ],
+  [
+    "https://www.traxsource.com/track/14741001/back-2-life-extended-mix",
+    "6J1vjq6fedk"
+  ],
+  [
+    "https://www.traxsource.com/track/13652303/brown-paper-bag",
+    "cwI0gbGEyuI"
+  ]
+]);
+for(const chart of feed.charts)for(const row of chart.rows){
+ const video=chartVideos.get(row.url);
+ if(!video)continue;
+ if(row.embedUrl&&!row.embedUrl.includes("youtube.com"))row.alternateEmbedUrl=row.embedUrl;
+ row.embedUrl="https://www.youtube.com/watch?v="+video;
+ if(video==="6J1vjq6fedk")row.playTitle="BACK 2 LIFE (official video)";
+}
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
 const norm=s=>(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"");
 const alias={"drumbass":"dnb","drumandbass":"dnb","dnb":"dnb","ukgarage":"ukgaragebassline","dance":"ukdance","nudisco":"nudiscoindiedance","progressivehouse":"melodicprogressivehouse","ambient":"ambientexperimental","hardcore":"harddancehardcoreneorave"};
@@ -18,6 +56,7 @@ function nativeShell(sample,tag,classes=""){
  return el
 }
 function appendMetrics(copy,r){
+ if(r.playTitle)copy.append(make("small",null,"Plays official video · Extended mix in release link"));
  const facts=window.__slDiscovery?.chartTrackDetails?.[r.url];
  const date=facts?.title===r.title&&facts.artist===r.artist?facts.date:"";
  window.SUBLEVELMetrics?.append(copy,r.title,r.artist,{date,dateLabel:facts?.dateLabel});
@@ -31,7 +70,7 @@ function nativeChartRows(chart,template){
  const original=template?.querySelector(".track"),sample=original?.querySelector(".trackline"),sampleTitle=sample?.querySelector(".tracktitle"),sampleCover=sample?.querySelector(".cover");
  if(!sample||!sampleTitle||!sampleCover)return null;
  const list=nativeShell(template,"div","tracks");list.classList.add("tracks","sl-chart-native-list");
- const tracks=chart.rows.map(r=>({id:"chart:"+chart.id+":"+r.title+":"+r.artist,title:r.title,artist:r.artist,url:r.url||r.embedUrl||"https://music.youtube.com/search?q="+encodeURIComponent(r.artist+" "+r.title),embedUrl:r.embedUrl,alternateEmbedUrl:r.alternateEmbedUrl,embedSpec:r.embedSpec}));
+ const tracks=chart.rows.map(r=>({id:"chart:"+chart.id+":"+r.title+":"+r.artist,title:r.playTitle||r.title,artist:r.artist,url:r.url||r.embedUrl||"https://music.youtube.com/search?q="+encodeURIComponent(r.artist+" "+r.title),embedUrl:r.embedUrl,alternateEmbedUrl:r.alternateEmbedUrl,embedSpec:r.embedSpec}));
  const sampleRank=Array.from(sample.children).find(n=>!n.contains(sampleTitle)&&!n.contains(sampleCover)&&(/^#?\d{1,2}$/.test(n.textContent.trim())||/rank|number|position/i.test(n.className||"")));
  const samplePlay=sample.querySelector(".play"),sampleExpand=sample.querySelector(".expandarrow"),sampleQueue=Array.from(sample.querySelectorAll(".iconbtn")).find(n=>!n.classList.contains("expandarrow"));
  const action=(cls,label,txt,fn)=>{const b=make("button",cls,txt);b.type="button";b.setAttribute("aria-label",label);b.title=label;b.addEventListener("click",fn);return b};
@@ -52,8 +91,7 @@ function nativeChartRows(chart,template){
   if(copy.tagName==="BUTTON")copy.type="button";else{copy.setAttribute("role","button");copy.tabIndex=0;copy.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}})}
   copy.setAttribute("aria-expanded","false");copy.addEventListener("click",toggle);
   let play;
-  if(playable)play=action(samplePlay?.className||"play","Play "+r.title+" here","▶",()=>window.SUBLEVELPlayer.play(track,tracks));
-  else{play=make("a",samplePlay?.className||"play","▶");play.href=track.url;play.target="_blank";play.rel="noopener noreferrer";play.setAttribute("aria-label","Open "+r.title+" release");play.title="Open original release"}
+  play=action(samplePlay?.className||"play","Play "+(r.playTitle||r.title)+" here","▶",()=>window.SUBLEVELPlayer.play(track,tracks));
   play.classList.add("sl-chart-native-play");
   const queue=action(sampleQueue?.className||"iconbtn","Queue next: "+r.title,"+",()=>{window.SUBLEVELPlayer.addNext(track);queue.textContent="✓";queue.setAttribute("aria-label","Queued: "+r.title);queue.title="Added to listening queue"});
   queue.classList.add("sl-chart-native-queue");
@@ -76,7 +114,7 @@ function chartPanel(genre,template=null){
  const native=template&&nativeChartRows(chart,template);
  if(native){panel.classList.add("sl-chart-native-panel");panel.prepend(native)}
  else{
- const list=make("ol","sl-chart-list");const tracks=chart.rows.map(r=>({id:"chart:"+chart.id+":"+r.title+":"+r.artist,title:r.title,artist:r.artist,url:r.url||r.embedUrl||"https://music.youtube.com/search?q="+encodeURIComponent(r.artist+" "+r.title),embedUrl:r.embedUrl,alternateEmbedUrl:r.alternateEmbedUrl,embedSpec:r.embedSpec}));for(const r of chart.rows){
+ const list=make("ol","sl-chart-list");const tracks=chart.rows.map(r=>({id:"chart:"+chart.id+":"+r.title+":"+r.artist,title:r.playTitle||r.title,artist:r.artist,url:r.url||r.embedUrl||"https://music.youtube.com/search?q="+encodeURIComponent(r.artist+" "+r.title),embedUrl:r.embedUrl,alternateEmbedUrl:r.alternateEmbedUrl,embedSpec:r.embedSpec}));for(const r of chart.rows){
  const row=make("li","sl-chart-row");row.append(make("span","sl-chart-rank",String(r.rank).padStart(2,"0")));
  if(r.art){const img=make("img","sl-chart-cover");img.src=r.art;img.alt="";img.loading="lazy";img.addEventListener("error",()=>img.remove(),{once:true});row.append(img)}
  const copy=make("div","sl-chart-copy");copy.append(make("strong",null,r.title),make("small",null,r.artist));appendMetrics(copy,r);row.append(copy,link(r.url||r.embedUrl?"Listen / release ↗":"Find music ↗",r.url||r.embedUrl||"https://music.youtube.com/search?q="+encodeURIComponent(r.artist+" "+r.title)));const track=tracks[r.rank-1];if(window.SUBLEVELPlayer?.available(track)){const play=make("button","sl-chart-link sl-chart-play","▶ Play here");play.type="button";play.addEventListener("click",()=>window.SUBLEVELPlayer.play(track,tracks));row.append(play)}
@@ -123,7 +161,7 @@ function recordHitPool(){
   for(const r of chart.rows){
    if(!Number.isInteger(r.rank)||r.rank<1||r.rank>10||!r.art||!r.artSource||!r.title||!r.artist)continue;
    const key=norm(r.title)+"|"+norm(r.artist);
-   const track={id:"chart:"+chart.id+":"+r.title+":"+r.artist,title:r.title,artist:r.artist,url:r.url||r.embedUrl||r.embedSpec?.source||chart.url,embedUrl:r.embedUrl,alternateEmbedUrl:r.alternateEmbedUrl,embedSpec:r.embedSpec,art:r.art};
+   const track={id:"chart:"+chart.id+":"+r.title+":"+r.artist,title:r.playTitle||r.title,artist:r.artist,url:r.url||r.embedUrl||r.embedSpec?.source||chart.url,embedUrl:r.embedUrl,alternateEmbedUrl:r.alternateEmbedUrl,embedSpec:r.embedSpec,art:r.art};
    if(seen.has(key)||!window.SUBLEVELPlayer?.available(track))continue;
    seen.add(key);pool.push({key,track,chart,rank:r.rank})
   }
