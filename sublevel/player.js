@@ -58,12 +58,17 @@ const records=(data?.items||[]).map(([id,title,artist,date,genre,tag,url])=>({id
 const byId=id=>records.find(r=>r.id===id);
 const make=(tag,cls,txt)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
 function button(txt,fn,cls="sl-p-button"){const b=make("button",cls,txt);b.type="button";b.addEventListener("click",fn);return b}
+const videoLibrary=data?.videoLibrary||[];
+const lookupKey=(artist,title)=>JSON.stringify([artist,title].map(s=>String(s||"").normalize("NFC").trim().replace(/\s+/g," ").toLowerCase()));
+const library=new Map(videoLibrary.map(([a,t,id,label])=>[lookupKey(a,t),{id,label}]));
 function choices(r){
  const direct=fromURL(r.url),v=data?.reviewedVideos?.[r.id];
  const video=v?.title===r.title&&v.artist===r.artist?fromURL(v.source):null;
  const entries=playerChoices({...r,url:direct?.kind==="album"||direct?.kind==="playlist"?"":r.url},embeds[r.id]);
  if(video?.provider==="youtube"&&frame(video))return [video,...entries.filter(e=>frame(e).src!==frame(video).src)];
  if(entries.some(e=>e.provider==="youtube"))return entries;
+ const match=library.get(lookupKey(r.artist,r.title));
+ if(match){const yt=fromURL("https://www.youtube.com/watch?v="+match.id);if(yt&&frame(yt))return [{...yt,recordingLabel:match.label},...entries]}
  return catalogueChoices(r,entries)
 }
 let videoIndex, indexedCharts;
@@ -92,6 +97,7 @@ function catalogueChoices(r,entries){
 }
 function source(r){return choices(r)[0]||null}
 function available(r){return !!frame(source(r))}
+let youtubeSearch;
 let items=[],index=-1,panel,host,title,meta,previous,next,original,queueList,queueDetails,notice,compactButton,playableButton,providerButtons,providerLink,activeID=null,activeProvider=null,playableOnly=false,compact=false,closeWatcher,spotifyController,spotifyAPI,playerRevision=0,playRequested=false;
 const key="sublevel.player.queue.v1";
 function persist(){try{localStorage.setItem(key,JSON.stringify({items,index,playableOnly,compact}))}catch{}}
@@ -109,7 +115,7 @@ function build(){
  original=make("a","sl-p-link","Open original release ↗");original.target="_blank";original.rel="noopener noreferrer";
  queueDetails=make("details","sl-p-queue");queueDetails.open=false;playableButton=button("Skip external-only: off",()=>{playableOnly=!playableOnly;refreshControls();persist()});const options=make("div","sl-p-options");const shuffle=button("Shuffle upcoming",()=>{for(let i=items.length-1;i>index+1;i--){const j=index+1+Math.floor(Math.random()*(i-index));[items[i],items[j]]=[items[j],items[i]]}redrawQueue();refreshControls();persist()});options.append(shuffle,playableButton);queueDetails.append(make("summary",null,"Listening queue"),options,queueList=make("div","sl-p-list"));
 
- providerButtons=make("div","sl-p-providers");providerButtons.setAttribute("aria-label","Available music players");providerLink=make("a","sl-p-link sl-p-provider-link");providerLink.target="_blank";providerLink.rel="noopener noreferrer";providerLink.hidden=true;const links=make("div","sl-p-links");links.append(original,providerLink);panel.append(head,host,providerButtons,notice,links,queueDetails);doc.body.append(panel);applyCompact();
+ providerButtons=make("div","sl-p-providers");providerButtons.setAttribute("aria-label","Available music players");providerLink=make("a","sl-p-link sl-p-provider-link");providerLink.target="_blank";providerLink.rel="noopener noreferrer";providerLink.hidden=true;const links=make("div","sl-p-links");youtubeSearch=make("a","sl-p-link","Find on YouTube ↗");youtubeSearch.target="_blank";youtubeSearch.rel="noopener noreferrer";links.append(youtubeSearch,original,providerLink);panel.append(head,host,providerButtons,notice,links,queueDetails);doc.body.append(panel);applyCompact();
  if(typeof ResizeObserver==="function")new ResizeObserver(()=>doc.documentElement.style.setProperty("--sl-player-space",panel.hidden?"0px":Math.ceil(panel.getBoundingClientRect().height)+"px")).observe(panel)
 }
 function syncCloseWatcher(){
@@ -218,7 +224,11 @@ function renderProvider(r,e,start=false){
   notice.textContent=spec.name==="Apple Music"?"Press play to preview. Full tracks require eligible Apple Music access.":start&&["youtube","spotify","soundcloud"].includes(e.provider)?"If playback doesn’t start, press Play in the "+spec.name+" player.":"Press Play in the "+spec.name+" player."
  }
  else notice.textContent="No verified in-site source yet. You can search for this recording using the link below, or choose the next record.";
- const options=choices(r);providerButtons.replaceChildren();providerButtons.hidden=options.length<2;
+ if(e?.recordingLabel)notice.textContent=e.recordingLabel+" · "+notice.textContent;
+ const options=choices(r);
+ youtubeSearch.href="https://www.youtube.com/results?search_query="+encodeURIComponent(r.artist+" "+r.title);
+ youtubeSearch.hidden=options.some(m=>m.provider==="youtube")||original.textContent.startsWith("Search YouTube");
+ providerButtons.replaceChildren();providerButtons.hidden=options.length<2;
  for(const item of options){const selected=frame(item).src===frame(e)?.src;const b=button(frame(item).name,()=>{if(!selected){renderProvider(r,item,true);refreshQueue()}},"sl-p-button sl-p-provider");b.setAttribute("aria-pressed",String(selected));providerButtons.append(b)}
 }
 function select(i,start=false){
@@ -236,7 +246,7 @@ function action(r,list){return button("▶ Play here",()=>play(r,list),"sl-d-but
 function addNext(r){if(!r)return;const current=items[index];if(current?.id===r.id)return;items=clean(items.filter(x=>x.id!==r.id));index=current?items.findIndex(x=>x.id===current.id):-1;items.splice(index+1,0,r);if(index<0)index=0;items=clean(items);if(panel&&!panel.hidden)refreshQueue();persist()}
 function auditVideos(){
  videoIndex=null;
- const tracks=[...records,...(data?.reviewedNativeEmbeds||[]).map(m=>({...m,embedUrl:m.source})),...(root.__slCharts?.charts||[]).flatMap(c=>c.rows.map(m=>({...m,title:m.playTitle||m.title,id:"chart:"+c.id+":"+m.rank})))];
+ const tracks=[...records,...(data?.nativeCatalogue||[]).map(m=>({...m,url:m.originalUrl})),...(data?.upcomingReleases||[]),...(data?.archiveTracks||[]).map(([artist,title])=>({artist,title})),...(data?.reviewedNativeEmbeds||[]).map(m=>({...m,embedUrl:m.source})),...(root.__slCharts?.charts||[]).flatMap(c=>c.rows.map(m=>({...m,title:m.playTitle||m.title,id:"chart:"+c.id+":"+m.rank})))];
  const missing=[],errors=[];
  for(const track of tracks){
   const options=choices(track);
@@ -264,6 +274,8 @@ function nativeRecord(row){
  // can become %27 when an href is resolved by the browser).
  const searchIdentity=value=>{const u=urlOf(value);if(!u||u.hostname!=="music.youtube.com"||u.pathname!=="/search"||u.hash||[...u.searchParams.keys()].some(k=>k!=="q")||u.searchParams.getAll("q").length!==1)return null;return u.searchParams.get("q")};
  const query=searchIdentity(url);
+ const exactRow=query&&data?.nativeCatalogue?.find(m=>searchIdentity(m.originalUrl)===query&&m.title===title);
+ if(exactRow&&library.has(lookupKey(exactRow.artist,title)))return {id:"native:"+query,title,artist:exactRow.artist,url};
  const matches=v=>v.title===title&&(v.originalUrl===url||(query!==null&&searchIdentity(v.originalUrl)===query))&&identityText(artist).startsWith(identityText(v.artist));
  const reviewed=(data?.reviewedNativeEmbeds||[]).find(matches);
  const apple=(data?.reviewedNativeApple||[]).find(v=>matches(v)&&fromURL(v.source)?.provider==="apple"&&fromURL(v.source)?.kind==="track");
@@ -292,8 +304,19 @@ function enhanceNative(app){
   if(can){a.dataset.slNativePlay="true";a.setAttribute("aria-label","Play "+r.title+" here");a.title="Play here"}else if(r){delete a.dataset.slNativePlay;a.setAttribute("aria-label","Find playback for "+r.title);a.title="No verified embed yet — open listening options"}
  }
 }
+function findByQuery(q){
+ const pool=[...records,...(data?.nativeCatalogue||[]),...(data?.upcomingReleases||[]),...(data?.archiveTracks||[]).map(([artist,title])=>({artist,title})),...videoLibrary.map(([artist,title])=>({artist,title}))];
+ return pool.find(m=>m.artist+" "+m.title===q)
+}
 doc.addEventListener("click",e=>{
  if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ const primary=e.target.closest?.("a.play[href],a.listen-main[href],a.xlisten[href],.actions a.primary[href]");
+ const link=urlOf(primary?.href);
+ if(!(primary?.matches("a.play")&&primary.closest(".tracks")&&doc.querySelector("#app .roomhead"))&&link?.hostname==="music.youtube.com"&&link.pathname==="/search"){
+  const q=link.searchParams.get("q");
+  const track=q&&findByQuery(q);
+  if(track){e.preventDefault();e.stopImmediatePropagation();play({...track,url:primary.href,id:track.id||"search:"+q});return}
+ }
  const a=e.target.closest?.("#app .tracks:not(.sl-chart-native-list) a.play[href]");
  const app=doc.getElementById("app");if(!a||!app?.querySelector(".roomhead")||a.closest(".sl-chart-inline"))return;
  const row=a.closest(".track"),r=row&&nativeRecord(row);
