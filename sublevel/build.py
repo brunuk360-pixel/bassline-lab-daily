@@ -301,6 +301,12 @@ assert n==1
 from embed_sources import resolve_embeds
 embeds=resolve_embeds(discovery)
 fill_embed_covers(discovery,embeds)
+video_index=json.loads((root/"video-library.json").read_text(encoding="utf-8"))
+for artist,title,video,label in video_index["videos"]:
+    assert artist and title and re.fullmatch(r"[A-Za-z0-9_-]{11}",video)
+discovery["videoLibrary"]=video_index["videos"]
+discovery["archiveTracks"]=video_index["archive"]
+print("Additional YouTube recordings:",len(discovery["videoLibrary"]))
 discovery_json=json.dumps(discovery,ensure_ascii=True).replace("<",r"\u003c")
 embed_json=json.dumps(embeds,ensure_ascii=True).replace("<",r"\u003c")
 player_js=(root/"player.js").read_text(encoding="utf-8")
