@@ -9,18 +9,21 @@ on:
   workflow_dispatch:
     inputs:
       edition_url:
-        description: 'HTTPS URL to a complete magazine HTML (optional; otherwise use configured source URL template)'
+        description: 'HTTPS URL to a complete magazine HTML (optional)'
         required: false
         type: string
       edition_date:
         description: 'Issue date YYYY-MM-DD; defaults to today UTC'
         required: false
         type: string
+
 permissions:
   contents: write
+
 concurrency:
   group: daily-magazine-publish
   cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -29,18 +32,35 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Fetch optional daily edition and regenerate feed
+      - name: Reconcile editions with latest main and publish safely
         env:
           SOURCE_TEMPLATE: ${{ vars.MAGAZINE_SOURCE_URL_TEMPLATE }}
           INPUT_URL: ${{ inputs.edition_url }}
           INPUT_DATE: ${{ inputs.edition_date }}
-        run: python scripts/update_editions.py
-      - name: Publish changed files
+        shell: bash
         run: |
-          if [[ -n "$(git status --porcelain -- editions editions.json)" ]]; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Other publishers may push editions while this job runs.
+          # Always rebuild from the latest main and retry non-fast-forward pushes.
+          for attempt in 1 2 3 4 5; do
+            echo "Publish attempt $attempt of 5"
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/update_editions.py
             git add editions editions.json
+            if git diff --cached --quiet; then
+              echo 'Edition index is already current.'
+              exit 0
+            fi
             git commit -m 'Publish magazine edition index'
-            git push
-          fi
+            if git push origin HEAD:main; then
+              echo 'Edition index published.'
+              exit 0
+            fi
+            echo 'Branch changed during publication; rebuilding on latest main.'
+            sleep $((attempt * 3))
+          done
+          echo 'Publication failed after five safe retry attempts.' >&2
+          exit 1
